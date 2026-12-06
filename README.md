@@ -81,18 +81,22 @@ renders NotFound.
   (logo-shaped peaks, ridged noise, simulated erosion) into a height image and a shading image; the scene
   only draws while the hero is on screen. `three/range/terrain.ts` mirrors the script's world numbers.
   Without WebGL the hero falls back to `Peaks`, the flat logo artwork that inner pages use.
-- The intro hands over through a map, as camera moves and not cuts. The logo thins into the stretch of
-  Nepal's border over Mustang and the line runs on around the country while the view pulls back to all
-  of Nepal in relief. The view then closes in on the Annapurna range, where the map carries a picture of
-  the hero's own 3D terrain from straight above (`public/images/intro/massif.webp`, baked by
-  `build-terrain.mjs`). When that picture fills the screen, `Range` is showing the identical view
-  underneath (same tones, same light, a long lens looking straight down), so the overlay goes unseen and
-  the 3D camera swings down to the home view. `lib/flight.ts` carries the progress from `Intro` to
-  `Range`. The look of that picture is written three times and must stay in step: `build-terrain.mjs`,
-  the `MAP` part of the terrain shader in `three/range/scene.ts`, and the tones in `build-nepal.mjs`.
-  The border, the eight corner shapes, and the relief image are baked by `scripts/build-nepal.mjs` into
-  `components/Intro/nepal.ts` and `public/images/intro/`. Sources are cached in `reference/geo/`: outline
-  from Natural Earth, elevation from the Terrarium tiles (Mapzen, AWS Open Data).
+- The intro hands over through a map, as camera moves and not cuts. In the overlay, the logo bends into
+  the stretch of Nepal's border over Mustang and the line runs on around the country while the view
+  pulls back to all of Nepal in relief. The 3D scene (`Range`) holds that same map as a flat ground under
+  its terrain, with the terrain's middle on the Annapurna range. While both show the whole country from
+  straight above (a long lens, so the 3D view is flat and to scale), the overlay fades over an identical
+  picture, and the scene's camera flies down the map onto the range, tipping from overhead to level so
+  the mountains stand up in 3D on the way. Everything on the overlay's map is also in the scene (relief,
+  border line, the terrain's flat picture), and Pokhara's label is a DOM element placed through
+  `flight.place`, so nothing changes at the handover. `lib/flight.ts` carries the view and the progress from
+  `Intro` to `Range`. The flat "map look" of the terrain is written three times and must stay in step:
+  `build-terrain.mjs` (which bakes `intro/massif.webp`, the terrain's picture on the overlay's map), the
+  `MAP` part of the terrain shader in `three/range/scene.ts`, and the tones in `build-nepal.mjs`.
+  `scripts/build-nepal.mjs` bakes the border, the corner lengths, the relief image, and a finer relief of
+  the ground around Annapurna into `components/Intro/nepal.ts` and `public/images/intro/`. Sources are
+  cached in `reference/geo/`: outline from Natural Earth, elevation from the Terrarium tiles (Mapzen,
+  AWS Open Data).
 - `@/` is an alias for `src/`.
 - A new page is a folder in `src/pages/` plus one entry in `src/routes.tsx`. A new business division is one
   entry in `src/data/divisions.ts`; `/business/:slug` renders it.

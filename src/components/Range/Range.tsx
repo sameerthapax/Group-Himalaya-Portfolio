@@ -12,9 +12,10 @@ interface RangeProps {
 }
 
 // Hero backdrop: a Himalayan range in 3D (see src/three/range) whose main massif
-// has the logo mark's skyline and whose summits take the brand colors. The intro's
-// map of Nepal closes in on this same terrain and hands over to it from straight
-// above; the camera then swings down to the home view (see lib/flight).
+// has the logo mark's skyline and whose summits take the brand colors. The scene
+// also holds the intro's map of Nepal, flat under the terrain: the intro hands over
+// while both show the whole country from straight above, and this camera then
+// flies down the map onto the range (see lib/flight).
 export default function Range({ onUnavailable }: RangeProps) {
   const root = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -31,8 +32,26 @@ export default function Range({ onUnavailable }: RangeProps) {
       let running = false
       const glow = { amount: 0 }
 
+      const shade = host.querySelector<HTMLElement>('[data-shade]')
+      let shaded = -1
+      // The intro's view is given for the window; the hero can be taller than it,
+      // so the same view is worked out for the canvas.
+      const aim = () => {
+        if (!scene) return
+        if (flight.amount <= 0) return scene.setArrival(0, flight.wide)
+        const box = host.getBoundingClientRect()
+        const perPixel = flight.wide.span / window.innerWidth
+        scene.setArrival(flight.amount, {
+          x: flight.wide.x + (box.left + box.width / 2 - window.innerWidth / 2) * perPixel,
+          z: flight.wide.z + (box.top + box.height / 2 - window.innerHeight / 2) * perPixel,
+          span: box.width * perPixel,
+        })
+      }
       const paint = () => {
-        scene?.setArrival(flight.amount, flight.zoom)
+        aim()
+        // The shade that keeps the copy readable comes on as the camera comes down.
+        const shadow = 1 - gsap.utils.clamp(0, 1, (flight.amount - 0.25) / 0.6)
+        if (shade && shadow !== shaded) shade.style.opacity = String((shaded = shadow))
         scene?.render(still ? 0 : gsap.ticker.time)
       }
       // Nothing is drawn while the intro still covers the page.
@@ -77,6 +96,12 @@ export default function Range({ onUnavailable }: RangeProps) {
         .then((made) => {
           if (!alive) return made.dispose()
           scene = made
+          flight.place = (x, z) => {
+            aim()
+            const box = host.getBoundingClientRect()
+            const at = made.project(x, z)
+            return { x: box.left + at.x, y: box.top + at.y }
+          }
           size()
           run(trigger.isActive)
           // Under the intro the range is simply there; on a page change it fades up.
@@ -103,6 +128,7 @@ export default function Range({ onUnavailable }: RangeProps) {
 
       return () => {
         alive = false
+        flight.place = null
         off()
         run(false)
         gsap.killTweensOf(glow)
@@ -119,7 +145,7 @@ export default function Range({ onUnavailable }: RangeProps) {
   return (
     <div ref={root} className={styles.range} aria-hidden="true">
       <canvas ref={canvas} className={styles.canvas} />
-      <div className={styles.shade} />
+      <div data-shade className={styles.shade} />
     </div>
   )
 }

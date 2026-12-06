@@ -18,3 +18,6 @@ export const NEPAL_CORNER: number[][] = [[319.2,99.6,320.1,100.9,321,102.2,321.7
 export const POKHARA = { x: 538.1, y: 469.7 }
 // The Annapurna massif, where the camera dives into the mountains.
 export const ANNAPURNA = { x: 525.3, y: 378.3 }
+
+// The finer ground around Annapurna (nepal-detail.webp), in the same stage units.
+export const NEPAL_DETAIL = {"x":325.3,"y":258.3,"width":400,"height":240}

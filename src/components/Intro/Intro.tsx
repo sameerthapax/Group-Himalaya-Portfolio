@@ -6,7 +6,7 @@ import { lockScroll, unlockScroll } from '@/lib/lenis'
 import { preloadSite } from '@/lib/preload'
 import { divisions } from '@/data/divisions'
 import { STAGE_VIEWBOX, introLetters, introTagline } from './letters'
-import { MAP_UNITS, OVERHEAD, WORLD, overheadSpan } from '@/three/range/terrain'
+import { MAP_UNITS, MASSIF_IMAGE, WORLD } from '@/three/range/terrain'
 import { ANNAPURNA, NEPAL_BORDER, NEPAL_BORDER_LENGTH, NEPAL_BOX, NEPAL_CORNER, NEPAL_CORNER_LENGTH, NEPAL_STROKE, POKHARA } from './nepal'
 import styles from './Intro.module.css'
 
@@ -24,7 +24,6 @@ const CUT = 0.27
 // Longest the photo run waits for its own images before starting anyway.
 const SHOTS_WAIT_MS = 4000
 const RELIEF = '/images/intro/nepal-relief.webp'
-const MASSIF_IMAGE = '/images/intro/massif.webp'
 
 function decode(src: string): Promise<void> {
   const img = new Image()
@@ -37,8 +36,8 @@ const FRAME_RADIUS = 14
 
 // The map of Nepal (see nepal.ts) is laid out on the stage at a close-up where
 // the border by Mustang lies over the logo mark. From there the camera pulls
-// back to the whole country, then closes in on the Annapurna range, where the
-// page's own 3D terrain is part of the map (see MASSIF).
+// back to the whole country. The page's own 3D terrain is part of the map, on
+// the Annapurna range (see MASSIF), and the 3D scene takes over from there.
 const STAGE = { width: 1000, height: 600 }
 const STAGE_CENTER = { x: STAGE.width / 2, y: STAGE.height / 2 }
 const MAP_CENTER = { x: NEPAL_BOX.x + NEPAL_BOX.width / 2, y: NEPAL_BOX.y + NEPAL_BOX.height / 2 }
@@ -50,11 +49,6 @@ const MASSIF = {
   y: ANNAPURNA.y - ((WORLD.z1 - WORLD.z0) / 2) * MAP_UNITS,
   width: (WORLD.x1 - WORLD.x0) * MAP_UNITS,
   height: (WORLD.z1 - WORLD.z0) * MAP_UNITS,
-}
-// The stage point the dive ends on: the middle of the scene's overhead view.
-const DIVE_FOCUS = {
-  x: ANNAPURNA.x + OVERHEAD.x * MAP_UNITS,
-  y: ANNAPURNA.y + (OVERHEAD.z - (WORLD.z0 + WORLD.z1) / 2) * MAP_UNITS,
 }
 const percent = (value: number, of: number) => `${(value / of) * 100}%`
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t
@@ -112,10 +106,11 @@ function bendArm(arm: string, line: number[]): (progress: number) => string {
 //   3. in one move the mark thins into the stretch of Nepal's border that runs
 //      over Mustang, the line runs on around the country, and the camera pulls
 //      back until all of Nepal is in view, drawn in relief,
-//   4. the camera closes in on the Annapurna range, where the map carries a
-//      picture of the page's own 3D terrain (see Range) from straight above.
-//      When it fills the screen the real scene takes over unseen, and the same
-//      camera swings down to the home view as the page's copy comes in.
+//   4. the page's 3D scene (see Range), which holds this same map flat under
+//      its terrain, takes over unseen while both show the whole country. Its
+//      camera flies down the map onto the Annapurna range, the mountains
+//      standing up in 3D as it tips over, and rests on the home view as the
+//      page's copy comes in.
 // Click or press any key to skip the photo run (never the loading), and again
 // to skip the hold on the map.
 export default function Intro() {
@@ -147,7 +142,7 @@ export default function Intro() {
         if (root.current) root.current.style.pointerEvents = 'none'
       }
       const finish = () => {
-        Object.assign(flight, { amount: 0, zoom: 1, covered: false })
+        Object.assign(flight, { amount: 0, covered: false })
         release()
         endIntro()
         setGone(true)
@@ -175,7 +170,7 @@ export default function Intro() {
       gsap.set('[data-frame], [data-backdrop], [data-outline], [data-relief], [data-pin]', { autoAlpha: 0 })
       gsap.set(letters, { autoAlpha: 0, y: 70 })
       // The page's camera waits high above the range, unseen, until the dive.
-      Object.assign(flight, { amount: 1, zoom: 0.01, covered: true })
+      Object.assign(flight, { amount: 1, covered: true })
       gsap.set('[data-tagline] path', { autoAlpha: 0 })
 
       // The whole sequence is written at half speed and played at double.
@@ -277,6 +272,7 @@ export default function Intro() {
       const geo = root.current?.querySelector<HTMLElement>('[data-geo]')
       const type = root.current?.querySelector<SVGSVGElement>('[data-type]')
       const massif = root.current?.querySelector<HTMLElement>('[data-massif]')
+      const pin = root.current?.querySelector<HTMLElement>('[data-pin]')
       const stage = frame?.parentElement
       gsap.set(type ?? null, { transformOrigin: `${percent(MAP_CENTER.x, STAGE.width)} ${percent(MAP_CENTER.y, STAGE.height)}` })
       const look = (zoom: number, focus: { x: number; y: number }, at: { x: number; y: number }) => {
@@ -286,8 +282,15 @@ export default function Intro() {
         gsap.set(type ?? null, { scale: zoom, xPercent: (x / STAGE.width) * 100, yPercent: (y / STAGE.height) * 100 })
         // The terrain's picture rides on the map as its own layer, laid out at full
         // size and scaled down, so it is sharp when the camera is close.
-        if (!massif || !stage) return
+        if (!stage) return
         const unit = stage.clientWidth / STAGE.width
+        // Pokhara's label stands on the map without being scaled by it.
+        if (pin) {
+          const px = stage.offsetLeft + (MAP_CENTER.x + x + zoom * (POKHARA.x - MAP_CENTER.x)) * unit
+          const py = stage.offsetTop + (MAP_CENTER.y + y + zoom * (POKHARA.y - MAP_CENTER.y)) * unit
+          pin.style.transform = `translate(${px}px, ${py}px) translate(-0.3em, -50%)`
+        }
+        if (!massif) return
         const left = (MAP_CENTER.x + x + zoom * (MASSIF.x - MAP_CENTER.x)) * unit
         const top = (MAP_CENTER.y + y + zoom * (MASSIF.y - MAP_CENTER.y)) * unit
         massif.style.transform = `translate(${left}px, ${top}px) scale(${(MASSIF.width * zoom * unit) / massif.offsetWidth})`
@@ -336,49 +339,45 @@ export default function Intro() {
         'border+=0.3',
       )
 
-      // 5. Then one move down to the mountains. The camera closes in on the
-      // Annapurna range, where the map carries a picture of the page's own 3D
-      // terrain. When that picture fills the screen the scene underneath shows
-      // exactly the same view, so the overlay can go and the same camera, now in
-      // 3D, swings down to the home view.
-      const panel = root.current?.querySelector<HTMLElement>('[data-panel]')
-      const dive = { amount: 0, close: 1 }
-      const closeUp = () => {
-        // Scale at which the screen is exactly as wide as the scene's overhead view.
-        const stageWidth = stage?.clientWidth ?? window.innerWidth
-        const screenUnits = (window.innerWidth / stageWidth) * STAGE.width
-        dive.close = screenUnits / (overheadSpan(window.innerWidth, window.innerHeight) * MAP_UNITS)
-      }
-      // Where the dive's focus is drawn while the whole country is in view.
-      const focusWide = { x: STAGE_CENTER.x + WIDE * (DIVE_FOCUS.x - MAP_CENTER.x), y: STAGE_CENTER.y + WIDE * (DIVE_FOCUS.y - MAP_CENTER.y) }
+      // 5. Then one move down to the mountains, and it belongs to the page. The
+      // scene underneath holds this same map, flat under its 3D terrain, and is
+      // told to show exactly this view of it. The overlay fades over an identical
+      // picture, and the scene's camera flies down the map onto the range, the
+      // peaks standing up as it tips over, and comes to rest on the home view.
       const camera = { amount: 1 }
+      const handOver = () => {
+        if (!stage) return
+        // The map's center is in the middle of the stage, at WIDE scale. The stage
+        // is not always in the middle of the window (it can be the taller of the two).
+        const perPixel = 1 / ((stage.clientWidth / STAGE.width) * WIDE * MAP_UNITS)
+        const off = {
+          x: window.innerWidth / 2 - (stage.offsetLeft + stage.clientWidth / 2),
+          y: window.innerHeight / 2 - (stage.offsetTop + stage.clientHeight / 2),
+        }
+        flight.wide = {
+          x: (MAP_CENTER.x - ANNAPURNA.x) / MAP_UNITS + off.x * perPixel,
+          z: (MAP_CENTER.y - ANNAPURNA.y) / MAP_UNITS + (WORLD.z0 + WORLD.z1) / 2 + off.y * perPixel,
+          span: window.innerWidth * perPixel,
+        }
+        flight.covered = false
+      }
+      // The label outlives the overlay: it stays on its town as the camera starts
+      // down, and goes as the map does.
+      const town = { x: (POKHARA.x - ANNAPURNA.x) / MAP_UNITS, z: (POKHARA.y - ANNAPURNA.y) / MAP_UNITS + (WORLD.z0 + WORLD.z1) / 2 }
+      const fly = () => {
+        flight.amount = camera.amount
+        const at = flight.place?.(town.x, town.z)
+        if (!pin) return
+        if (at) pin.style.transform = `translate(${at.x}px, ${at.y}px) translate(-0.3em, -50%)`
+        pin.style.opacity = String(at ? gsap.utils.clamp(0, 1, (camera.amount - 0.72) / 0.2) : 0)
+      }
       tl.addLabel('dive', 'country+=2.75')
-        .to('[data-pin]', { autoAlpha: 0, duration: 0.3 }, 'dive')
-        .to(
-          dive,
-          {
-            amount: 1,
-            duration: 2.1,
-            ease: 'power2.in',
-            onStart: closeUp,
-            onUpdate: () => {
-              const zoom = WIDE * Math.pow(dive.close / WIDE, dive.amount)
-              look(zoom, DIVE_FOCUS, { x: lerp(focusWide.x, STAGE_CENTER.x, dive.amount), y: lerp(focusWide.y, STAGE_CENTER.y, dive.amount) })
-              // The scene follows from underneath and shows through over the last stretch.
-              flight.zoom = zoom / dive.close
-              flight.covered = flight.zoom < 0.45
-              const through = gsap.utils.clamp(0, 1, (flight.zoom - 0.5) / 0.45)
-              if (panel) panel.style.opacity = `${1 - through * through * (3 - 2 * through)}`
-            },
-          },
-          'dive',
-        )
-        .addLabel('descent', 'dive+=2.1')
-        .set('[data-panel]', { autoAlpha: 0 }, 'descent')
-        .to(camera, { amount: 0, duration: 3, ease: 'power2.out', onUpdate: () => void (flight.amount = camera.amount) }, 'descent')
+        .call(handOver, undefined, 'dive-=0.1')
+        .to('[data-panel]', { autoAlpha: 0, duration: 0.5, ease: 'power1.inOut' }, 'dive')
+        .to(camera, { amount: 0, duration: 6.2, ease: 'power2.inOut', onUpdate: fly }, 'dive+=0.15')
         // The page's copy comes in as the camera levels out.
-        .call(release, undefined, 'descent+=1.5')
-        .call(finish, undefined, 'descent+=3.05')
+        .call(release, undefined, 'dive+=4.9')
+        .call(finish, undefined, 'dive+=6.4')
 
       // Start once the photos themselves can paint, so no cut lands on an empty frame.
       let cancelled = false
@@ -402,7 +401,7 @@ export default function Intro() {
       window.addEventListener('keydown', skip)
       return () => {
         cancelled = true
-        Object.assign(flight, { amount: 0, zoom: 1, covered: false })
+        Object.assign(flight, { amount: 0, covered: false })
         window.removeEventListener('pointerdown', skip)
         window.removeEventListener('keydown', skip)
       }
@@ -441,13 +440,6 @@ export default function Intro() {
             <svg viewBox={`${NEPAL_BOX.x} ${NEPAL_BOX.y} ${NEPAL_BOX.width} ${NEPAL_BOX.height}`}>
               <path data-outline d={NEPAL_BORDER} pathLength={NEPAL_BORDER_LENGTH} strokeWidth={NEPAL_STROKE} />
             </svg>
-            <span
-              data-pin
-              className={styles.pin}
-              style={{ left: percent(POKHARA.x - NEPAL_BOX.x, NEPAL_BOX.width), top: percent(POKHARA.y - NEPAL_BOX.y, NEPAL_BOX.height) }}
-            >
-              Pokhara
-            </span>
           </div>
 
           <img data-massif data-relief className={styles.massif} src={MASSIF_IMAGE} alt="" decoding="async" />
@@ -475,6 +467,10 @@ export default function Intro() {
           <span ref={bar} className={styles.progress} />
         </div>
       </div>
+
+      <span data-pin className={styles.pin} aria-hidden="true">
+        Pokhara
+      </span>
     </div>
   )
 }

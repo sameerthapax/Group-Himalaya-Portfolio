@@ -2,14 +2,15 @@
 //   src/components/Intro/nepal.ts          the border, and the stretch of it by Mustang
 //                                          that the logo's eight arms morph into
 //   public/images/intro/nepal-relief.webp  shaded relief of the country, cut to the border
+//   public/images/intro/nepal-detail.webp  the ground around Annapurna, four times finer
 //
 // Sources, cached in reference/geo/ and fetched only when missing:
 //   nepal-border.json  Nepal's outline from Natural Earth 10m (public domain)
-//   tiles/             Terrarium elevation tiles, zoom 8 (Mapzen / AWS Open Data)
+//   tiles/             Terrarium elevation tiles, zoom 8 and 10 (Mapzen / AWS Open Data)
 //
 // Run: node scripts/build-nepal.mjs   (needs cwebp on the PATH)
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { deflateSync, inflateSync } from 'node:zlib'
 
 const root = new URL('..', import.meta.url).pathname
@@ -302,4 +303,103 @@ writeFileSync(
 )
 execFileSync('cwebp', ['-quiet', '-q', '82', '-m', '6', `${out}nepal-relief.png`, '-o', `${out}nepal-relief.webp`])
 rmSync(`${out}nepal-relief.png`)
+// Detail ----------------------------------------------------------------------
+// The ground around Annapurna again, four times finer, for the camera's approach
+// in the 3D scene (src/three/range). Same tones and light; feathered at its edges.
+{
+  const DETAIL = { width: 400, height: 240, density: 4 }
+  const FINE = 10
+  const step = 2 ** (FINE - ZOOM)
+  const center = toStage(mercator([83.93, 28.56]))
+  const left = center[0] - DETAIL.width / 2
+  const top = center[1] - DETAIL.height / 2
+  const toFine = (sx, sy) => [((sx - LOGO.x) / scale + cx0) * step, ((sy - LOGO.cy) / scale + (cy0 + cy1) / 2) * step]
+  const [fx0, fy0] = toFine(left, top)
+  const [fx1, fy1] = toFine(left + DETAIL.width, top + DETAIL.height)
+  const dx0 = Math.floor((fx0 - 8) / 256)
+  const dx1 = Math.floor((fx1 + 8) / 256)
+  const dy0 = Math.floor((fy0 - 8) / 256)
+  const dy1 = Math.floor((fy1 + 8) / 256)
+  const fineWidth = (dx1 - dx0 + 1) * 256
+  const fineHeight = (dy1 - dy0 + 1) * 256
+  const fine = new Float32Array(fineWidth * fineHeight)
+  for (let ty = dy0; ty <= dy1; ty++) {
+    for (let tx = dx0; tx <= dx1; tx++) {
+      const file = `${geo}tiles/${FINE}-${tx}-${ty}.png`
+      if (!existsSync(file)) writeFileSync(file, await fetchBytes(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${FINE}/${tx}/${ty}.png`))
+      const pixels = decodePng(readFileSync(file))
+      for (let y = 0; y < 256; y++) {
+        for (let x = 0; x < 256; x++) {
+          const k = (y * 256 + x) * 3
+          fine[((ty - dy0) * 256 + y) * fineWidth + (tx - dx0) * 256 + x] = pixels[k] * 256 + pixels[k + 1] + pixels[k + 2] / 256 - 32768
+        }
+      }
+    }
+  }
+  const high = (mx, my) => {
+    const x = Math.min(fineWidth - 2, Math.max(0, mx - dx0 * 256))
+    const y = Math.min(fineHeight - 2, Math.max(0, my - dy0 * 256))
+    const ix = Math.floor(x)
+    const iy = Math.floor(y)
+    const u = x - ix
+    const v = y - iy
+    const k = iy * fineWidth + ix
+    return fine[k] * (1 - u) * (1 - v) + fine[k + 1] * u * (1 - v) + fine[k + fineWidth] * (1 - u) * v + fine[k + fineWidth + 1] * u * v
+  }
+  const inside = (x, y) => {
+    let hit = false
+    for (let i = 0; i < stage.length; i++) {
+      const a = stage[i]
+      const b = stage[(i + 1) % stage.length]
+      if (a[1] <= y !== b[1] <= y && x < a[0] + ((y - a[1]) / (b[1] - a[1])) * (b[0] - a[0])) hit = !hit
+    }
+    return hit
+  }
+  const DW = DETAIL.width * DETAIL.density
+  const DH = DETAIL.height * DETAIL.density
+  const pixels = Buffer.alloc(DW * DH * 4)
+  const smooth = (t) => {
+    const c = Math.min(1, Math.max(0, t))
+    return c * c * (3 - 2 * c)
+  }
+  for (let j = 0; j < DH; j++) {
+    const sy = top + (j + 0.5) / DETAIL.density
+    let rowInside = null
+    for (let i = 0; i < DW; i++) {
+      const sx = left + (i + 0.5) / DETAIL.density
+      // The border test is the slow part, so it is taken every eighth pixel.
+      if (i % 8 === 0) rowInside = inside(sx, sy)
+      if (!rowInside) continue
+      const [mx, my] = toFine(sx, sy)
+      const d = 1.5
+      const here = high(mx, my)
+      const light = Math.min(1, Math.max(0, 0.62 + (high(mx + d, my) - high(mx - d, my) + high(mx, my + d) - high(mx, my - d)) * 0.0018))
+      const color = tone(here).map((channel) => Math.min(255, channel * (0.35 + light * 1.05)))
+      const edge = Math.min(i, DW - 1 - i, j, DH - 1 - j) / (DETAIL.density * 40)
+      const k = (j * DW + i) * 4
+      pixels[k] = color[0]
+      pixels[k + 1] = color[1]
+      pixels[k + 2] = color[2]
+      pixels[k + 3] = Math.round(smooth(edge) * 255)
+    }
+  }
+  const head = Buffer.alloc(13)
+  head.writeUInt32BE(DW, 0)
+  head.writeUInt32BE(DH, 4)
+  head[8] = 8
+  head[9] = 6
+  const rows = Buffer.alloc((DW * 4 + 1) * DH)
+  for (let j = 0; j < DH; j++) pixels.copy(rows, j * (DW * 4 + 1) + 1, j * DW * 4, (j + 1) * DW * 4)
+  writeFileSync(
+    `${out}nepal-detail.png`,
+    Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', head), chunk('IDAT', deflateSync(rows)), chunk('IEND', Buffer.alloc(0))]),
+  )
+  execFileSync('cwebp', ['-quiet', '-q', '80', '-m', '6', `${out}nepal-detail.png`, '-o', `${out}nepal-detail.webp`])
+  rmSync(`${out}nepal-detail.png`)
+  appendFileSync(
+    `${root}src/components/Intro/nepal.ts`,
+    `\n// The finer ground around Annapurna (nepal-detail.webp), in the same stage units.\nexport const NEPAL_DETAIL = ${JSON.stringify({ x: +left.toFixed(1), y: +top.toFixed(1), width: DETAIL.width, height: DETAIL.height })}\n`,
+  )
+}
+
 console.log(`corner: ring ${from} to ${to}; box ${JSON.stringify(box)}; relief ${W} x ${H}`)

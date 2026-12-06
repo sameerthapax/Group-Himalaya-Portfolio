@@ -5,6 +5,11 @@ export const WORLD = { x0: -20, x1: 20, z0: -14, z1: 6, maxHeight: 4 } as const
 
 export const HEIGHT_IMAGE = '/images/terrain/height.png'
 export const SHADE_IMAGE = '/images/terrain/shade.webp'
+// The intro's map of Nepal and the finer ground around Annapurna (scripts/build-nepal.mjs).
+export const RELIEF_IMAGE = '/images/intro/nepal-relief.webp'
+export const DETAIL_IMAGE = '/images/intro/nepal-detail.webp'
+// The terrain itself as a flat picture from above, in the map's look.
+export const MASSIF_IMAGE = '/images/intro/massif.webp'
 
 // Direction toward the sun.
 export const SUN = [-0.56, 0.6, 0.57] as const
@@ -61,15 +66,6 @@ export function frame(width: number, height: number): Frame {
     shiftY,
     distance: focal / scale,
   }
-}
-
-// The view from straight above that the intro's map hands over to: the world
-// point in the middle of the screen and how much of the world the screen's
-// width covers. It stays inside the terrain's faded edges on any screen shape.
-export const OVERHEAD = { x: 0, z: -3.4 } as const
-
-export function overheadSpan(width: number, height: number): number {
-  return Math.min(22, (13.8 * width) / height)
 }
 
 // Where the terrain lies on the intro's map of Nepal (see Intro.tsx): stage

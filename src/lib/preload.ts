@@ -2,7 +2,7 @@
 // so scrolling and page changes never wait on the network.
 import { divisions } from '@/data/divisions'
 import { giving, moments } from '@/data/home'
-import { HEIGHT_IMAGE, SHADE_IMAGE } from '@/three/range/terrain'
+import { DETAIL_IMAGE, HEIGHT_IMAGE, RELIEF_IMAGE, SHADE_IMAGE } from '@/three/range/terrain'
 
 // Route chunks. routes.tsx loads pages through these, so a preloaded page is
 // already in the module cache when its route is visited.
@@ -26,6 +26,8 @@ const images = [
     '/images/about/chairman.webp',
     HEIGHT_IMAGE,
     SHADE_IMAGE,
+    RELIEF_IMAGE,
+    DETAIL_IMAGE,
   ]),
 ]
 

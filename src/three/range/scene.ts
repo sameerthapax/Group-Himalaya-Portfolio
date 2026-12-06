@@ -2,12 +2,14 @@ import {
   AdditiveBlending,
   BufferAttribute,
   BufferGeometry,
+  CanvasTexture,
   Color,
-  LinearFilter,
+  LinearMipmapLinearFilter,
   Mesh,
   PerspectiveCamera,
   PlaneGeometry,
   Points,
+  RedFormat,
   Scene,
   ShaderMaterial,
   Texture,
@@ -15,7 +17,8 @@ import {
   Vector3,
   WebGLRenderer,
 } from 'three'
-import { EYE, HEIGHT_IMAGE, OVERHEAD, PEAKS, SHADE_IMAGE, SUN, WORLD, frame, overheadSpan } from './terrain'
+import { ANNAPURNA, NEPAL_BORDER, NEPAL_BOX, NEPAL_DETAIL, NEPAL_STROKE } from '@/components/Intro/nepal'
+import { DETAIL_IMAGE, EYE, HEIGHT_IMAGE, MAP_UNITS, MASSIF_IMAGE, PEAKS, RELIEF_IMAGE, SHADE_IMAGE, SUN, WORLD, frame } from './terrain'
 import type { Frame } from './terrain'
 
 // The warm sun the pointer steers: how far out in front of the screen it stands,
@@ -46,6 +49,7 @@ const TERRAIN_FRAGMENT = /* glsl */ `
   uniform vec3 uTints[4];
   uniform float uGlow;
   uniform float uMap;
+  uniform float uShow;
   uniform vec3 uLamp;
   uniform vec2 uLampAt;
   uniform float uLampReach;
@@ -112,10 +116,76 @@ const TERRAIN_FRAGMENT = /* glsl */ `
     vec3 plain = mapTone(1900.0 + height * 1600.0) * (0.35 + clamp(0.62 + slope * 0.4, 0.0, 1.0) * 1.05);
     color = mix(color, min(plain, 1.0), uMap);
 
-    float alpha = (1.0 - smoothstep(-10.5, -13.8, vPos.z)) * smoothstep(19.8, 16.5, abs(vPos.x)) * smoothstep(5.9, 4.4, vPos.z);
+    // On the map the terrain feathers widely into the ground around it.
+    float alpha = (1.0 - smoothstep(-10.5, -13.8, vPos.z)) * smoothstep(19.8, mix(16.5, 11.5, uMap), abs(vPos.x)) * smoothstep(5.9, mix(4.4, 3.6, uMap), vPos.z);
+    alpha *= uShow;
     gl_FragColor = vec4(color * alpha, alpha);
   }
 `
+
+// The intro's map of Nepal, lying flat under the terrain.
+const GROUND_VERTEX = /* glsl */ `
+  varying vec2 vUv;
+  varying vec2 vGround;
+  void main() {
+    vUv = uv;
+    vGround = position.xz;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`
+
+const GROUND_FRAGMENT = /* glsl */ `
+  precision mediump float;
+  uniform sampler2D uMap;
+  uniform float uOpacity;
+  uniform float uRadius;
+  varying vec2 vUv;
+  varying vec2 vGround;
+  void main() {
+    vec4 texel = texture2D(uMap, vUv);
+    // The map closes in around the range before it goes, so it never shows as
+    // a flat sheet running off to the horizon.
+    float alpha = texel.a * uOpacity * (1.0 - smoothstep(uRadius * 0.45, uRadius, length(vGround - vec2(0.8, -1.0))));
+    gl_FragColor = vec4(texel.rgb * alpha, alpha);
+  }
+`
+
+// The country's border, drawn white on the map from a texture that only holds
+// how much of each texel the line covers.
+const BORDER_FRAGMENT = /* glsl */ `
+  precision mediump float;
+  uniform sampler2D uMap;
+  uniform float uOpacity;
+  varying vec2 vUv;
+  void main() {
+    // Read a little finer than the screen asks for, so the line stays as crisp
+    // as the intro draws it.
+    float alpha = min(1.0, texture2D(uMap, vUv, -0.8).r * 1.15) * uOpacity;
+    gl_FragColor = vec4(alpha);
+  }
+`
+
+// Texels per stage unit in the border's texture.
+const BORDER_DETAIL = 2
+
+// The intro's border line, the same path at the same width, as a picture.
+function drawBorder(): HTMLCanvasElement {
+  const canvas = document.createElement('canvas')
+  canvas.width = NEPAL_BOX.width * BORDER_DETAIL
+  canvas.height = NEPAL_BOX.height * BORDER_DETAIL
+  const context = canvas.getContext('2d')
+  if (!context) throw new Error('no 2d canvas')
+  context.fillStyle = '#000'
+  context.fillRect(0, 0, canvas.width, canvas.height)
+  context.scale(BORDER_DETAIL, BORDER_DETAIL)
+  context.translate(-NEPAL_BOX.x, -NEPAL_BOX.y)
+  context.strokeStyle = '#fff'
+  context.lineWidth = NEPAL_STROKE
+  context.lineJoin = 'round'
+  context.lineCap = 'round'
+  context.stroke(new Path2D(NEPAL_BORDER))
+  return canvas
+}
 
 const CLOUD_VERTEX = /* glsl */ `
   varying vec3 vPos;
@@ -364,6 +434,19 @@ function buildPuffs(): BufferGeometry {
   return geometry
 }
 
+// A straight-down view of the map: the world point in the middle of the screen
+// and how many world units the screen's width covers.
+export interface MapView {
+  x: number
+  z: number
+  span: number
+}
+
+const smooth = (from: number, to: number, value: number): number => {
+  const t = Math.min(1, Math.max(0, (value - from) / (to - from)))
+  return t * t * (3 - 2 * t)
+}
+
 export interface RangeScene {
   resize(width: number, height: number): void
   // 0 at the top of the page, 1 once the hero has scrolled away.
@@ -373,10 +456,12 @@ export interface RangeScene {
   setPointer(x: number, y: number): void
   // 0 hides the brand colors on the summits, 1 shows them in full.
   setGlow(amount: number): void
-  // 1 puts the camera high above the range looking straight down, where the
-  // terrain is drawn like the intro's map; 0 is its resting view. `zoom` below 1
-  // pulls the overhead view back, to follow the map while it is still closing in.
-  setArrival(amount: number, zoom: number): void
+  // 1 puts the camera high over the map of Nepal, looking straight down at the
+  // view `wide` describes; 0 is its resting view in front of the range.
+  setArrival(amount: number, wide: MapView): void
+  // Where the camera, as last set, draws a point of the ground: px from the
+  // canvas's top left corner.
+  project(x: number, z: number): { x: number; y: number }
   render(seconds: number): void
   dispose(): void
 }
@@ -387,17 +472,59 @@ export async function createRange(canvas: HTMLCanvasElement): Promise<RangeScene
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' })
   renderer.setClearColor(0x000000, 0)
 
-  const [heightImage, shadeImage] = await Promise.all([loadImage(HEIGHT_IMAGE), loadImage(SHADE_IMAGE)])
+  const [heightImage, shadeImage, reliefImage, detailImage, massifImage] = await Promise.all(
+    [HEIGHT_IMAGE, SHADE_IMAGE, RELIEF_IMAGE, DETAIL_IMAGE, MASSIF_IMAGE].map(loadImage),
+  )
 
   const shade = new Texture(shadeImage)
   shade.flipY = false
-  shade.generateMipmaps = false
-  shade.minFilter = LinearFilter
-  shade.magFilter = LinearFilter
+  // Mipmaps, because from the top of the dive the whole terrain is a few pixels wide.
+  shade.minFilter = LinearMipmapLinearFilter
   shade.needsUpdate = true
 
   const scene = new Scene()
   const camera = new PerspectiveCamera(30, 1, 1, 1200)
+
+  // The map: the whole country, and over it the finer ground around Annapurna.
+  // Stage units of the intro become world units, with the terrain's middle on
+  // Annapurna, so the terrain stands exactly where its picture is on the map.
+  const middle = (WORLD.z0 + WORLD.z1) / 2
+  const lay = (texture: Texture, box: { x: number; y: number; width: number; height: number }, y: number, order: number, fragmentShader: string) => {
+    texture.minFilter = LinearMipmapLinearFilter
+    texture.anisotropy = renderer.capabilities.getMaxAnisotropy()
+    texture.needsUpdate = true
+    const geometry = new PlaneGeometry(box.width / MAP_UNITS, box.height / MAP_UNITS)
+    geometry.rotateX(-Math.PI / 2)
+    geometry.translate((box.x + box.width / 2 - ANNAPURNA.x) / MAP_UNITS, y, (box.y + box.height / 2 - ANNAPURNA.y) / MAP_UNITS + middle)
+    const material = new ShaderMaterial({
+      vertexShader: GROUND_VERTEX,
+      fragmentShader,
+      transparent: true,
+      premultipliedAlpha: true,
+      depthWrite: false,
+      uniforms: { uMap: { value: texture }, uOpacity: { value: 0 }, uRadius: { value: 1e5 } },
+    })
+    const mesh = new Mesh(geometry, material)
+    mesh.frustumCulled = false
+    mesh.renderOrder = -4 + order
+    scene.add(mesh)
+    return { texture, geometry, material }
+  }
+  const grounds = [lay(new Texture(reliefImage), NEPAL_BOX, 0, 0, GROUND_FRAGMENT), lay(new Texture(detailImage), NEPAL_DETAIL, 0.02, 1, GROUND_FRAGMENT)]
+  const groundMaterials = grounds.map((ground) => ground.material)
+  const borderTexture = new CanvasTexture(drawBorder())
+  borderTexture.format = RedFormat
+  const border = lay(borderTexture, NEPAL_BOX, 0.04, 3, BORDER_FRAGMENT)
+  // From the top of the dive the terrain is too small on screen for its mesh to
+  // draw cleanly, so its flat picture stands in for it there, as in the intro.
+  const span = { x: WORLD.x1 - WORLD.x0, z: WORLD.z1 - WORLD.z0 }
+  const standIn = lay(
+    new Texture(massifImage),
+    { x: ANNAPURNA.x + WORLD.x0 * MAP_UNITS, y: ANNAPURNA.y - (span.z / 2) * MAP_UNITS, width: span.x * MAP_UNITS, height: span.z * MAP_UNITS },
+    0.03,
+    2,
+    GROUND_FRAGMENT,
+  )
 
   const terrainMaterial = new ShaderMaterial({
     vertexShader: TERRAIN_VERTEX,
@@ -411,6 +538,7 @@ export async function createRange(canvas: HTMLCanvasElement): Promise<RangeScene
       uTints: { value: PEAKS.map((peak) => new Color(peak.tint)) },
       uGlow: { value: 0 },
       uMap: { value: 0 },
+      uShow: { value: 1 },
       uLamp: { value: new Vector3(0, 10, LAMP.depth) },
       uLampAt: { value: new Vector2() },
       uLampReach: { value: 400 },
@@ -471,7 +599,7 @@ export async function createRange(canvas: HTMLCanvasElement): Promise<RangeScene
 
   let view: Frame = frame(1600, 1000)
   let size = { width: 1600, height: 1000 }
-  let pullBack = 1
+  let wide: MapView = { x: 0, z: 0, span: 300 }
   let scroll = 0
   let pointer = 0
   // Where the warm sun is headed and where it is, as shares of the hero's size.
@@ -480,6 +608,45 @@ export async function createRange(canvas: HTMLCanvasElement): Promise<RangeScene
   let lastSeconds = 0
   let drift = 0
   let arrival = 0
+
+  // Puts the camera where the scroll, the pointer, and the arrival have it.
+  const pose = () => {
+    const half = (degrees: number) => Math.tan((degrees * Math.PI) / 360)
+    // At rest: level, aimed at eye height over the massif.
+    const restAim = { x: drift * 0.9, y: EYE + scroll * 1.1, z: 0 }
+    const restReach = (view.distance - scroll * 5) * half(view.fov)
+
+    // On the map: a long lens from very high, straight down, so the ground is
+    // drawn flat and to scale, exactly as the intro's own map of Nepal shows it.
+    // The lens is shifted, so the camera stands off to the side of the point
+    // that is drawn in the middle of the screen.
+    const ground = wide.span / size.width
+    const topAim = { x: wide.x + view.shiftX * size.width * ground, y: 0, z: wide.z + view.shiftY * size.height * ground }
+    const topReach = (view.fullHeight * ground) / 2
+
+    // The way down is one move: a steady zoom the whole way, the aim sliding
+    // onto the massif early, and the camera tipping over from straight down to
+    // level while the lens widens, so the peaks stand up as they come closer.
+    // `reach` is half the height of what the camera sees at its aim.
+    const done = 1 - arrival
+    const reach = topReach * Math.pow(restReach / topReach, done)
+    const fov = OVERHEAD_FOV * Math.pow(view.fov / OVERHEAD_FOV, smooth(0.3, 1, done))
+    const tilt = (Math.PI / 2) * (1 - smooth(0.12, 1, done))
+    const slide = smooth(0, 0.6, done)
+    const length = reach / half(fov)
+    camera.fov = fov
+    // The camera can be thousands of units up; the depth range follows it.
+    camera.near = Math.max(1, length - 80)
+    camera.far = length + 900
+    camera.updateProjectionMatrix()
+    camera.position.set(
+      topAim.x + (restAim.x - topAim.x) * slide,
+      topAim.y + (restAim.y - topAim.y) * slide + length * Math.sin(tilt),
+      topAim.z + (restAim.z - topAim.z) * slide + length * Math.cos(tilt),
+    )
+    camera.rotation.set(-tilt, 0, 0)
+  }
+  const spot = new Vector3()
 
   return {
     resize(width, height) {
@@ -501,9 +668,15 @@ export async function createRange(canvas: HTMLCanvasElement): Promise<RangeScene
       lampGoal.x = x
       lampGoal.y = y
     },
-    setArrival(amount, zoom) {
+    setArrival(amount, view) {
       arrival = amount
-      pullBack = zoom
+      wide = view
+    },
+    project(x, z) {
+      pose()
+      camera.updateMatrixWorld()
+      spot.set(x, 0, z).project(camera)
+      return { x: ((spot.x + 1) / 2) * size.width, y: ((1 - spot.y) / 2) * size.height }
     },
     setGlow(amount) {
       terrainMaterial.uniforms.uGlow.value = amount
@@ -521,38 +694,22 @@ export async function createRange(canvas: HTMLCanvasElement): Promise<RangeScene
 
       // The camera eases toward the pointer, and climbs and closes in with the scroll.
       drift += (pointer - drift) * 0.05
-      const half = (degrees: number) => Math.tan((degrees * Math.PI) / 360)
-      // At rest: level, aimed at eye height over the massif.
-      const restAim = { x: drift * 0.9, y: EYE + scroll * 1.1, z: 0 }
-      const restReach = (view.distance - scroll * 5) * half(view.fov)
+      pose()
 
-      // Overhead: a long lens from very high, so the ground reads as a flat map.
-      // The lens is shifted, so the camera stands off to the side of the point
-      // that is drawn in the middle of the screen.
-      const ground = overheadSpan(size.width, size.height) / size.width / pullBack
-      const topAim = { x: OVERHEAD.x + view.shiftX * size.width * ground, y: 1, z: OVERHEAD.z + view.shiftY * size.height * ground }
-      const topReach = (view.fullHeight * ground) / 2
-
-      // In between, the camera swings down on an arc about its aim while the lens
-      // widens. `reach` is half the height of what it sees at the aim.
-      const a = arrival
-      const fov = view.fov * Math.pow(OVERHEAD_FOV / view.fov, a)
-      const reach = restReach * Math.pow(topReach / restReach, a)
-      const length = reach / half(fov)
-      const tilt = (Math.PI / 2) * a
-      camera.fov = fov
-      camera.updateProjectionMatrix()
-      camera.position.set(
-        restAim.x + (topAim.x - restAim.x) * a,
-        restAim.y + (topAim.y - restAim.y) * a + length * Math.sin(tilt),
-        restAim.z + (topAim.z - restAim.z) * a + length * Math.cos(tilt),
-      )
-      camera.rotation.set(-tilt, 0, 0)
-
-      // The map look gives way to sunlight, cloud, and stars as the camera tilts.
-      const flat = Math.min(1, Math.max(0, (a - 0.45) / 0.5))
-      const show = 1 - Math.min(1, Math.max(0, (a - 0.35) / 0.5))
-      terrainMaterial.uniforms.uMap.value = flat * flat * (3 - 2 * flat)
+      // The map and its flat look give way to sunlight, cloud, and stars on the
+      // last stretch, once the range fills the view.
+      const show = 1 - smooth(0.08, 0.34, arrival)
+      terrainMaterial.uniforms.uMap.value = smooth(0.1, 0.38, arrival)
+      groundMaterials.forEach((material) => {
+        material.uniforms.uOpacity.value = smooth(0.05, 0.16, arrival)
+        // From the whole country down to a ring just outside the terrain.
+        material.uniforms.uRadius.value = 26 * Math.pow(400 / 26, smooth(0.14, 0.62, arrival))
+      })
+      // The terrain takes over from its picture while both still look the same.
+      terrainMaterial.uniforms.uShow.value = 1 - smooth(0.72, 0.95, arrival)
+      standIn.material.uniforms.uOpacity.value = smooth(0.58, 0.72, arrival)
+      // The border goes first, while it is still a fine line.
+      border.material.uniforms.uOpacity.value = smooth(0.62, 0.9, arrival)
       stars.material.uniforms.uShow.value = show
       puffMaterial.uniforms.uShow.value = show
       cloudMaterials.forEach((material) => (material.uniforms.uShow.value = show))
@@ -570,6 +727,11 @@ export async function createRange(canvas: HTMLCanvasElement): Promise<RangeScene
       puffs.geometry.dispose()
       puffMaterial.dispose()
       shade.dispose()
+      ;[...grounds, border, standIn].forEach(({ texture, geometry, material }) => {
+        texture.dispose()
+        geometry.dispose()
+        material.dispose()
+      })
       renderer.dispose()
     },
   }
