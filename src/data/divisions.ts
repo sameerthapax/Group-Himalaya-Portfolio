@@ -42,7 +42,7 @@ export const divisions: Division[] = [
         name: 'SAIC Maxus',
         tag: 'National distribution',
         body: 'Himalaya Motrox Ltd. serves as the authorized importer and distributor of Maxus in Nepal, focused on advanced mobility with a strong emphasis on innovation, performance, and sustainability, particularly in the electric and premium vehicle segments.',
-        image: '/images/divisions/brand-maxus.webp',
+        image: '/images/divisions/maxus-expo.webp',
       },
       {
         name: 'Changan Deepal',
@@ -72,7 +72,7 @@ export const divisions: Division[] = [
     slug: 'dongfeng-yunnan',
     name: 'Dongfeng Yunnan',
     accent: 'sky',
-    image: '/images/divisions/dongfeng-yunnan.webp',
+    image: '/images/divisions/dongfeng-buses.webp',
     eyebrow: 'Commercial EV buses',
     heading: 'Electric buses for the routes Nepal runs on.',
     summary: 'Commercial electric buses for public transport, education, and tourism operators in Nepal.',

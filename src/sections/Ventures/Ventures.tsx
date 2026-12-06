@@ -73,7 +73,7 @@ export default function Ventures() {
             >
               <span className={styles.frame}>
                 <img
-                  src={ventures.pictures[division.slug] ?? division.image}
+                  src={division.image}
                   style={{ objectPosition: ventures.focus[division.slug] }}
                   alt=""
                   loading="lazy"

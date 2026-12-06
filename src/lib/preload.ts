@@ -1,7 +1,7 @@
 // Everything the first minute of browsing needs, fetched while the intro plays
 // so scrolling and page changes never wait on the network.
 import { divisions } from '@/data/divisions'
-import { giving, moments, ventures } from '@/data/home'
+import { giving, moments } from '@/data/home'
 
 // Route chunks. routes.tsx loads pages through these, so a preloaded page is
 // already in the module cache when its route is visited.
@@ -16,7 +16,7 @@ export const pages = {
 
 const images = [
   ...new Set([
-    ...divisions.map((division) => ventures.pictures[division.slug] ?? division.image),
+    ...divisions.map((division) => division.image),
     ...moments.items.map((item) => item.image),
     ...giving.images,
     '/images/about/chairman.webp',

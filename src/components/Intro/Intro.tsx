@@ -12,7 +12,7 @@ const SHOTS = [
   ...divisions.map((division) => ({ label: division.name, image: division.image })),
   { label: 'Force Motors', image: '/images/divisions/brand-force.webp' },
   { label: 'Hotel Crowne Imperial', image: '/images/divisions/crowne-imperial.webp' },
-  { label: 'SAIC Maxus', image: '/images/divisions/brand-maxus.webp' },
+  { label: 'SAIC Maxus', image: '/images/divisions/maxus-expo.webp' },
   { label: 'Anaki Bar & Lounge', image: '/images/divisions/anaki.webp' },
 ]
 

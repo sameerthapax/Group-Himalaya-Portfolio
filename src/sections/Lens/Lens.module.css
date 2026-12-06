@@ -29,13 +29,12 @@
   opacity: 0.45;
 }
 
-/* The frame keeps the 16:10 shape the detail boxes were measured on. */
+/* All the room between the heading and the names. Lens.tsx fits each
+   photograph whole inside it, as large as it will go. */
 .frame {
   position: relative;
-  align-self: center;
-  justify-self: center;
-  width: min(100%, calc((100svh - var(--header-height) - 17rem) * 1.6));
-  aspect-ratio: 16 / 10;
+  width: 100%;
+  height: 100%;
 }
 
 /* The window: frame-sized, scaled down onto a detail by the script, with its
@@ -50,15 +49,11 @@
 
 .window {
   overflow: hidden;
-  background: var(--color-snow-2);
 }
 
+/* Each photograph is placed whole inside the frame by Lens.tsx */
 .inner img {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
   transform-origin: 0 0;
   will-change: transform, opacity;
 }
@@ -162,10 +157,4 @@
   background: var(--color-ink-text);
   transform: scaleX(0);
   transform-origin: left;
-}
-
-@media (max-width: 700px) {
-  .frame {
-    width: 100%;
-  }
 }

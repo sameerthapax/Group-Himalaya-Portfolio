@@ -11,14 +11,22 @@ const STEP = 0.95
 const RADIUS = 10
 
 type Box = [number, number, number, number]
-const FULL: Box = [0, 0, 1, 1]
+// A photograph is never cropped: it is fitted whole inside the frame, as large
+// as the frame allows. Returns where it sits (`whole`) and where its detail
+// sits (`detail`), both as fractions of a frame of the given shape.
+function fit(aspect: number, box: Box, frameAspect: number): { whole: Box; detail: Box } {
+  const w = Math.min(1, aspect / frameAspect)
+  const h = Math.min(1, frameAspect / aspect)
+  const whole: Box = [(1 - w) / 2, (1 - h) / 2, w, h]
+  return { whole, detail: [whole[0] + box[0] * w, whole[1] + box[1] * h, box[2] * w, box[3] * h] }
+}
 
 const items = divisions.map((division) => ({
   slug: division.slug,
   name: division.name,
   tag: ventures.tags[division.slug],
-  image: ventures.pictures[division.slug] ?? division.image,
-  detail: ventures.details[division.slug],
+  image: division.image,
+  ...ventures.details[division.slug],
 }))
 
 const ease = gsap.parseEase('power2.inOut')
@@ -26,7 +34,8 @@ const mix = (a: Box, b: Box, t: number): Box => [0, 1, 2, 3].map((k) => a[k] + (
 // Progress of one phase inside a step, eased.
 const phase = (t: number, from: number, to: number) => ease(gsap.utils.clamp(0, 1, (t - from) / (to - from)))
 
-// The eight businesses as one held frame that reads sideways. Between two
+// The eight businesses as one held frame that reads sideways. Every photograph
+// is shown whole, never cropped. Between two
 // photographs the frame closes in on one detail of the first (a van, a key, a
 // set of plans), carries it across while it turns into a detail of the next,
 // then opens out again on the new photograph. The names run along the bottom
@@ -57,6 +66,8 @@ export default function Lens() {
       let width = 1
       let height = 1
       let offsets: number[] = []
+      // Where each photograph and its detail sit in the frame, for the frame's current shape.
+      let fits = items.map((item) => fit(item.aspect, item.box, 1.6))
       let current = 0
       let shownLabel = -1
 
@@ -64,16 +75,23 @@ export default function Lens() {
         width = frame.offsetWidth
         height = frame.offsetHeight
         offsets = names.map((name) => name.offsetLeft)
+        fits = items.map((item) => fit(item.aspect, item.box, width / height))
+        photos.forEach((photo, i) => {
+          const [x, y, w, h] = fits[i].whole
+          Object.assign(photo.style, { left: `${x * 100}%`, top: `${y * 100}%`, width: `${w * 100}%`, height: `${h * 100}%` })
+        })
       }
 
-      // Place photograph `index` so that its detail box fills the window `lens`
-      // (both in frame fractions), without stretching it.
+      // Place photograph `index` so that its detail fills the window `lens`
+      // (both in frame fractions), without stretching it. The photograph's own
+      // corner is its transform origin, hence the offsets from `whole`.
       const place = (index: number, lens: Box, opacity: number) => {
         const photo = photos[index]
-        const [bx, by, bw, bh] = items[index].detail.box
+        const [ox, oy] = fits[index].whole
+        const [bx, by, bw, bh] = fits[index].detail
         const scale = Math.max(lens[2] / bw, lens[3] / bh)
-        const x = (lens[0] + lens[2] / 2 - scale * (bx + bw / 2)) * width
-        const y = (lens[1] + lens[3] / 2 - scale * (by + bh / 2)) * height
+        const x = (lens[0] + lens[2] / 2 - ox - scale * (bx + bw / 2 - ox)) * width
+        const y = (lens[1] + lens[3] / 2 - oy - scale * (by + bh / 2 - oy)) * height
         photo.style.transform = `translate(${x}px, ${y}px) scale(${scale})`
         photo.style.opacity = String(opacity)
         photo.style.visibility = opacity > 0 ? 'visible' : 'hidden'
@@ -83,17 +101,17 @@ export default function Lens() {
         const position = progress * last
         const index = Math.min(last - 1, Math.floor(position))
         const t = position - index
-        const from = items[index].detail.box
-        const to = items[index + 1].detail.box
+        const from = fits[index].detail
+        const to = fits[index + 1].detail
 
         // Close in on the detail, carry it across, open out on the next photograph.
         const closing = phase(t, 0.12, 0.38)
         const carrying = phase(t, 0.38, 0.64)
         const opening = phase(t, 0.64, 0.9)
         let lens: Box
-        if (carrying <= 0) lens = mix(FULL, from, closing)
+        if (carrying <= 0) lens = mix(fits[index].whole, from, closing)
         else if (opening <= 0) lens = mix(from, to, carrying)
-        else lens = mix(to, FULL, opening)
+        else lens = mix(to, fits[index + 1].whole, opening)
 
         const sx = lens[2]
         const sy = lens[3]
@@ -123,7 +141,7 @@ export default function Lens() {
         const labelled = carrying < 0.5 ? index : index + 1
         if (labelled !== shownLabel) {
           shownLabel = labelled
-          label.textContent = items[labelled].detail.label
+          label.textContent = items[labelled].label
         }
         label.style.transform = `translate(${tx}px, ${ty + sy * height + 12}px)`
         label.style.opacity = String(closed)
