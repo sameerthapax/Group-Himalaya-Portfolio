@@ -77,7 +77,9 @@ renders NotFound.
   itself (no parallax, no clip reveals, no pinning), which keeps scrolling smooth.
 - `Lens` is the one held scene on Home: the business photographs change sideways, each handing one
   measured detail to the next. The detail boxes are in `ventures.details` in `data/home.ts`; a new
-  division needs one, measured as fractions of its whole photograph.
+  division needs one, measured as fractions of its whole photograph. The closed window makes one long
+  jump to a far part of the stage between two businesses. On phones (700px and under) the same held
+  scene is a plain slide show: whole photographs sliding past sideways.
 - The Home hero's backdrop is `Range`: a 3D Himalayan range whose main massif has the logo mark's skyline
   and whose four summits are lit in the logo's colors. The terrain is baked by `scripts/build-terrain.mjs`
   (logo-shaped peaks, ridged noise, simulated erosion) into a height image and a shading image; the scene

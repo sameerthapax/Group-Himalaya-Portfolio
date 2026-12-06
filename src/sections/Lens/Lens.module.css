@@ -31,6 +31,11 @@
 
 /* All the room between the heading and the names. Lens.tsx fits each
    photograph whole inside it, as large as it will go. */
+.stage {
+  position: relative;
+  min-height: 0;
+}
+
 .frame {
   position: relative;
   display: block;
@@ -167,4 +172,12 @@
   background: var(--color-ink-text);
   transform: scaleX(0);
   transform-origin: left;
+}
+
+/* Phones (SLIDES in Lens.tsx): the photographs slide past sideways, so they
+   must be seen beyond the frame, out to the edges of the screen. */
+@media (max-width: 700px) {
+  .window {
+    overflow: visible;
+  }
 }
