@@ -1,0 +1,87 @@
+# nav-footer
+
+Extracted from `source/assets/MainWrapper-BLRfKfqo.js` by `scripts/extract-content.mjs`.
+Strings appear in source order, labeled with the property they were assigned to.
+
+- **name:** About Organization
+- **name:** Organization History
+- **name:** Corporate Profile
+- **name:** Chairman's Message
+- **name:** Automobile
+- **name:** Dongfeng Yunnan
+- **name:** Real Estate & Housing
+- **name:** Hospitality
+- **name:** Banking
+- **name:** Agriculture
+- **name:** Engineering
+- **name:** Livents Studios
+- **href:** /
+- **alt:** Logo
+- **href:** /
+- Home
+- About
+- Business
+- **href:** /blog
+- News/Blog
+- **href:** /career
+- Career
+- **href:** /community
+- CSR
+- Contact Us
+- Toggle menu
+- **href:** /
+- Home
+- About
+- Business
+- **href:** /blog
+- News/Blog
+- **href:** /career
+- Career
+- **href:** /community
+- CSR
+- Contact Us
+- Hello! I'd like to chat with you.
+- https://wa.me/${f}?text=${encodeURIComponent(p)}
+- Back to top
+- Chat with us
+- Chat on WhatsApp
+- Strategic partnerships today shape tomorrow's Nepal.
+- Join the Mission
+- Company
+- About
+- Organization History
+- Chairman's Message
+- Corporate Profile
+- Business Sector
+- Automobile
+- Dongfeng Yunnan
+- Real Estate Housing
+- Hospitality
+- Banking
+- Agriculture
+- Engineering
+- Quick Links
+- Home
+- Blog
+- Contact
+- Career
+- Contact Us
+- (+977 061 523848)
+- Location
+- Nayabazar - 11,
+- Pokhara
+- Email
+- info@grouphimalaya.com
+- Business Hours
+- Sun - Fri: 10am - 6pm
+- **alt:** Logo
+- **href:** https://www.facebook.com/himalayaorg/
+- Facebook
+- **href:** https://www.instagram.com/accounts/login/?next=%2Fhimalayaorg%2F&source=omni_redirect&hl=en
+- Instagram
+- **href:** https://np.linkedin.com/company/himalayaorg
+- LinkedIn
+- © Copyright
+- | Crafted by
+- **href:** https://sait.com.np
+- S.A.I.T Solution Nepal

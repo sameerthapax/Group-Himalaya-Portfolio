@@ -1,0 +1,79 @@
+.partners {
+  display: grid;
+  gap: var(--space-4);
+  padding-block: var(--space-5);
+  background: var(--color-snow);
+  color: var(--color-ink-text);
+}
+
+.label {
+  justify-self: center;
+  color: rgb(16 22 42 / 0.6);
+}
+
+.viewport {
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Edge fades as overlays. A mask over a moving track is recomposited every frame. */
+.viewport::before,
+.viewport::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  z-index: 1;
+  width: 12%;
+  pointer-events: none;
+}
+
+.viewport::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--color-snow), transparent);
+}
+
+.viewport::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--color-snow), transparent);
+}
+
+.track {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: clamp(3rem, 7vw, 7rem);
+  padding-right: clamp(3rem, 7vw, 7rem);
+  /* Own background so the logos' multiply blend resolves inside this layer once. */
+  background: var(--color-snow);
+  animation: slide 32s linear infinite;
+  will-change: transform;
+}
+
+.viewport:hover .track {
+  animation-play-state: paused;
+}
+
+.track img {
+  width: auto;
+  height: clamp(2.25rem, 4vw, 3.5rem);
+  max-width: 11rem;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: grayscale(1);
+  opacity: 0.75;
+  transition:
+    filter 0.4s,
+    opacity 0.4s;
+}
+
+.track li:hover img {
+  filter: none;
+  opacity: 1;
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-100%);
+  }
+}

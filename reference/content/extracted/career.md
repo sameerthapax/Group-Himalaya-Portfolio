@@ -1,0 +1,98 @@
+# career
+
+Extracted from `source/assets/Career-CispRH1U.js`, `source/assets/CareerDetail-DDu6YJG1.js` by `scripts/extract-content.mjs`.
+Strings appear in source order, labeled with the property they were assigned to.
+
+- **title:** Meaningful Work
+- **description:** Help children learn through tutoring, workshops, and after-school activities.
+- **title:** Supportive Culture
+- **description:** We value empathy, teamwork, and open communication in everything we do.
+- **title:** Growth Opportunities
+- **description:** Training, mentorship, and a learning-focused environment help you grow.
+- **title:** Work-Life Balance
+- **description:** Flexible schedules and wellness-focused policies ensure a healthy balance.
+- **title:** Inclusive Environment
+- **description:** We welcome diverse backgrounds, experiences, and perspectives.
+- **title:** Global Exposure
+- **description:** Work with international teams, field experts, and community leaders.
+- **title:** Careers | Join Our Mission-Driven Team in Nepal | Himalaya Organization
+- **description:** Explore career opportunities at Himalaya Organization. Join a purpose-driven workplace in Nepal offering meaningful work, growth opportunities, supportive culture, and work-life balance. Be part of empowering communities since 1991.
+- **url:** https://www.himalayaorganization.com/careers
+- Error fetching careers
+- Join Himalaya Organization in Nepal. Currently hiring ${x} position${x>1?`s`:``} including ${e.slice(0,3).map(e=>e.title).join(`, `)}. Purpose-driven careers with growth opportunities since 1991.
+- Join the Mission. Create Real Change.
+- Be part of a team dedicated to empowering communities, uplifting country and building a better future for those who need it most.
+- Why Build Your Career With Us?
+- A purpose-driven workplace where your work creates hope, opportunity, and long term impact
+- Current Job
+- Explore opportunities to join our mission driven team
+- View Details
+- No openings are published right now. Please check back later for opportunities to join our mission-driven team.
+- **href:** https://www.himalayaorganization.com/careers/${n?.slug}
+- ${n.title} | Career Opportunities at Himalaya Organization Nepal
+- Career Detail | Himalaya Organization
+- ${n.title} position at Himalaya Organization. ${n.employment_type} role based in ${n.work_mode===`Remote`?`Remote`:`Pokhara, Nepal`}. Join our mission-driven team and create real change in Nepal's communities.
+- Explore career opportunities at Himalaya Organization. Join a purpose-driven workplace in Nepal offering meaningful work, growth opportunities, and supportive culture.
+- **name:** keywords
+- **content:** ${n?.title}, careers in Nepal, job openings Nepal, ${n?.employment_type} jobs, ${n?.work_mode} jobs Nepal, Himalaya Organization careers, purpose-driven jobs Nepal
+- **name:** robots
+- **content:** index, follow
+- https://schema.org
+- JobPosting
+- Full-time
+- Part-time
+- Contract
+- CONTRACTOR
+- OTHER
+- Remote
+- On-site
+- Organization
+- **name:** Himalaya Organization
+- **sameAs:** https://www.himalayaorganization.com
+- **logo:** https://www.himalayaorganization.com/images/logo.png
+- Place
+- PostalAddress
+- Remote (Nepal)
+- Pokhara
+- **addressRegion:** Gandaki Province
+- **addressCountry:** Nepal
+- MonetaryAmount
+- QuantitativeValue
+- Competitive
+- **unitText:** MONTH
+- Remote Work
+- Pokhara Office
+- **addressCountry:** Nepal
+- PropertyValue
+- **name:** Himalaya Organization
+- BreadcrumbList
+- ListItem
+- **name:** Home
+- **item:** https://www.himalayaorganization.com
+- **name:** Careers
+- **item:** https://www.himalayaorganization.com/careers
+- **href:** /career
+- ← Back to Careers
+- Posted:
+- Deadline:
+- Join our mission-driven team and help create real change in Nepal's communities through this exciting opportunity.
+- Work Mode
+- Employment Type
+- Posted Date
+- Ready to Apply?
+- If you're passionate about making a difference in Nepal, we'd love to hear from you.
+- **href:** /contact
+- Apply Now
+- Quick Actions
+- Interested candidates can review the opening details above and reach out through our contact form.
+- **href:** /contact
+- Contact Us
+- Other Openings
+- **href:** /careers
+- View all
+- No other openings available at this time.
+- Share This Job
+- **href:** https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(l)}
+- Share on Facebook
+- **href:** https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(l)}
+- Share on LinkedIn

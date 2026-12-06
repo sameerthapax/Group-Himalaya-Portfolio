@@ -1,0 +1,62 @@
+# hospitality
+
+Extracted from `source/assets/Hospitality-BpU38nVg.js` by `scripts/extract-content.mjs`.
+Strings appear in source order, labeled with the property they were assigned to.
+
+- **title:** Luxury Resort & Spa
+- **description:** Escape to a sanctuary of peace at Mountain Glory, where modern luxury meets the raw beauty of nature, offering elegantly appointed rooms and holistic wellness treatments.
+- **title:** Conference & Corporate Retreats
+- **description:** Transform your business meetings into inspiring experiences with our state-of-the-art conference halls and tranquil breakout spaces designed for high-level focus and team synergy.
+- **title:** Destination Weddings & Events
+- **description:** Celebrate life's most precious milestones against a backdrop of breathtaking landscapes, supported by our expert event planners and bespoke catering services.
+- **title:** Authentic Culinary Journey
+- **description:** Savor the flavors of the region and the world at our signature restaurants, where farm-to-table ingredients and expert craftsmanship create an unforgettable dining experience.
+- **title:** Curated Tourism & Leisure Packages
+- **description:** Explore the heart of the Himalayas through our tailored excursions, ranging from adventurous mountain treks to cultural tours, ensuring a deep connection with our local heritage.
+- **title:** Hospitality Management
+- **description:** Rooted in the Nepalese tradition of 'Atithi Devo Bhava,' our professional management ensures world-class service standards, operational excellence, and a home-away-from-home feel.
+- **title:** Luxury Resort & Spa
+- **description:** Premium stays in scenic locations blending Himalayan hospitality with modern comforts.
+- **title:** Conference & Events
+- **description:** State-of-the-art conference facilities, event venues, and exceptional dining experiences.
+- **title:** Budget Guesthouses
+- **description:** Comfortable, affordable guesthouses with authentic Nepali cuisine and warm hospitality.
+- **title:** Tailored Packages
+- **description:** Custom packages for tourism, corporate retreats, weddings, and group travel.
+- **tag:** 5-Star Luxury Resort
+- **name:** Mountain Glory Forest Resort & Spa
+- **location:** Pokhara, Nepal
+- **description:** A 5-star luxury nature retreat located near Pokhara, Nepal, offering a serene escape surrounded by lush hills and views of the Annapurna range and Seti River valley. Designed to blend comfort with nature, the resort provides a premium hospitality experience in a peaceful forest setting.
+- **highlights:** Elegantly designed rooms with private balconies and scenic mountain or garden views
+- **highlights:** Full-service spa and wellness center, infinity pool, and fitness facilities
+- **highlights:** In-house restaurant serving Nepali and international cuisine
+- **highlights:** Ideal for leisure stays, destination weddings, corporate events, and family getaways
+- **imageAlt:** Mountain Glory Forest Resort & Spa, Pokhara
+- **tag:** 4-Star Urban Hotel
+- **name:** Hotel Crowne Imperial
+- **location:** Ravi Bhawan, Kuleshwor, Kathmandu
+- **description:** A 4-star luxury hotel offering a blend of modern architecture, panoramic city views, and comprehensive hospitality services. Known for its comfortable stay experience and convenient access to key attractions such as Swayambhunath Stupa and Kathmandu Durbar Square.
+- **highlights:** Sky Lounge rooftop bar offering 360-degree views of the Kathmandu Valley
+- **highlights:** Swimming pool, fitness center, spa, and fully equipped banquet spaces
+- **highlights:** Suited for both leisure and business travelers in the heart of Kathmandu
+- **imageAlt:** Hotel Crowne Imperial, Kathmandu
+- **tag:** Premium Bar & Lounge
+- **name:** Anaki Bar & Lounge
+- **location:** Lakeside, Pokhara
+- **description:** A premier nightlife destination in Pokhara, Anaki Bar & Lounge offers a sophisticated blend of high-energy music, craft cocktails, and a modern aesthetic. Located in the vibrant Lakeside district, it serves as a central hub for both locals and travelers seeking a premium evening experience with live DJ sets and a lively social atmosphere.
+- **highlights:** State-of-the-art sound and lighting system featuring nightly live DJ performances
+- **highlights:** Extensive menu of signature cocktails, fine spirits, and gourmet appetizers
+- **highlights:** Modern, spacious interior with a dedicated dance floor and VIP seating areas
+- **highlights:** Perfect for social gatherings, birthday celebrations, and experiencing Pokhara’s upscale nightlife
+- **imageAlt:** Anaki Bar & Lounge, Lakeside Pokhara
+- Our Properties
+- Signature
+- Two exceptional properties - one in the hills of Pokhara, one in the heart of Kathmandu - delivering world-class hospitality across Nepal.
+- **title:** Hospitality Division | Luxury Resorts & Hotels in Nepal | Himalaya Organization
+- **description:** Experience world-class hospitality at Himalaya Organization's properties including Mountain Glory Forest Resort & Spa in Pokhara and Hotel Crowne Imperial in Kathmandu. Luxury resorts, conference facilities, destination weddings, and authentic Nepali hospitality since 1991.
+- **url:** https://www.himalayaorganization.com/hospitality
+- Nepali Warmth, World-Class Comfort
+- Himalaya Organization's hospitality ventures offer exceptional stays, blending the rich traditions of Himalayan hospitality with modern luxury.
+- At Himalaya Organizations, our Hospitality Division is dedicated to the art of Nepalese service, where every guest is treated with the reverence of Atithi Devo Bhava. Through flagship properties like Mountain Glory Forest Resort & Spa, we blend world class luxury with the serene beauty of our natural landscapes. By integrating holistic wellness with authentic culinary experiences, we ensure every stay offers a profound sense of peace and belonging. Whether for a tranquil retreat or a high level corporate summit, our team provides the meticulous care necessary to elevate your journey.
+- **maintext:** Every Stay, Unforgettable
+- **subtext:** Mountain Glory Forest Resort & Spa trained hospitality professionals, authentic local cuisine, and strategic property locations across Nepal's most scenic destinations - we've built our reputation one memorable stay at a time.

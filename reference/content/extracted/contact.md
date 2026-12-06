@@ -1,0 +1,64 @@
+# contact
+
+Extracted from `source/assets/Contact-DiDfKc_W.js` by `scripts/extract-content.mjs`.
+Strings appear in source order, labeled with the property they were assigned to.
+
+- **form:** Unable to load the verification code. Please refresh the page and try again.
+- First name is required
+- Last name is required
+- Enter a valid phone number
+- Phone number is required
+- Subject is required
+- Message is required
+- Type the code exactly as shown
+- Verification code is required
+- Please wait a moment before sending your message
+- **title:** Contact Us | Get in Touch with Himalaya Organization Nepal
+- **description:** Contact Himalaya Organization in Pokhara, Nepal. Reach out for support, partnership inquiries, automobile sales, agriculture services, banking solutions, or real estate investments. Call +977 061 523848 or email info@grouphimalaya.com.
+- **url:** https://www.himalayaorganization.com/contact
+- We're Here to Listen and Help
+- Get in touch with our team for support, partnership inquiries, or any questions about our work.
+- Thank you for reaching out! Our team will get back to you within 24-48 hours.
+- Send Us a Message
+- Fill out the form and team will get back to you within 24-48 hours.
+- Unable to submit your message right now. Please try again.
+- **name:** website
+- First Name *
+- **name:** firstName
+- **placeholder:** First name
+- First Name
+- Last Name *
+- **name:** lastName
+- **placeholder:** Last name
+- Last Name
+- Phone Number *
+- **name:** phone
+- **placeholder:** Phone Number
+- Phone Number
+- Subject *
+- **name:** subject
+- **placeholder:** Subject
+- Subject
+- Message *
+- **name:** message
+- **placeholder:** Message
+- Message
+- Verification Code *
+- Refresh verification code
+- **title:** Refresh verification code
+- **name:** verificationCode
+- **placeholder:** Type code
+- Verification Code
+- Verified
+- Ready in
+- Submit Message
+- Sending...
+- Contact Information
+- Email Us
+- **href:** mailto:info@grouphimalaya.com
+- info@grouphimalaya.com
+- Call Us
+- **href:** tel:+977061523848
+- +977 061 523848
+- Visit Us
+- Nayabazar - 11, Pokhara

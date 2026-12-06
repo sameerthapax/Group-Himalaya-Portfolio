@@ -1,2 +1,87 @@
 # Group-Himalaya-Portfolio
-Portfolio website of Himalaya Organization. 
+
+Website for Himalaya Organization, replacing https://www.grouphimalaya.com/.
+
+## Stack
+
+Vite 7, React 19, TypeScript (strict), React Router 7, GSAP with `@gsap/react`, Lenis. three.js is not
+installed yet; add it with the first WebGL scene and put scenes in `src/three/`.
+
+## Scripts
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Dev server |
+| `npm run build` | Type-check and build to `dist/` |
+| `npm run lint` | ESLint |
+| `npm run preview` | Serve the production build |
+| `npm run collect` | Re-download the current site into `reference/` (skips files already there) |
+| `node scripts/extract-content.mjs` | Rebuild the extracted text in `reference/content/` |
+
+Node 22.12 or newer.
+
+## Layout
+
+```
+index.html
+public/                 assets the site serves: images/ media/ fonts/ docs/ (lowercase, created as needed)
+reference/              untouched copy of the current site's assets and text; see reference/README.md
+scripts/                collect-site.mjs, extract-content.mjs
+src/
+  main.tsx              mounts the router
+  routes.tsx            route table, one line per route, pages lazy-loaded
+  App.tsx               root layout: Intro, Transition, Header, <Outlet/>, Footer, smooth scroll, scroll reset per page
+  lib/gsap.ts           the only place GSAP plugins are registered
+  lib/lenis.ts          smooth-scroll singleton tied to the GSAP ticker, named scroll locks, scrollToTarget
+  lib/curtain.ts        lets page entrances wait for the intro or transition curtain to lift
+  lib/preload.ts        route chunks, fonts, and home images fetched while the intro plays
+  hooks/                useLenis, useMediaQuery, useScrollReveal
+  styles/               tokens.css (variables), fonts.css, global.css (reset, base, shared primitives)
+  data/                 typed content: site.ts, home.ts, divisions.ts, about.ts, community.ts, types.ts
+  components/           shared UI: Intro, Transition, Header, Footer, Logo, Peaks, PageHero, SplitText, StatRow, Arrow
+  sections/             scroll scenes: Hero, Statement, Lens (Ventures with reduced motion), Moments, Chairman, Giving, Partners, Journey
+  pages/                Home, About, Division, Community, Contact, NotFound
+```
+
+## Routes
+
+`/`, `/about` (with `#journey` and `#chairman`), `/business/:slug`, `/community`, `/contact`. Anything else
+renders NotFound.
+
+## Conventions
+
+- One folder per component, section, or page: `Name/Name.tsx` + `Name.module.css`. Default export, no index
+  files.
+- Styling is CSS Modules. `src/styles/` holds tokens, fonts, base rules, and the few shared primitives. Use the variables in
+  `tokens.css` instead of raw values.
+- Import `gsap`, `ScrollTrigger`, and `useGSAP` from `@/lib/gsap`, never from `gsap` directly.
+- Animate with `useGSAP(() => { ... }, { scope: ref })` and refs or scoped selectors. No
+  `document.querySelector`. `src/sections/Hero/Hero.tsx` shows the pattern.
+- Wrap motion in `gsap.matchMedia(root)` so `prefers-reduced-motion` is respected. Pass the scope ref:
+  selectors inside `matchMedia().add()` are not scoped by `useGSAP` and will otherwise match other components.
+- Simple scroll reveals are declarative. Call `useScrollReveal(ref)` in the page and mark elements with
+  `data-reveal`, `data-reveal-stagger`, `data-clip`, or `data-parallax`.
+- Shared primitives live in `global.css`: `.container`, `.eyebrow`, `.display`, `.serif`, `.btn`,
+  `.btn--solid`. `global.css` is imported before the router in `main.tsx` so module styles can override them.
+- Do not use ScrollTrigger `containerAnimation` or rely on scroll position at mount. Pages are remounted on
+  navigation and `ScrollReset` in `App.tsx` returns to the top before a page builds its triggers.
+- Copy lives in `src/data/` as typed objects, not inline in components.
+- Below its hero, Home is told in pictures: one image, a few words at most. Picture choices, crops, and
+  lines are in `src/data/home.ts`. Photos there only fade and rise in; nothing is animated by the scroll
+  itself (no parallax, no clip reveals, no pinning), which keeps scrolling smooth.
+- `Lens` is the one held scene on Home: the business photographs change sideways, each handing one
+  measured detail to the next. The detail boxes are in `ventures.details` in `data/home.ts`; a new
+  division needs one, measured on its photograph in a 16:10 frame.
+- `@/` is an alias for `src/`.
+- A new page is a folder in `src/pages/` plus one entry in `src/routes.tsx`. A new business division is one
+  entry in `src/data/divisions.ts`; `/business/:slug` renders it.
+- Assets move from `reference/` into `public/` only when a page uses them, optimized on the way.
+- Performance rules: animate `transform` and `opacity` only. No `backdrop-filter`, no animated `clip-path` or
+  `mask` on large areas, and no animating children of one big SVG (the whole SVG repaints). Give each moving
+  layer its own element, as `Peaks` does.
+- The intro is the preloader. Add a new page's chunk to `pages` in `lib/preload.ts` and use it from
+  `routes.tsx`; add above-the-fold images to the list there.
+- Page transitions are automatic for any internal `<a>` or `<Link>` (see `Transition`). Page entrance
+  animations should start from `onCurtainUp()` so they play when the page is revealed.
+- `components/Intro/letters.ts` is generated: outlines of the intro's letters (from the Sora font) and the
+  logo mark split into eight arms, so each letter of HIMALAYA can morph into one arm.

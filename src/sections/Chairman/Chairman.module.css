@@ -1,0 +1,131 @@
+.chairman {
+  padding-block: var(--space-8);
+  background: var(--color-snow);
+  color: var(--color-ink-text);
+  /* The offset block behind the portrait reaches past the gutter on small screens */
+  overflow-x: clip;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+  align-items: center;
+  gap: var(--space-7);
+}
+
+.portrait {
+  position: relative;
+}
+
+/* Offset block in the brand colors behind the portrait */
+.portrait::before {
+  content: '';
+  position: absolute;
+  inset: 8% -6% -6% 8%;
+  border-radius: var(--radius);
+  background: conic-gradient(
+    from 210deg,
+    var(--brand-blue-deep) 0 25%,
+    var(--brand-red) 25% 50%,
+    var(--brand-sky) 50% 75%,
+    var(--brand-amber) 75%
+  );
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 5 / 6;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--color-snow-2);
+}
+
+.frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.copy :global(.eyebrow) {
+  color: rgb(16 22 42 / 0.6);
+}
+
+.quote {
+  position: relative;
+  margin-top: var(--space-4);
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 1rem + 3vw, 3.75rem);
+  font-style: italic;
+  letter-spacing: -0.01em;
+  line-height: 1.08;
+}
+
+.mark {
+  position: absolute;
+  top: -0.35em;
+  left: -0.45em;
+  color: var(--brand-red);
+  font-size: 2.2em;
+  line-height: 1;
+  opacity: 0.9;
+}
+
+.note {
+  max-width: 48ch;
+  margin-top: var(--space-4);
+  color: rgb(16 22 42 / 0.7);
+}
+
+.sign {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid rgb(16 22 42 / 0.15);
+}
+
+.sign strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.sign span {
+  color: rgb(16 22 42 / 0.6);
+  font-size: var(--text-sm);
+}
+
+.sign :global(.btn) {
+  border-color: rgb(16 22 42 / 0.25);
+}
+
+.sign :global(.btn)::before {
+  background: var(--color-ink);
+}
+
+.sign :global(.btn):hover {
+  color: var(--color-snow);
+  border-color: var(--color-ink);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .portrait {
+    max-width: 22rem;
+  }
+
+  .mark {
+    position: static;
+    display: block;
+    height: 0.5em;
+  }
+}

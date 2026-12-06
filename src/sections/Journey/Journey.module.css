@@ -1,0 +1,142 @@
+.journey {
+  padding-block: var(--space-8);
+  background: var(--color-ink-2);
+  border-block: 1px solid var(--color-line);
+}
+
+.head {
+  max-width: 46rem;
+}
+
+.title {
+  margin-top: var(--space-4);
+  font-size: var(--text-2xl);
+}
+
+.title em {
+  color: var(--brand-amber);
+}
+
+.list {
+  position: relative;
+  margin-top: var(--space-7);
+}
+
+.items {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.list::before,
+.line {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+}
+
+.list::before {
+  background: var(--color-line);
+}
+
+.line {
+  background: linear-gradient(
+    180deg,
+    var(--brand-blue),
+    var(--brand-red) 35%,
+    var(--brand-sky) 68%,
+    var(--brand-amber)
+  );
+  transform-origin: top;
+}
+
+.item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: clamp(3rem, 8vw, 8rem);
+}
+
+.dot {
+  position: absolute;
+  top: 0.5rem;
+  left: 50%;
+  width: 1rem;
+  height: 1rem;
+  margin-left: -0.5rem;
+  border: 2px solid var(--brand-amber);
+  border-radius: 50%;
+  background: var(--color-ink-2);
+  box-shadow: 0 0 0 6px rgb(249 165 26 / 0.12);
+}
+
+.year {
+  justify-self: end;
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--color-snow);
+}
+
+.card {
+  max-width: 30rem;
+  padding: var(--space-4);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-ink);
+}
+
+.card h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.card p {
+  margin-top: var(--space-2);
+  color: var(--color-mist);
+  font-size: var(--text-sm);
+}
+
+/* Alternate sides */
+.item:nth-of-type(even) .year {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: start;
+}
+
+.item:nth-of-type(even) .card {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: end;
+}
+
+@media (max-width: 900px) {
+  .list::before,
+  .line,
+  .dot {
+    left: 0.5rem;
+  }
+
+  .item,
+  .item:nth-of-type(even) {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+    padding-left: 2.5rem;
+  }
+
+  .year,
+  .item:nth-of-type(even) .year,
+  .item:nth-of-type(even) .card {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+  }
+}

@@ -1,0 +1,1 @@
+var e=`/build/assets/automobile_banner-i45CfJT-.jpg`;export{e as t};
