@@ -1,0 +1,73 @@
+.hero {
+  --accent: var(--brand-amber);
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: min(92svh, 56rem);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero[data-accent='blue'] {
+  --accent: var(--brand-blue);
+}
+
+.hero[data-accent='red'] {
+  --accent: var(--brand-red);
+}
+
+.hero[data-accent='sky'] {
+  --accent: var(--brand-sky);
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Darkening wash for photos only; the Peaks backdrop carries its own shading */
+.media:has(img)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgb(7 11 22 / 0.7), rgb(7 11 22 / 0.25) 35%, rgb(7 11 22 / 0.92) 88%, var(--color-ink)),
+    linear-gradient(90deg, rgb(7 11 22 / 0.55), transparent 70%);
+}
+
+.copy {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  padding-block: calc(var(--header-height) + var(--space-6)) var(--space-6);
+}
+
+.title {
+  max-width: 16ch;
+  font-size: var(--text-3xl);
+}
+
+.title :global(.serif) {
+  color: var(--accent);
+  font-size: 1.08em;
+}
+
+.lead {
+  max-width: 52ch;
+  font-size: var(--text-lg);
+  line-height: 1.5;
+}
+
+.copy::after {
+  content: '';
+  width: 5rem;
+  height: 3px;
+  background: var(--accent);
+}

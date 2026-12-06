@@ -1,0 +1,1347 @@
+{
+  "_AppLayout-4GPfFDdM.js": {
+    "file": "assets/AppLayout-4GPfFDdM.js",
+    "name": "AppLayout",
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "resources/js/app.jsx",
+      "_md-6zwzs48B.js"
+    ],
+    "assets": [
+      "assets/logo-B7yCajRW.png"
+    ]
+  },
+  "_ApplicationLogo-BsKem4Yn.js": {
+    "file": "assets/ApplicationLogo-BsKem4Yn.js",
+    "name": "ApplicationLogo",
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js"
+    ]
+  },
+  "_BusinessFeatures-CbPHDqky.js": {
+    "file": "assets/BusinessFeatures-CbPHDqky.js",
+    "name": "BusinessFeatures",
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "_gsap-BvF2vzMh.js",
+      "_ScrollTrigger-CgaJaZYQ.js"
+    ]
+  },
+  "_DeletionDialog-CTQaZtmg.css": {
+    "file": "assets/DeletionDialog-CTQaZtmg.css",
+    "src": "_DeletionDialog-CTQaZtmg.css"
+  },
+  "_DeletionDialog-CfSmkgJ3.js": {
+    "file": "assets/DeletionDialog-CfSmkgJ3.js",
+    "name": "DeletionDialog",
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "_md-6zwzs48B.js"
+    ],
+    "css": [
+      "assets/DeletionDialog-CTQaZtmg.css"
+    ]
+  },
+  "_Faq-CsqdKj7I.js": {
+    "file": "assets/Faq-CsqdKj7I.js",
+    "name": "Faq",
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js"
+    ]
+  },
+  "_Forceservice1-C2oXFD5j.js": {
+    "file": "assets/Forceservice1-C2oXFD5j.js",
+    "name": "Forceservice1",
+    "assets": [
+      "assets/Forceservice1-r91GU4KM.jpeg"
+    ]
+  },
+  "_Forceservice3-D07Z4KUt.js": {
+    "file": "assets/Forceservice3-D07Z4KUt.js",
+    "name": "Forceservice3",
+    "assets": [
+      "assets/Forceservice2-C0jM55vC.jpeg",
+      "assets/Forceservice3-B4rjHxiV.jpeg"
+    ]
+  },
+  "_GuestLayout-CiWgwiCK.js": {
+    "file": "assets/GuestLayout-CiWgwiCK.js",
+    "name": "GuestLayout",
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "_ApplicationLogo-BsKem4Yn.js"
+    ]
+  },
+  "_InputError-Dk8dpNF8.js": {
+    "file": "assets/InputError-Dk8dpNF8.js",
+    "name": "InputError",
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js"
+    ]
+  },
+  "_InputLabel-DvOc4F2_.js": {
+    "file": "assets/InputLabel-DvOc4F2_.js",
+    "name": "InputLabel",
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js"
+    ]
+  },
+  "_MainWrapper-BLRfKfqo.js": {
+    "file": "assets/MainWrapper-BLRfKfqo.js",
+    "name": "MainWrapper",
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js"
+    ],
+    "assets": [
+      "assets/maxus_black-Du9eazHZ.png",
+      "assets/logo2-BhElCGGZ.png"
+    ]
+  },
+  "_MyTable-DEsUL7bq.js": {
+    "file": "assets/MyTable-DEsUL7bq.js",
+    "name": "MyTable",
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "_md-6zwzs48B.js"
+    ]
+  },
+  "_NewsArticle-B10kj277.js": {
+    "file": "assets/NewsArticle-B10kj277.js",
+    "name": "NewsArticle",
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js"
+    ],
+    "assets": [
+      "assets/news_one_image-CJB46gQH.jpeg",
+      "assets/news_two_image-DAHeVUKo.jpeg",
+      "assets/news_three_image-BLYY0ZbF.jpeg",
+      "assets/news_four_image-XbKnAJ2N.jpg",
+      "assets/news_five_image-C72eIs-H.jpg",
+      "assets/newsimagesix-DYaB23Ls.jpg"
+    ]
+  },
+  "_PrimaryButton-BSfZjE2X.js": {
+    "file": "assets/PrimaryButton-BSfZjE2X.js",
+    "name": "PrimaryButton",
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js"
+    ]
+  },
+  "_SEO-Cji78gva.js": {
+    "file": "assets/SEO-Cji78gva.js",
+    "name": "SEO",
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js"
+    ]
+  },
+  "_ScrollTrigger-CgaJaZYQ.js": {
+    "file": "assets/ScrollTrigger-CgaJaZYQ.js",
+    "name": "ScrollTrigger",
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js"
+    ]
+  },
+  "_TextInput-Dtl7Z6Wy.js": {
+    "file": "assets/TextInput-Dtl7Z6Wy.js",
+    "name": "TextInput",
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js"
+    ]
+  },
+  "_about1-Dg0HiNej.js": {
+    "file": "assets/about1-Dg0HiNej.js",
+    "name": "about1",
+    "assets": [
+      "assets/about1-z-Asjc3T.jpg"
+    ]
+  },
+  "_agriculture-BA9QYfzF.js": {
+    "file": "assets/agriculture-BA9QYfzF.js",
+    "name": "agriculture",
+    "assets": [
+      "assets/agriculture-DmeP9GCM.png"
+    ]
+  },
+  "_automobile_banner-B0Z1OCnA.js": {
+    "file": "assets/automobile_banner-B0Z1OCnA.js",
+    "name": "automobile_banner",
+    "assets": [
+      "assets/automobile_banner-i45CfJT-.jpg"
+    ]
+  },
+  "_banking-BYa9F_Wb.js": {
+    "file": "assets/banking-BYa9F_Wb.js",
+    "name": "banking",
+    "assets": [
+      "assets/banking-CYK9moRg.avif"
+    ]
+  },
+  "_blog_image-ChfJNTyr.js": {
+    "file": "assets/blog_image-ChfJNTyr.js",
+    "name": "blog_image",
+    "assets": [
+      "assets/blog_image-CmGMEVsZ.avif"
+    ]
+  },
+  "_building-CEVJ9geQ.js": {
+    "file": "assets/building-CEVJ9geQ.js",
+    "name": "building",
+    "assets": [
+      "assets/realestate-BI7vZFk3.webp",
+      "assets/building-CmaioUX2.jpeg"
+    ]
+  },
+  "_chairman-BWXHX5_J.js": {
+    "file": "assets/chairman-BWXHX5_J.js",
+    "name": "chairman",
+    "assets": [
+      "assets/chairman-CG0lCao8.jpeg"
+    ]
+  },
+  "_engineering-DDvv4qdx.js": {
+    "file": "assets/engineering-DDvv4qdx.js",
+    "name": "engineering",
+    "assets": [
+      "assets/engineering-YmzVnRvW.jpg"
+    ]
+  },
+  "_esm-CqLFssKD.js": {
+    "file": "assets/esm-CqLFssKD.js",
+    "name": "esm",
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js"
+    ]
+  },
+  "_farm-cZgjvRK0.js": {
+    "file": "assets/farm-cZgjvRK0.js",
+    "name": "farm",
+    "assets": [
+      "assets/network-B9Jxme8C.png",
+      "assets/construction-n-aVbs1Y.png",
+      "assets/farm-CgxkW-Vv.png"
+    ]
+  },
+  "_gsap-BvF2vzMh.js": {
+    "file": "assets/gsap-BvF2vzMh.js",
+    "name": "gsap",
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js"
+    ]
+  },
+  "_h5-BkmS04wI.js": {
+    "file": "assets/h5-BkmS04wI.js",
+    "name": "h5",
+    "assets": [
+      "assets/h5-DDaWteFM.webp"
+    ]
+  },
+  "_hospitality-Bi43jmIs.js": {
+    "file": "assets/hospitality-Bi43jmIs.js",
+    "name": "hospitality",
+    "assets": [
+      "assets/hospitality-QFQu7Zsf.webp"
+    ]
+  },
+  "_jsx-runtime-Sh_GvvDL.js": {
+    "file": "assets/jsx-runtime-Sh_GvvDL.js",
+    "name": "jsx-runtime"
+  },
+  "_livents_logo-C5k-zbgn.js": {
+    "file": "assets/livents_logo-C5k-zbgn.js",
+    "name": "livents_logo",
+    "assets": [
+      "assets/livents_logo-CUYl5plj.jpeg"
+    ]
+  },
+  "_md-6zwzs48B.js": {
+    "file": "assets/md-6zwzs48B.js",
+    "name": "md",
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js"
+    ]
+  },
+  "_transition-DYHB4cCs.js": {
+    "file": "assets/transition-DYHB4cCs.js",
+    "name": "transition",
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js"
+    ]
+  },
+  "_vision-CTLtb5H5.js": {
+    "file": "assets/vision-CTLtb5H5.js",
+    "name": "vision",
+    "assets": [
+      "assets/vision-BVIykrrq.jpeg"
+    ]
+  },
+  "public/images/2logo.png": {
+    "file": "assets/2logo-BoBCQFs5.png",
+    "src": "public/images/2logo.png"
+  },
+  "public/images/Donfeng 12 M Bus Flyer.pdf": {
+    "file": "assets/Donfeng 12 M Bus Flyer-CeKOQQU2.pdf",
+    "src": "public/images/Donfeng 12 M Bus Flyer.pdf"
+  },
+  "public/images/Donfeng 9 M Bus Flyer.pdf": {
+    "file": "assets/Donfeng 9 M Bus Flyer-55Q0rEC5.pdf",
+    "src": "public/images/Donfeng 9 M Bus Flyer.pdf"
+  },
+  "public/images/Dongfeng EV Bus.pdf": {
+    "file": "assets/Dongfeng EV Bus-BH4orr4T.pdf",
+    "src": "public/images/Dongfeng EV Bus.pdf"
+  },
+  "public/images/Dongfeng Yunnan Log.png": {
+    "file": "assets/Dongfeng Yunnan Log-73kUlrVr.png",
+    "src": "public/images/Dongfeng Yunnan Log.png"
+  },
+  "public/images/DongfengYunnanLogo.png": {
+    "file": "assets/DongfengYunnanLogo-aTbi50a3.png",
+    "src": "public/images/DongfengYunnanLogo.png"
+  },
+  "public/images/Forceservice1.jpeg": {
+    "file": "assets/Forceservice1-r91GU4KM.jpeg",
+    "src": "public/images/Forceservice1.jpeg"
+  },
+  "public/images/Forceservice2.jpeg": {
+    "file": "assets/Forceservice2-C0jM55vC.jpeg",
+    "src": "public/images/Forceservice2.jpeg"
+  },
+  "public/images/Forceservice3.jpeg": {
+    "file": "assets/Forceservice3-B4rjHxiV.jpeg",
+    "src": "public/images/Forceservice3.jpeg"
+  },
+  "public/images/Forceservice4.jpeg": {
+    "file": "assets/Forceservice4-B2oGs90c.jpeg",
+    "src": "public/images/Forceservice4.jpeg"
+  },
+  "public/images/Forceservice5.jpeg": {
+    "file": "assets/Forceservice5-BQg6otKZ.jpeg",
+    "src": "public/images/Forceservice5.jpeg"
+  },
+  "public/images/about1.jpg": {
+    "file": "assets/about1-z-Asjc3T.jpg",
+    "src": "public/images/about1.jpg"
+  },
+  "public/images/about_main.avif": {
+    "file": "assets/about_main-BDdaQ-AJ.avif",
+    "src": "public/images/about_main.avif"
+  },
+  "public/images/advisory.png": {
+    "file": "assets/advisory-CuZNcYyT.png",
+    "src": "public/images/advisory.png"
+  },
+  "public/images/agriculture.png": {
+    "file": "assets/agriculture-DmeP9GCM.png",
+    "src": "public/images/agriculture.png"
+  },
+  "public/images/anaki_bar.jpg": {
+    "file": "assets/anaki_bar-BHdMHo5W.jpg",
+    "src": "public/images/anaki_bar.jpg"
+  },
+  "public/images/automobile_banner.jpg": {
+    "file": "assets/automobile_banner-i45CfJT-.jpg",
+    "src": "public/images/automobile_banner.jpg"
+  },
+  "public/images/automotive2.jpg": {
+    "file": "assets/automotive2-DPJGNNrD.jpg",
+    "src": "public/images/automotive2.jpg"
+  },
+  "public/images/automotive3.jpg": {
+    "file": "assets/deepalshowroom-CqGIxIzX.jpg",
+    "src": "public/images/automotive3.jpg"
+  },
+  "public/images/ayam.jpeg": {
+    "file": "assets/ayam-KDKIBP6E.jpeg",
+    "src": "public/images/ayam.jpeg"
+  },
+  "public/images/banking.avif": {
+    "file": "assets/banking-CYK9moRg.avif",
+    "src": "public/images/banking.avif"
+  },
+  "public/images/blog_image.avif": {
+    "file": "assets/blog_image-CmGMEVsZ.avif",
+    "src": "public/images/blog_image.avif"
+  },
+  "public/images/building.jpeg": {
+    "file": "assets/building-CmaioUX2.jpeg",
+    "src": "public/images/building.jpeg"
+  },
+  "public/images/chairman.jpeg": {
+    "file": "assets/chairman-CG0lCao8.jpeg",
+    "src": "public/images/chairman.jpeg"
+  },
+  "public/images/chairman_new.jpeg": {
+    "file": "assets/chairman_new-DRYYENl3.jpeg",
+    "src": "public/images/chairman_new.jpeg"
+  },
+  "public/images/community.avif": {
+    "file": "assets/community-D96jmlLF.avif",
+    "src": "public/images/community.avif"
+  },
+  "public/images/community.png": {
+    "file": "assets/community-CqNj7ZsF.png",
+    "src": "public/images/community.png"
+  },
+  "public/images/construction.png": {
+    "file": "assets/construction-n-aVbs1Y.png",
+    "src": "public/images/construction.png"
+  },
+  "public/images/csr1.jpg": {
+    "file": "assets/csr1-BP3LOUOu.jpg",
+    "src": "public/images/csr1.jpg"
+  },
+  "public/images/csr2.jpg": {
+    "file": "assets/csr2-CzDVawl_.jpg",
+    "src": "public/images/csr2.jpg"
+  },
+  "public/images/csr3.jpg": {
+    "file": "assets/csr3-BH37b_0X.jpg",
+    "src": "public/images/csr3.jpg"
+  },
+  "public/images/csr4.jpg": {
+    "file": "assets/csr4-C4fNq9AC.jpg",
+    "src": "public/images/csr4.jpg"
+  },
+  "public/images/csr5.jpg": {
+    "file": "assets/csr5-CzzM3KuX.jpg",
+    "src": "public/images/csr5.jpg"
+  },
+  "public/images/csr6.png": {
+    "file": "assets/csr6-C5aDmbgg.png",
+    "src": "public/images/csr6.png"
+  },
+  "public/images/dealership.jpeg": {
+    "file": "assets/dealership-CAhDDEcp.jpeg",
+    "src": "public/images/dealership.jpeg"
+  },
+  "public/images/deepalshowroom.jpg": {
+    "file": "assets/deepalshowroom-CqGIxIzX.jpg",
+    "src": "public/images/automotive3.jpg"
+  },
+  "public/images/dong2.jpeg": {
+    "file": "assets/dong2-BjRWU3w4.jpeg",
+    "src": "public/images/dong2.jpeg"
+  },
+  "public/images/earth.webp": {
+    "file": "assets/earth-Dh470Px2.webp",
+    "src": "public/images/earth.webp"
+  },
+  "public/images/engineering.avif": {
+    "file": "assets/engineering-CK7bIlKQ.avif",
+    "src": "public/images/engineering.avif"
+  },
+  "public/images/engineering.jpg": {
+    "file": "assets/engineering-YmzVnRvW.jpg",
+    "src": "public/images/engineering.jpg"
+  },
+  "public/images/expansion.png": {
+    "file": "assets/expansion-59gB9fzv.png",
+    "src": "public/images/expansion.png"
+  },
+  "public/images/farm.png": {
+    "file": "assets/farm-CgxkW-Vv.png",
+    "src": "public/images/farm.png"
+  },
+  "public/images/fb cover.png": {
+    "file": "assets/fb cover-BnZ5WFLi.png",
+    "src": "public/images/fb cover.png"
+  },
+  "public/images/force_motors_logo.png": {
+    "file": "assets/force_motors_logo-BfjilpmE.png",
+    "src": "public/images/force_motors_logo.png"
+  },
+  "public/images/ford_logo.png": {
+    "file": "assets/ford_logo-BWSz7le_.png",
+    "src": "public/images/ford_logo.png"
+  },
+  "public/images/fordshowroom.jpg": {
+    "file": "assets/fordshowroom-CcLcFdrE.jpg",
+    "src": "public/images/fordshowroom.jpg"
+  },
+  "public/images/forofor.png": {
+    "file": "assets/forofor-DFRQlYUG.png",
+    "src": "public/images/forofor.png"
+  },
+  "public/images/h2.webp": {
+    "file": "assets/h2-Cd6g35WD.webp",
+    "src": "public/images/h2.webp"
+  },
+  "public/images/h5.webp": {
+    "file": "assets/h5-DDaWteFM.webp",
+    "src": "public/images/h5.webp"
+  },
+  "public/images/himal-Photoroom.png": {
+    "file": "assets/himal-Photoroom-DfGS3BBd.png",
+    "src": "public/images/himal-Photoroom.png"
+  },
+  "public/images/homes.png": {
+    "file": "assets/homes-BGg6z9Er.png",
+    "src": "public/images/homes.png"
+  },
+  "public/images/hospitality.avif": {
+    "file": "assets/hospitality-CNAMMRFg.avif",
+    "src": "public/images/hospitality.avif"
+  },
+  "public/images/hospitality.webp": {
+    "file": "assets/hospitality-QFQu7Zsf.webp",
+    "src": "public/images/hospitality.webp"
+  },
+  "public/images/icon_support.webp": {
+    "file": "assets/icon_support-3T6gZkZI.webp",
+    "src": "public/images/icon_support.webp"
+  },
+  "public/images/imperial_image.jpg": {
+    "file": "assets/imperial_image-Dut6oyCN.jpg",
+    "src": "public/images/imperial_image.jpg"
+  },
+  "public/images/kal.png": {
+    "file": "assets/kal-BRVL-zdy.png",
+    "src": "public/images/kal.png"
+  },
+  "public/images/knowledge.webp": {
+    "file": "assets/knowledge-GpK_uirT.webp",
+    "src": "public/images/knowledge.webp"
+  },
+  "public/images/landscape.png": {
+    "file": "assets/landscape-CIjXAFZF.png",
+    "src": "public/images/landscape.png"
+  },
+  "public/images/livents_logo.jpeg": {
+    "file": "assets/livents_logo-CUYl5plj.jpeg",
+    "src": "public/images/livents_logo.jpeg"
+  },
+  "public/images/livents_pratik_kuhad.mp4": {
+    "file": "assets/livents_pratik_kuhad-BGoL8KcU.mp4",
+    "src": "public/images/livents_pratik_kuhad.mp4"
+  },
+  "public/images/livents_sonu_nigam.jpeg": {
+    "file": "assets/livents_sonu_nigam-CXDxaI7H.jpeg",
+    "src": "public/images/livents_sonu_nigam.jpeg"
+  },
+  "public/images/livents_van.jpeg": {
+    "file": "assets/livents_van-DuzhopZz.jpeg",
+    "src": "public/images/livents_van.jpeg"
+  },
+  "public/images/livents_video_one.mp4": {
+    "file": "assets/livents_video_one-D9HXjmD7.mp4",
+    "src": "public/images/livents_video_one.mp4"
+  },
+  "public/images/loan.png": {
+    "file": "assets/loan-gE5H0nYJ.png",
+    "src": "public/images/loan.png"
+  },
+  "public/images/logo.png": {
+    "file": "assets/logo-B7yCajRW.png",
+    "src": "public/images/logo.png"
+  },
+  "public/images/logo2.png": {
+    "file": "assets/logo2-BhElCGGZ.png",
+    "src": "public/images/logo2.png"
+  },
+  "public/images/logobgremoved.png": {
+    "file": "assets/logobgremoved-Bhz1OV78.png",
+    "src": "public/images/logobgremoved.png"
+  },
+  "public/images/mappin.webp": {
+    "file": "assets/mappin-BuYb6brI.webp",
+    "src": "public/images/mappin.webp"
+  },
+  "public/images/maxus_black.png": {
+    "file": "assets/maxus_black-Du9eazHZ.png",
+    "src": "public/images/maxus_black.png"
+  },
+  "public/images/maxusshowroom.jpg": {
+    "file": "assets/maxusshowroom-BBkZlrfP.jpg",
+    "src": "public/images/maxusshowroom.jpg"
+  },
+  "public/images/mechanical.png": {
+    "file": "assets/mechanical-hWpRD4KR.png",
+    "src": "public/images/mechanical.png"
+  },
+  "public/images/mountain_glory_logo.png": {
+    "file": "assets/mountain_glory_logo-BGlgIhg7.png",
+    "src": "public/images/mountain_glory_logo.png"
+  },
+  "public/images/network.png": {
+    "file": "assets/network-B9Jxme8C.png",
+    "src": "public/images/network.png"
+  },
+  "public/images/new_agro.avif": {
+    "file": "assets/new_agro-S6HKiG48.avif",
+    "src": "public/images/new_agro.avif"
+  },
+  "public/images/news_five_image.jpg": {
+    "file": "assets/news_five_image-C72eIs-H.jpg",
+    "src": "public/images/news_five_image.jpg"
+  },
+  "public/images/news_four_image.jpg": {
+    "file": "assets/news_four_image-XbKnAJ2N.jpg",
+    "src": "public/images/news_four_image.jpg"
+  },
+  "public/images/news_one_image.jpeg": {
+    "file": "assets/news_one_image-CJB46gQH.jpeg",
+    "src": "public/images/news_one_image.jpeg"
+  },
+  "public/images/news_three_image.jpeg": {
+    "file": "assets/news_three_image-BLYY0ZbF.jpeg",
+    "src": "public/images/news_three_image.jpeg"
+  },
+  "public/images/news_two_image.jpeg": {
+    "file": "assets/news_two_image-DAHeVUKo.jpeg",
+    "src": "public/images/news_two_image.jpeg"
+  },
+  "public/images/newsimagesix.jpg": {
+    "file": "assets/newsimagesix-DYaB23Ls.jpg",
+    "src": "public/images/newsimagesix.jpg"
+  },
+  "public/images/office.jpeg": {
+    "file": "assets/office-BJ5PTGRf.jpeg",
+    "src": "public/images/office.jpeg"
+  },
+  "public/images/organization_history_update.jpeg": {
+    "file": "assets/organization_history_update-VmtChJL8.jpeg",
+    "src": "public/images/organization_history_update.jpeg"
+  },
+  "public/images/realestate.webp": {
+    "file": "assets/realestate-BI7vZFk3.webp",
+    "src": "public/images/realestate.webp"
+  },
+  "public/images/seed.png": {
+    "file": "assets/seed-KK_nx3xL.png",
+    "src": "public/images/seed.png"
+  },
+  "public/images/showroom.jpeg": {
+    "file": "assets/showroom-YSwzc-S2.jpeg",
+    "src": "public/images/showroom.jpeg"
+  },
+  "public/images/small_icon_five.webp": {
+    "file": "assets/small_icon_five-gpWiYpf6.webp",
+    "src": "public/images/small_icon_five.webp"
+  },
+  "public/images/small_icon_four.webp": {
+    "file": "assets/small_icon_four-DKgvIkrn.webp",
+    "src": "public/images/small_icon_four.webp"
+  },
+  "public/images/small_icon_one.webp": {
+    "file": "assets/small_icon_one-vFvp6q7D.webp",
+    "src": "public/images/small_icon_one.webp"
+  },
+  "public/images/small_icon_six.webp": {
+    "file": "assets/small_icon_six-B-MshlRu.webp",
+    "src": "public/images/small_icon_six.webp"
+  },
+  "public/images/small_icon_three.webp": {
+    "file": "assets/small_icon_three-CirqDffP.webp",
+    "src": "public/images/small_icon_three.webp"
+  },
+  "public/images/small_icon_two.webp": {
+    "file": "assets/small_icon_two-DF0F1uwV.webp",
+    "src": "public/images/small_icon_two.webp"
+  },
+  "public/images/vision.jpeg": {
+    "file": "assets/vision-BVIykrrq.jpeg",
+    "src": "public/images/vision.jpeg"
+  },
+  "public/images/writingboard.webp": {
+    "file": "assets/writingboard-p0qS1xtc.webp",
+    "src": "public/images/writingboard.webp"
+  },
+  "resources/js/Pages/About.jsx": {
+    "file": "assets/About-CGutjc1i.js",
+    "name": "About",
+    "src": "resources/js/Pages/About.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "_gsap-BvF2vzMh.js",
+      "_ScrollTrigger-CgaJaZYQ.js",
+      "_automobile_banner-B0Z1OCnA.js",
+      "_banking-BYa9F_Wb.js",
+      "_h5-BkmS04wI.js",
+      "_MainWrapper-BLRfKfqo.js",
+      "_vision-CTLtb5H5.js",
+      "_SEO-Cji78gva.js",
+      "_Faq-CsqdKj7I.js"
+    ],
+    "assets": [
+      "assets/about_main-BDdaQ-AJ.avif",
+      "assets/chairman_new-DRYYENl3.jpeg"
+    ]
+  },
+  "resources/js/Pages/AdminPages/AdminBlog.jsx": {
+    "file": "assets/AdminBlog-W312i5fj.js",
+    "name": "AdminBlog",
+    "src": "resources/js/Pages/AdminPages/AdminBlog.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "resources/js/app.jsx",
+      "_esm-CqLFssKD.js",
+      "_DeletionDialog-CfSmkgJ3.js",
+      "_AppLayout-4GPfFDdM.js",
+      "_md-6zwzs48B.js",
+      "_MyTable-DEsUL7bq.js"
+    ]
+  },
+  "resources/js/Pages/AdminPages/AdminCareer.jsx": {
+    "file": "assets/AdminCareer-D-cks_Qi.js",
+    "name": "AdminCareer",
+    "src": "resources/js/Pages/AdminPages/AdminCareer.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "resources/js/app.jsx",
+      "_esm-CqLFssKD.js",
+      "_DeletionDialog-CfSmkgJ3.js",
+      "_AppLayout-4GPfFDdM.js",
+      "_md-6zwzs48B.js",
+      "_MyTable-DEsUL7bq.js"
+    ]
+  },
+  "resources/js/Pages/AdminPages/AdminDashboard.jsx": {
+    "file": "assets/AdminDashboard-CjU-eBnK.js",
+    "name": "AdminDashboard",
+    "src": "resources/js/Pages/AdminPages/AdminDashboard.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "resources/js/app.jsx",
+      "_AppLayout-4GPfFDdM.js"
+    ]
+  },
+  "resources/js/Pages/AdminPages/AdminLog.jsx": {
+    "file": "assets/AdminLog-MX4kR7pJ.js",
+    "name": "AdminLog",
+    "src": "resources/js/Pages/AdminPages/AdminLog.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "resources/js/app.jsx",
+      "_AppLayout-4GPfFDdM.js",
+      "_MyTable-DEsUL7bq.js"
+    ]
+  },
+  "resources/js/Pages/AdminPages/AdminUser.jsx": {
+    "file": "assets/AdminUser-BKIn486U.js",
+    "name": "AdminUser",
+    "src": "resources/js/Pages/AdminPages/AdminUser.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "resources/js/app.jsx",
+      "_AppLayout-4GPfFDdM.js",
+      "_MyTable-DEsUL7bq.js"
+    ]
+  },
+  "resources/js/Pages/Agriculture.jsx": {
+    "file": "assets/Agriculture-BYY2wqGQ.js",
+    "name": "Agriculture",
+    "src": "resources/js/Pages/Agriculture.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "_gsap-BvF2vzMh.js",
+      "_ScrollTrigger-CgaJaZYQ.js",
+      "_agriculture-BA9QYfzF.js",
+      "_MainWrapper-BLRfKfqo.js",
+      "_SEO-Cji78gva.js",
+      "_Faq-CsqdKj7I.js",
+      "_BusinessFeatures-CbPHDqky.js"
+    ],
+    "assets": [
+      "assets/new_agro-S6HKiG48.avif"
+    ]
+  },
+  "resources/js/Pages/Auth/ConfirmPassword.jsx": {
+    "file": "assets/ConfirmPassword-BacY-X6a.js",
+    "name": "ConfirmPassword",
+    "src": "resources/js/Pages/Auth/ConfirmPassword.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "_InputError-Dk8dpNF8.js",
+      "_InputLabel-DvOc4F2_.js",
+      "_PrimaryButton-BSfZjE2X.js",
+      "_TextInput-Dtl7Z6Wy.js",
+      "_GuestLayout-CiWgwiCK.js"
+    ]
+  },
+  "resources/js/Pages/Auth/ForgotPassword.jsx": {
+    "file": "assets/ForgotPassword-CJhB2LPk.js",
+    "name": "ForgotPassword",
+    "src": "resources/js/Pages/Auth/ForgotPassword.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "_InputError-Dk8dpNF8.js",
+      "_PrimaryButton-BSfZjE2X.js",
+      "_TextInput-Dtl7Z6Wy.js",
+      "_GuestLayout-CiWgwiCK.js"
+    ]
+  },
+  "resources/js/Pages/Auth/Login.jsx": {
+    "file": "assets/Login-DGWJLyRc.js",
+    "name": "Login",
+    "src": "resources/js/Pages/Auth/Login.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "_gsap-BvF2vzMh.js",
+      "_InputError-Dk8dpNF8.js"
+    ]
+  },
+  "resources/js/Pages/Auth/Register.jsx": {
+    "file": "assets/Register-Cf25OeZo.js",
+    "name": "Register",
+    "src": "resources/js/Pages/Auth/Register.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "_InputError-Dk8dpNF8.js",
+      "_InputLabel-DvOc4F2_.js",
+      "_PrimaryButton-BSfZjE2X.js",
+      "_TextInput-Dtl7Z6Wy.js",
+      "_GuestLayout-CiWgwiCK.js"
+    ]
+  },
+  "resources/js/Pages/Auth/ResetPassword.jsx": {
+    "file": "assets/ResetPassword-CugyqVt8.js",
+    "name": "ResetPassword",
+    "src": "resources/js/Pages/Auth/ResetPassword.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "_InputError-Dk8dpNF8.js",
+      "_InputLabel-DvOc4F2_.js",
+      "_PrimaryButton-BSfZjE2X.js",
+      "_TextInput-Dtl7Z6Wy.js",
+      "_GuestLayout-CiWgwiCK.js"
+    ]
+  },
+  "resources/js/Pages/Auth/VerifyEmail.jsx": {
+    "file": "assets/VerifyEmail-La144mP1.js",
+    "name": "VerifyEmail",
+    "src": "resources/js/Pages/Auth/VerifyEmail.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "_PrimaryButton-BSfZjE2X.js",
+      "_GuestLayout-CiWgwiCK.js"
+    ]
+  },
+  "resources/js/Pages/Automobile.jsx": {
+    "file": "assets/Automobile-fhmjlZFM.js",
+    "name": "Automobile",
+    "src": "resources/js/Pages/Automobile.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "_gsap-BvF2vzMh.js",
+      "_ScrollTrigger-CgaJaZYQ.js",
+      "_Forceservice1-C2oXFD5j.js",
+      "_Forceservice3-D07Z4KUt.js",
+      "_automobile_banner-B0Z1OCnA.js",
+      "_MainWrapper-BLRfKfqo.js",
+      "_SEO-Cji78gva.js",
+      "_Faq-CsqdKj7I.js",
+      "_BusinessFeatures-CbPHDqky.js"
+    ],
+    "assets": [
+      "assets/ayam-KDKIBP6E.jpeg",
+      "assets/dealership-CAhDDEcp.jpeg",
+      "assets/Forceservice4-B2oGs90c.jpeg",
+      "assets/Forceservice5-BQg6otKZ.jpeg",
+      "assets/maxusshowroom-BBkZlrfP.jpg",
+      "assets/deepalshowroom-CqGIxIzX.jpg",
+      "assets/fordshowroom-CcLcFdrE.jpg",
+      "assets/dong2-BjRWU3w4.jpeg"
+    ]
+  },
+  "resources/js/Pages/Banking.jsx": {
+    "file": "assets/Banking-CsRv4Rrq.js",
+    "name": "Banking",
+    "src": "resources/js/Pages/Banking.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "_gsap-BvF2vzMh.js",
+      "_ScrollTrigger-CgaJaZYQ.js",
+      "_banking-BYa9F_Wb.js",
+      "_MainWrapper-BLRfKfqo.js",
+      "_SEO-Cji78gva.js",
+      "_Faq-CsqdKj7I.js",
+      "_BusinessFeatures-CbPHDqky.js"
+    ]
+  },
+  "resources/js/Pages/Blog.jsx": {
+    "file": "assets/Blog-CSk3f5DM.js",
+    "name": "Blog",
+    "src": "resources/js/Pages/Blog.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "_esm-CqLFssKD.js",
+      "_gsap-BvF2vzMh.js",
+      "_ScrollTrigger-CgaJaZYQ.js",
+      "_blog_image-ChfJNTyr.js",
+      "_MainWrapper-BLRfKfqo.js",
+      "_NewsArticle-B10kj277.js",
+      "_SEO-Cji78gva.js"
+    ]
+  },
+  "resources/js/Pages/BlogDetail.jsx": {
+    "file": "assets/BlogDetail-CgFvoRkZ.js",
+    "name": "BlogDetail",
+    "src": "resources/js/Pages/BlogDetail.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "_esm-CqLFssKD.js",
+      "_blog_image-ChfJNTyr.js",
+      "_MainWrapper-BLRfKfqo.js",
+      "_SEO-Cji78gva.js"
+    ]
+  },
+  "resources/js/Pages/Career.jsx": {
+    "file": "assets/Career-CispRH1U.js",
+    "name": "Career",
+    "src": "resources/js/Pages/Career.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "resources/js/app.jsx",
+      "_esm-CqLFssKD.js",
+      "_MainWrapper-BLRfKfqo.js",
+      "_vision-CTLtb5H5.js",
+      "_SEO-Cji78gva.js"
+    ],
+    "dynamicImports": [
+      "_gsap-BvF2vzMh.js",
+      "_ScrollTrigger-CgaJaZYQ.js"
+    ],
+    "assets": [
+      "assets/small_icon_one-vFvp6q7D.webp",
+      "assets/small_icon_two-DF0F1uwV.webp",
+      "assets/small_icon_three-CirqDffP.webp",
+      "assets/small_icon_four-DKgvIkrn.webp",
+      "assets/small_icon_five-gpWiYpf6.webp",
+      "assets/small_icon_six-B-MshlRu.webp"
+    ]
+  },
+  "resources/js/Pages/CareerDetail.jsx": {
+    "file": "assets/CareerDetail-DDu6YJG1.js",
+    "name": "CareerDetail",
+    "src": "resources/js/Pages/CareerDetail.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "_esm-CqLFssKD.js",
+      "_MainWrapper-BLRfKfqo.js",
+      "_vision-CTLtb5H5.js",
+      "_SEO-Cji78gva.js"
+    ]
+  },
+  "resources/js/Pages/ChairmanMessage.jsx": {
+    "file": "assets/ChairmanMessage-LaI6Dp38.js",
+    "name": "ChairmanMessage",
+    "src": "resources/js/Pages/ChairmanMessage.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "_gsap-BvF2vzMh.js",
+      "_ScrollTrigger-CgaJaZYQ.js",
+      "_chairman-BWXHX5_J.js",
+      "_MainWrapper-BLRfKfqo.js",
+      "_SEO-Cji78gva.js"
+    ]
+  },
+  "resources/js/Pages/Community.jsx": {
+    "file": "assets/Community-Z-SwKydy.js",
+    "name": "Community",
+    "src": "resources/js/Pages/Community.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "_gsap-BvF2vzMh.js",
+      "_ScrollTrigger-CgaJaZYQ.js",
+      "_MainWrapper-BLRfKfqo.js",
+      "_SEO-Cji78gva.js"
+    ],
+    "assets": [
+      "assets/community-D96jmlLF.avif",
+      "assets/csr1-BP3LOUOu.jpg",
+      "assets/csr3-BH37b_0X.jpg",
+      "assets/csr2-CzDVawl_.jpg",
+      "assets/csr4-C4fNq9AC.jpg",
+      "assets/csr5-CzzM3KuX.jpg",
+      "assets/csr6-C5aDmbgg.png"
+    ]
+  },
+  "resources/js/Pages/CompanyProfile.jsx": {
+    "file": "assets/CompanyProfile-Cktg6X2b.js",
+    "name": "CompanyProfile",
+    "src": "resources/js/Pages/CompanyProfile.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "_MainWrapper-BLRfKfqo.js",
+      "_SEO-Cji78gva.js"
+    ]
+  },
+  "resources/js/Pages/Contact.jsx": {
+    "file": "assets/Contact-DiDfKc_W.js",
+    "name": "Contact",
+    "src": "resources/js/Pages/Contact.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "_md-6zwzs48B.js",
+      "_MainWrapper-BLRfKfqo.js",
+      "_SEO-Cji78gva.js"
+    ]
+  },
+  "resources/js/Pages/CorporateProfile.jsx": {
+    "file": "assets/CorporateProfile-Be7-Pep6.js",
+    "name": "CorporateProfile",
+    "src": "resources/js/Pages/CorporateProfile.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "_gsap-BvF2vzMh.js",
+      "_ScrollTrigger-CgaJaZYQ.js",
+      "_about1-Dg0HiNej.js",
+      "_farm-cZgjvRK0.js",
+      "_MainWrapper-BLRfKfqo.js",
+      "_vision-CTLtb5H5.js",
+      "_SEO-Cji78gva.js",
+      "_Faq-CsqdKj7I.js"
+    ],
+    "assets": [
+      "assets/about1-z-Asjc3T.jpg"
+    ]
+  },
+  "resources/js/Pages/Dashboard.jsx": {
+    "file": "assets/Dashboard-_A3YIskU.js",
+    "name": "Dashboard",
+    "src": "resources/js/Pages/Dashboard.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "resources/js/app.jsx",
+      "_AppLayout-4GPfFDdM.js"
+    ]
+  },
+  "resources/js/Pages/Dongfeng.jsx": {
+    "file": "assets/Dongfeng-zbRw-ICG.js",
+    "name": "Dongfeng",
+    "src": "resources/js/Pages/Dongfeng.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "_gsap-BvF2vzMh.js",
+      "_ScrollTrigger-CgaJaZYQ.js",
+      "_MainWrapper-BLRfKfqo.js",
+      "_SEO-Cji78gva.js"
+    ],
+    "assets": [
+      "assets/fb cover-BnZ5WFLi.png",
+      "assets/Dongfeng EV Bus-BH4orr4T.pdf",
+      "assets/Donfeng 9 M Bus Flyer-55Q0rEC5.pdf",
+      "assets/Donfeng 12 M Bus Flyer-CeKOQQU2.pdf"
+    ]
+  },
+  "resources/js/Pages/Engineering.jsx": {
+    "file": "assets/Engineering-CJNQt5xX.js",
+    "name": "Engineering",
+    "src": "resources/js/Pages/Engineering.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "_gsap-BvF2vzMh.js",
+      "_ScrollTrigger-CgaJaZYQ.js",
+      "_engineering-DDvv4qdx.js",
+      "_MainWrapper-BLRfKfqo.js",
+      "_SEO-Cji78gva.js",
+      "_Faq-CsqdKj7I.js",
+      "_BusinessFeatures-CbPHDqky.js"
+    ],
+    "assets": [
+      "assets/engineering-CK7bIlKQ.avif"
+    ]
+  },
+  "resources/js/Pages/ForceService.jsx": {
+    "file": "assets/ForceService-DcMAAmAY.js",
+    "name": "ForceService",
+    "src": "resources/js/Pages/ForceService.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "_gsap-BvF2vzMh.js",
+      "_ScrollTrigger-CgaJaZYQ.js",
+      "_Forceservice1-C2oXFD5j.js",
+      "_Forceservice3-D07Z4KUt.js",
+      "_MainWrapper-BLRfKfqo.js",
+      "_SEO-Cji78gva.js"
+    ]
+  },
+  "resources/js/Pages/HomePage.jsx": {
+    "file": "assets/HomePage-D8Q8K6Lt.js",
+    "name": "HomePage",
+    "src": "resources/js/Pages/HomePage.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "resources/js/app.jsx",
+      "_gsap-BvF2vzMh.js",
+      "_ScrollTrigger-CgaJaZYQ.js",
+      "_Forceservice1-C2oXFD5j.js",
+      "_agriculture-BA9QYfzF.js",
+      "_automobile_banner-B0Z1OCnA.js",
+      "_banking-BYa9F_Wb.js",
+      "_building-CEVJ9geQ.js",
+      "_chairman-BWXHX5_J.js",
+      "_farm-cZgjvRK0.js",
+      "_engineering-DDvv4qdx.js",
+      "_hospitality-Bi43jmIs.js",
+      "_livents_logo-C5k-zbgn.js",
+      "_MainWrapper-BLRfKfqo.js",
+      "_NewsArticle-B10kj277.js",
+      "_SEO-Cji78gva.js",
+      "_Faq-CsqdKj7I.js"
+    ],
+    "assets": [
+      "assets/logobgremoved-Bhz1OV78.png",
+      "assets/automotive2-DPJGNNrD.jpg",
+      "assets/icon_support-3T6gZkZI.webp",
+      "assets/writingboard-p0qS1xtc.webp",
+      "assets/mappin-BuYb6brI.webp",
+      "assets/earth-Dh470Px2.webp",
+      "assets/knowledge-GpK_uirT.webp",
+      "assets/expansion-59gB9fzv.png",
+      "assets/community-CqNj7ZsF.png",
+      "assets/homes-BGg6z9Er.png",
+      "assets/landscape-CIjXAFZF.png",
+      "assets/loan-gE5H0nYJ.png",
+      "assets/seed-KK_nx3xL.png",
+      "assets/mechanical-hWpRD4KR.png",
+      "assets/advisory-CuZNcYyT.png",
+      "assets/force_motors_logo-BfjilpmE.png",
+      "assets/ford_logo-BWSz7le_.png",
+      "assets/mountain_glory_logo-BGlgIhg7.png",
+      "assets/2logo-BoBCQFs5.png",
+      "assets/kal-BRVL-zdy.png",
+      "assets/DongfengYunnanLogo-aTbi50a3.png",
+      "assets/maxus_black-Du9eazHZ.png",
+      "assets/deepalshowroom-CqGIxIzX.jpg",
+      "assets/office-BJ5PTGRf.jpeg",
+      "assets/showroom-YSwzc-S2.jpeg"
+    ]
+  },
+  "resources/js/Pages/Hospitality.jsx": {
+    "file": "assets/Hospitality-BpU38nVg.js",
+    "name": "Hospitality",
+    "src": "resources/js/Pages/Hospitality.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "_gsap-BvF2vzMh.js",
+      "_ScrollTrigger-CgaJaZYQ.js",
+      "_hospitality-Bi43jmIs.js",
+      "_MainWrapper-BLRfKfqo.js",
+      "_SEO-Cji78gva.js",
+      "_Faq-CsqdKj7I.js",
+      "_BusinessFeatures-CbPHDqky.js"
+    ],
+    "assets": [
+      "assets/imperial_image-Dut6oyCN.jpg",
+      "assets/anaki_bar-BHdMHo5W.jpg"
+    ]
+  },
+  "resources/js/Pages/LiventsStudios.jsx": {
+    "file": "assets/LiventsStudios-BKR2ZYx1.js",
+    "name": "LiventsStudios",
+    "src": "resources/js/Pages/LiventsStudios.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "_gsap-BvF2vzMh.js",
+      "_ScrollTrigger-CgaJaZYQ.js",
+      "_livents_logo-C5k-zbgn.js",
+      "_MainWrapper-BLRfKfqo.js",
+      "_SEO-Cji78gva.js"
+    ],
+    "assets": [
+      "assets/livents_van-DuzhopZz.jpeg",
+      "assets/livents_sonu_nigam-CXDxaI7H.jpeg",
+      "assets/livents_video_one-D9HXjmD7.mp4",
+      "assets/livents_pratik_kuhad-BGoL8KcU.mp4"
+    ]
+  },
+  "resources/js/Pages/NotFoundPage.jsx": {
+    "file": "assets/NotFoundPage-ostrP7ic.js",
+    "name": "NotFoundPage",
+    "src": "resources/js/Pages/NotFoundPage.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "_MainWrapper-BLRfKfqo.js"
+    ],
+    "assets": [
+      "assets/forofor-DFRQlYUG.png"
+    ]
+  },
+  "resources/js/Pages/OrganizationHistory.jsx": {
+    "file": "assets/OrganizationHistory-b2If4X1Z.js",
+    "name": "OrganizationHistory",
+    "src": "resources/js/Pages/OrganizationHistory.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "_gsap-BvF2vzMh.js",
+      "_ScrollTrigger-CgaJaZYQ.js",
+      "_about1-Dg0HiNej.js",
+      "_MainWrapper-BLRfKfqo.js",
+      "_SEO-Cji78gva.js",
+      "_Faq-CsqdKj7I.js"
+    ],
+    "assets": [
+      "assets/organization_history_update-VmtChJL8.jpeg"
+    ]
+  },
+  "resources/js/Pages/Profile/Edit.jsx": {
+    "file": "assets/Edit-BYv3mdkV.js",
+    "name": "Edit",
+    "src": "resources/js/Pages/Profile/Edit.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "resources/js/Pages/Profile/Partials/DeleteUserForm.jsx",
+      "_transition-DYHB4cCs.js",
+      "_ApplicationLogo-BsKem4Yn.js",
+      "resources/js/Pages/Profile/Partials/UpdatePasswordForm.jsx",
+      "resources/js/Pages/Profile/Partials/UpdateProfileInformationForm.jsx"
+    ]
+  },
+  "resources/js/Pages/Profile/Partials/DeleteUserForm.jsx": {
+    "file": "assets/DeleteUserForm-DYIx4ozq.js",
+    "name": "DeleteUserForm",
+    "src": "resources/js/Pages/Profile/Partials/DeleteUserForm.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "_transition-DYHB4cCs.js",
+      "_InputError-Dk8dpNF8.js",
+      "_InputLabel-DvOc4F2_.js",
+      "_TextInput-Dtl7Z6Wy.js"
+    ]
+  },
+  "resources/js/Pages/Profile/Partials/UpdatePasswordForm.jsx": {
+    "file": "assets/UpdatePasswordForm-zwKH23uz.js",
+    "name": "UpdatePasswordForm",
+    "src": "resources/js/Pages/Profile/Partials/UpdatePasswordForm.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "_transition-DYHB4cCs.js",
+      "_InputError-Dk8dpNF8.js",
+      "_InputLabel-DvOc4F2_.js",
+      "_PrimaryButton-BSfZjE2X.js",
+      "_TextInput-Dtl7Z6Wy.js"
+    ]
+  },
+  "resources/js/Pages/Profile/Partials/UpdateProfileInformationForm.jsx": {
+    "file": "assets/UpdateProfileInformationForm-B7BnX_Vm.js",
+    "name": "UpdateProfileInformationForm",
+    "src": "resources/js/Pages/Profile/Partials/UpdateProfileInformationForm.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "_transition-DYHB4cCs.js",
+      "_InputError-Dk8dpNF8.js",
+      "_InputLabel-DvOc4F2_.js",
+      "_PrimaryButton-BSfZjE2X.js",
+      "_TextInput-Dtl7Z6Wy.js"
+    ]
+  },
+  "resources/js/Pages/RealEstate.jsx": {
+    "file": "assets/RealEstate-DbQRb8qn.js",
+    "name": "RealEstate",
+    "src": "resources/js/Pages/RealEstate.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js",
+      "_gsap-BvF2vzMh.js",
+      "_ScrollTrigger-CgaJaZYQ.js",
+      "_building-CEVJ9geQ.js",
+      "_MainWrapper-BLRfKfqo.js",
+      "_SEO-Cji78gva.js",
+      "_Faq-CsqdKj7I.js",
+      "_BusinessFeatures-CbPHDqky.js"
+    ]
+  },
+  "resources/js/Pages/Welcome.jsx": {
+    "file": "assets/Welcome-BHfZ4G6T.js",
+    "name": "Welcome",
+    "src": "resources/js/Pages/Welcome.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js"
+    ]
+  },
+  "resources/js/app.jsx": {
+    "file": "assets/app-DzyHFYQJ.js",
+    "name": "app",
+    "src": "resources/js/app.jsx",
+    "isEntry": true,
+    "imports": [
+      "_jsx-runtime-Sh_GvvDL.js"
+    ],
+    "dynamicImports": [
+      "resources/js/Pages/About.jsx",
+      "resources/js/Pages/AdminPages/AdminBlog.jsx",
+      "resources/js/Pages/AdminPages/AdminCareer.jsx",
+      "resources/js/Pages/AdminPages/AdminDashboard.jsx",
+      "resources/js/Pages/AdminPages/AdminLog.jsx",
+      "resources/js/Pages/AdminPages/AdminUser.jsx",
+      "resources/js/Pages/Agriculture.jsx",
+      "resources/js/Pages/Auth/ConfirmPassword.jsx",
+      "resources/js/Pages/Auth/ForgotPassword.jsx",
+      "resources/js/Pages/Auth/Login.jsx",
+      "resources/js/Pages/Auth/Register.jsx",
+      "resources/js/Pages/Auth/ResetPassword.jsx",
+      "resources/js/Pages/Auth/VerifyEmail.jsx",
+      "resources/js/Pages/Automobile.jsx",
+      "resources/js/Pages/Banking.jsx",
+      "resources/js/Pages/Blog.jsx",
+      "resources/js/Pages/BlogDetail.jsx",
+      "resources/js/Pages/Career.jsx",
+      "resources/js/Pages/CareerDetail.jsx",
+      "resources/js/Pages/ChairmanMessage.jsx",
+      "resources/js/Pages/Community.jsx",
+      "resources/js/Pages/CompanyProfile.jsx",
+      "resources/js/Pages/Contact.jsx",
+      "resources/js/Pages/CorporateProfile.jsx",
+      "resources/js/Pages/Dashboard.jsx",
+      "resources/js/Pages/Dongfeng.jsx",
+      "resources/js/Pages/Engineering.jsx",
+      "resources/js/Pages/ForceService.jsx",
+      "resources/js/Pages/HomePage.jsx",
+      "resources/js/Pages/Hospitality.jsx",
+      "resources/js/Pages/LiventsStudios.jsx",
+      "resources/js/Pages/NotFoundPage.jsx",
+      "resources/js/Pages/OrganizationHistory.jsx",
+      "resources/js/Pages/Profile/Edit.jsx",
+      "resources/js/Pages/Profile/Partials/DeleteUserForm.jsx",
+      "resources/js/Pages/Profile/Partials/UpdatePasswordForm.jsx",
+      "resources/js/Pages/Profile/Partials/UpdateProfileInformationForm.jsx",
+      "resources/js/Pages/RealEstate.jsx",
+      "resources/js/Pages/Welcome.jsx"
+    ],
+    "css": [
+      "assets/app-BCGII8eg.css"
+    ],
+    "assets": [
+      "assets/himal-Photoroom-DfGS3BBd.png"
+    ]
+  }
+}

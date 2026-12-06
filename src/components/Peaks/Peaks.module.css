@@ -1,0 +1,61 @@
+.peaks {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--backdrop-plain);
+}
+
+/* The mark's 441 x 171 box, oversized and set low so the peaks rise from the
+   foot of the hero like a range on the horizon, clear of the headline */
+.stage {
+  position: absolute;
+  right: -3vw;
+  bottom: -9%;
+  width: min(80vw, 90rem);
+  aspect-ratio: 441 / 171;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.layer svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Keeps the copy readable on the left and settles the artwork into the page below */
+.shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--color-ink) 0%, rgb(7 11 22 / 0.7) 22%, transparent 52%),
+    linear-gradient(0deg, var(--color-ink) 0%, transparent 16%);
+}
+
+.peaks[data-variant='page'] .stage {
+  right: -6vw;
+  /* Sits on the header's lower edge so each band finishes its own fade */
+  bottom: 0;
+  width: min(66vw, 70rem);
+}
+
+@media (max-width: 900px) {
+  .stage,
+  .peaks[data-variant='page'] .stage {
+    right: -30vw;
+    bottom: -2%;
+    width: 150vw;
+    opacity: 0.7;
+  }
+
+  .shade {
+    background:
+      linear-gradient(180deg, rgb(7 11 22 / 0.86) 0%, rgb(7 11 22 / 0.5) 55%, transparent 78%),
+      linear-gradient(0deg, var(--color-ink) 0%, transparent 18%);
+  }
+}

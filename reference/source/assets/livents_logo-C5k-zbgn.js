@@ -1,0 +1,1 @@
+var e=`/build/assets/livents_logo-CUYl5plj.jpeg`;export{e as t};

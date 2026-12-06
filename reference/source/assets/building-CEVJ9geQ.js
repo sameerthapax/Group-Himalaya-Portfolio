@@ -1,0 +1,1 @@
+var e=`/build/assets/realestate-BI7vZFk3.webp`,t=`/build/assets/building-CmaioUX2.jpeg`;export{e as n,t};

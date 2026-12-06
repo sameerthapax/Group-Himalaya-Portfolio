@@ -1,0 +1,71 @@
+# automobile
+
+Extracted from `source/assets/Automobile-fhmjlZFM.js` by `scripts/extract-content.mjs`.
+Strings appear in source order, labeled with the property they were assigned to.
+
+- **tag:** National Distribution
+- **name:** Force Motors
+- **entity:** Aayam Intercontinental Pvt. Ltd.
+- **description:** Aayam Intercontinental Pvt. Ltd, under Himalaya Organization, has been the authorized importer and distributor of Force Motors in Nepal since 2014. With four self-outlets and twelve dealer networks, Force now holds the third position in market share for the commercial segment in Nepal.
+- **tag:** Force Services
+- **name:** Force Services
+- **entity:** Force Service Pvt. Ltd.
+- **description:** Force Service Ltd. serves as the authorized service provider for Force Motors in Nepal, offering comprehensive maintenance, genuine parts, and expert technical support across the nationwide dealer network.
+- **tag:** National Distribution
+- **name:** SAIC Maxus
+- **entity:** Himalaya Motrox Pvt. Ltd.
+- **description:** Himalaya Motrox Ltd. serves as the authorized importer and distributor of Maxus in Nepal, focused on advanced mobility solutions with a strong emphasis on innovation, performance, and sustainability - particularly in the electric and premium vehicle segments.
+- **tag:** Commercial EV Buses
+- **name:** Dongfeng Yunnan
+- **entity:** Aayam Intercontinental Pvt. Ltd.
+- **description:** Aayam Intercontinental Pvt. Ltd., a member of Himalaya Organization, represents Dongfeng Yunnan's commercial vehicle range in Nepal, including electric city buses, school buses, and luxury travel buses.
+- **tag:** Regional Distribution
+- **name:** Changan Deepal
+- **entity:** Himalaya Motrox Pvt. Ltd.
+- **description:** As the regional dealership for Changan Deepal, Himalaya Motrox Ltd. presents a modern showroom experience that reflects advanced EV technology, innovation, and the future of smart mobility in Nepal.
+- **tag:** Regional Distribution
+- **name:** Ford Motors
+- **entity:** Himalaya Organization
+- **description:** As an authorized regional dealership, the Ford showroom showcases global automotive excellence, combining durability, performance, and a premium customer experience - backed by Himalaya Organization's decades of industry leadership.
+- clamp(260px, 36vw, 480px)
+- **alt:** ${e.name} ${n+1}
+- Operated by
+- Automotive Partners
+- Our Brand
+- Authorized dealers and national distributors for world-class automotive brands across Nepal.
+- **title:** Authorized Vehicle Sales
+- **description:** We offer a curated selection of world-class brands, ensuring every vehicle meets our rigorous standards for performance, safety, and durability tailored for Nepal's roads.
+- **title:** Reconditioned Exchange
+- **description:** Upgrade your journey with our seamless trade-in process, providing fair valuations and high-quality, certified pre-owned vehicles that look and drive like new.
+- **title:** Fleet Rentals & Leasing
+- **description:** Empower your business with flexible, cost-effective transportation solutions, ranging from executive sedans to rugged commercial fleets, all backed by comprehensive support.
+- **title:** After-Sales Service
+- **description:** Our state-of-the-art service centers utilize advanced diagnostics and expert technicians to provide precision maintenance, ensuring your vehicle remains in peak condition.
+- **title:** Genuine Parts Supply
+- **description:** We guarantee the longevity of your investment by providing an extensive inventory of authentic, manufacturer-approved spare parts designed for a perfect fit and optimal performance.
+- **title:** Vehicle Financing
+- **description:** Drive home sooner with our tailored financing packages, offering competitive interest rates and flexible repayment terms designed to suit both individual and corporate budgets.
+- **title:** Authorized Dealerships
+- **description:** Authorized sales and service for Force Motors, Maxus, and Deepal with full manufacturer support and warranty.
+- **title:** Reconditioned Vehicles
+- **description:** Quality pre-owned vehicle sales with buy/sell/exchange programs - Nepal's original reconditioned vehicle house since 1991.
+- **title:** Rentals & Fleet
+- **description:** Short and long-term rentals for bikes, cars, and commercial fleets with comprehensive after-sales support.
+- **title:** Financing
+- **description:** Integrated financing partnerships for seamless vehicle purchases with competitive interest rates.
+- **title:** Vehicles and Fleet
+- **body:** New, reconditioned, and commercial vehicles curated for Nepal's terrain and commercial needs.
+- **title:** Dealership Network
+- **body:** 22+ nationwide dealer touchpoints delivering consistent sales and service standards.
+- **title:** Service and Parts
+- **body:** Certified technicians, diagnostics, and genuine parts across the network.
+- **title:** Automobile Division | Authorized Vehicle Dealership in Nepal | Force Motors, Maxus & Deepal
+- **description:** Himalaya Organization's Automobile Division - Authorized dealers for Force Motors, Maxus, and Deepal in Nepal. New & reconditioned vehicle sales, fleet rentals, after-sales service, genuine parts, and vehicle financing. Nepal's trusted auto experts since 1991.
+- **url:** https://www.himalayaorganization.com/automobile
+- Driving Nepal Forward
+- Himalaya Organization leads Nepal's auto industry as authorized dealers for Force Motors, Maxus, and Deepal - offering sales, rentals, and service excellence since 1991.
+- At Himalaya Organizations, our Automobile Division serves as a vital engine for Nepal's personal and commercial mobility, blending rugged durability with modern service standards. We recognize that a vehicle is more than just a machine; it is a critical asset for business continuity and personal freedom, which is why we offer comprehensive support from the initial acquisition of high performance fleets to precision maintenance programs. By integrating expert diagnostics with a deep understanding of our country's unique terrain, we ensure that every vehicle under our care operates with peak efficiency and unwavering reliability. Whether you are a first time owner or a large scale enterprise, our team provides the technical roadmap and dedicated support necessary to keep you moving forward.
+- Automotive Strength
+- Vehicles, dealerships, service
+- **maintext:** Pioneering Auto Excellence Since 1991
+- **subtext:** Pioneering since 1991 with Nepal's first reconditioned vehicle house, our automobile division has grown into a trusted name for two-wheelers, cars, and commercial vehicles.

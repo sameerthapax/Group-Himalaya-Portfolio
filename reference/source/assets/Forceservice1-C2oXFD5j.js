@@ -1,0 +1,1 @@
+var e=`/build/assets/Forceservice1-r91GU4KM.jpeg`;export{e as t};

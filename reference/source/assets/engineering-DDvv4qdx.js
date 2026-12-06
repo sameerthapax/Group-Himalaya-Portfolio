@@ -1,0 +1,1 @@
+var e=`/build/assets/engineering-YmzVnRvW.jpg`;export{e as t};

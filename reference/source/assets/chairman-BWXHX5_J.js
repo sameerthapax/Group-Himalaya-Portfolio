@@ -1,0 +1,1 @@
+var e=`/build/assets/chairman-CG0lCao8.jpeg`;export{e as t};

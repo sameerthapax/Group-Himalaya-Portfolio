@@ -1,0 +1,25 @@
+.blinds {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hidden until Blinds.tsx starts the reveal, so the picture shows without motion */
+.slats {
+  position: absolute;
+  inset: -1px;
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.slats i {
+  margin-inline: -0.5px;
+  background: var(--color-bg);
+  transform-origin: 50% 0;
+}
+
+.slats i:nth-child(even) {
+  transform-origin: 50% 100%;
+}

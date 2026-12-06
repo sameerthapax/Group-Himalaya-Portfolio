@@ -1,0 +1,212 @@
+.moments {
+  padding: var(--space-8) var(--page-gutter);
+  background: var(--color-ink);
+  color: var(--color-snow);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.title {
+  max-width: 12ch;
+  margin: var(--space-3) 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1rem + 4.4vw, 5rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid currentcolor;
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+
+.link i {
+  width: 0.4rem;
+  height: 0.4rem;
+  border: 1px solid currentcolor;
+  border-radius: 50%;
+  transition: background 0.3s;
+}
+
+.link:hover i {
+  background: currentcolor;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-6);
+  margin-top: var(--space-7);
+}
+
+/* --------------------------------------------------- the year, held in place */
+
+.aside {
+  position: sticky;
+  top: 32vh;
+  align-self: start;
+}
+
+/* A one-line window onto a column of years; the column steps up a line at a time */
+.years {
+  height: 1em;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 1rem + 10vw, 11rem);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.reel {
+  display: grid;
+  transform: translateY(calc(var(--index) * -1em));
+  transition: transform 0.9s var(--ease-out);
+  will-change: transform;
+}
+
+.reel span {
+  height: 1em;
+}
+
+.step {
+  margin-top: var(--space-3);
+  color: var(--color-mist);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------- the moments */
+
+.list {
+  position: relative;
+  display: grid;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0 0 0 var(--space-6);
+  list-style: none;
+}
+
+/* The line the story runs down, filling as it is read */
+.line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background: var(--color-line);
+}
+
+.line i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(var(--brand-blue), var(--brand-red), var(--brand-sky), var(--brand-amber));
+  transform-origin: top;
+  will-change: transform;
+}
+
+.moment {
+  position: relative;
+}
+
+.dot {
+  position: absolute;
+  top: 0.35rem;
+  left: calc(var(--space-6) * -1 - 0.375rem + 1px);
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid var(--color-mist);
+  border-radius: 50%;
+  background: var(--color-ink);
+  transition:
+    background 0.4s,
+    border-color 0.4s,
+    transform 0.4s var(--ease-out);
+}
+
+.moment[data-reached] .dot {
+  border-color: var(--brand-amber);
+  background: var(--brand-amber);
+  transform: scale(1.25);
+}
+
+/* One corner cut at the logo's angle */
+.frame {
+  --cut: clamp(1.5rem, 4vw, 3.5rem);
+
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--color-ink-3);
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+}
+
+.frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.copy {
+  max-width: 34rem;
+  margin-top: var(--space-4);
+}
+
+.year {
+  color: var(--brand-amber);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.heading {
+  margin: var(--space-2) 0;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.text {
+  color: var(--color-mist);
+  font-size: var(--text-lg);
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .body {
+    grid-template-columns: 1fr;
+    margin-top: var(--space-5);
+  }
+
+  /* Small screens: each moment carries its own year */
+  .aside {
+    display: none;
+  }
+
+  .list {
+    gap: var(--space-6);
+    padding-left: var(--space-4);
+  }
+
+  .dot {
+    left: calc(var(--space-4) * -1 - 0.375rem + 1px);
+  }
+}

@@ -1,0 +1,22 @@
+.page {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-4);
+  min-height: 100svh;
+  padding: var(--header-height) var(--page-gutter);
+  text-align: center;
+}
+
+.mark {
+  width: 9rem;
+  opacity: 0.9;
+}
+
+.page h1 {
+  font-size: var(--text-3xl);
+}
+
+.page em {
+  color: var(--brand-amber);
+}

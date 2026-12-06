@@ -1,0 +1,1 @@
+var e=`/build/assets/hospitality-QFQu7Zsf.webp`;export{e as t};

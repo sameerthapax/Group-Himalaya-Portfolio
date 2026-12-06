@@ -1,0 +1,62 @@
+# history
+
+Extracted from `source/assets/OrganizationHistory-b2If4X1Z.js` by `scripts/extract-content.mjs`.
+Strings appear in source order, labeled with the property they were assigned to.
+
+- **year:** Early 1990s
+- **title:** The Entrepreneurial Spark
+- **desc:** The Himalaya Organization's foundation is laid when founding chairman Mr. Dhruba Thapa initiates a two-wheeler rental business, marking the entrepreneurial beginnings of the group.
+- **year:** Mid 1990s
+- **title:** Nepal's First Pre-Owned Dealer
+- **desc:** Establishment of Gandaki Recondition Centre - Nepal's first registered pre-owned two-wheeler business venture - providing purchase, sale, and exchange services.
+- **year:** Late 1990s
+- **title:** Automotive Dealerships
+- **desc:** Expansion into automotive dealerships, representing global brands such as Suzuki, Daelim, Hulas Motors, and Daihatsu at a regional level.
+- **year:** 2001
+- **title:** Himalaya Organization Founded
+- **desc:** Formation of Himalaya Organization as a cohesive group, consolidating various businesses and setting the groundwork for multi-sector business growth.
+- **year:** Early 2000s
+- **title:** Finance & Real Estate Entry
+- **desc:** Launch of Himalaya Invest & Development Company, entering the financial sector with investment, asset management, and project financing services, alongside multiple real estate project expansions.
+- **year:** Late 2000s
+- **title:** Urban Real Estate Growth
+- **desc:** Strategic entry into real estate, developing premium residential and commercial projects to meet the needs of Nepal's growing urban population through Himalaya Invest & Development Company.
+- **year:** Early 2010s
+- **title:** Heavy Equipment Dealerships
+- **desc:** Diversification into heavy equipment with dealerships for CASE Construction Equipment and Hyundai Heavy Equipment.
+- **year:** Late 2010s
+- **title:** Ford Motors Partnership
+- **desc:** Strengthening automotive leadership through the acquisition of the regional dealership for Ford Motors during a period of significant industry growth in Nepal.
+- **year:** 2014
+- **title:** Nationwide Distribution & Agriculture
+- **desc:** Expansion towards nationwide distribution and supply chain via Aayam Intercontinental Pvt. Ltd., obtaining the official distributorship of Force Motors (India) for Nepal, and entry into the agriculture sector with Himalaya Agro Farms.
+- **year:** 2020
+- **title:** Three-Wheelers & Hospitality
+- **desc:** Entry into the three-wheeler market with the distributorship of Kerala Automobiles Limited (India) for Nepal, and establishment of one of Nepal's largest forest resorts - Mountain Glory Forest Resort.
+- **year:** 2024
+- **title:** EV Sector Milestone
+- **desc:** A significant milestone achieved by acquiring the official distributorship of SAIC Maxus, solidifying Himalaya Organization's position within Nepal's evolving automotive and EV landscape.
+- Est. Early 1990s
+- Timeline of Growth
+- From a single rental venture to a national conglomerate
+- **title:** Organization History | 30+ Years of Growth & Excellence Since 1991 | Himalaya Organization
+- **description:** Explore Himalaya Organization's journey since 1991 - from Nepal's first reconditioned vehicle house to a leading business conglomerate. Discover our evolution through automobiles, real estate, hospitality, financial services, and sustainable agriculture across 30+ years of growth.
+- **url:** https://www.himalayaorganization.com/organization-history
+- Three Decades of Resilience & Growth
+- Founding Story
+- In 1991, under the leadership of Founder and Chairman Mr. Dhruba Thapa, Himalaya Organization launched as Nepal's first reconditioned vehicle house and bike rental firm in Western Nepal. This bold entry into the auto sector - focusing on buy/sell/exchange of pre owned two wheelers - laid the foundation for expansion amid economic challenges that would have deterred lesser visionaries. What began as hands on transactions evolved through relentless adaptability, building a reputation for integrity and excellence that has persisted for over 30 years without major setbacks.
+- Where It All Began
+- The first store. The first deal. The foundation of everything that followed.
+- Before the conglomerate, before the nationwide presence - there was one small shop in Pokhara, a bold idea, and the unwavering resolve of a founder who saw potential where others saw risk.
+- **alt:** Himalaya Organization - The beginning
+- Our Evolution
+- Key Growth Phases
+- 1991-2000
+- Pioneering Autos
+- From two-wheelers to full vehicle sales, Himalaya Organization set industry standards in Pokhara and across Western Nepal, establishing trust that remains the cornerstone of our identity.
+- 2001-2015
+- Diversification Era
+- Entered real estate, hotels blending Nepali hospitality, financial services, sustainable farming, and educational institutions - always prioritizing ethical growth and long-term value.
+- 2016-NOW
+- Modern Expansion
+- Nationwide presence in Kathmandu, Itahari, and beyond. Focus on innovation, social responsibility via Himalaya Trust, and economic empowerment for communities across Nepal.

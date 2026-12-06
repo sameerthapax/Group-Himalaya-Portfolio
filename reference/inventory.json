@@ -1,0 +1,2046 @@
+{
+  "source": "https://www.grouphimalaya.com",
+  "collectedAt": "2026-12-05T18:44:44.799Z",
+  "totals": {
+    "files": 198,
+    "bytes": 40032406,
+    "byKind": {
+      "manifest": {
+        "files": 1,
+        "bytes": 40642
+      },
+      "bundle": {
+        "files": 77,
+        "bytes": 1447504
+      },
+      "page": {
+        "files": 19,
+        "bytes": 856199
+      },
+      "media": {
+        "files": 99,
+        "bytes": 37685733
+      },
+      "data": {
+        "files": 2,
+        "bytes": 2328
+      }
+    }
+  },
+  "failures": [],
+  "files": [
+    {
+      "url": "https://www.grouphimalaya.com/build/manifest.json",
+      "path": "manifest.json",
+      "bytes": 40642,
+      "contentType": "application/json",
+      "sha256": "d2926e49cc20445419a2c5d6dcfa1e30f0849b4955d7d6a06ff56ddeb9063f8b",
+      "kind": "manifest"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/About-CGutjc1i.js",
+      "path": "source/assets/About-CGutjc1i.js",
+      "bytes": 11111,
+      "contentType": "text/javascript",
+      "sha256": "cbde5c50ca19e53c2d53d96975f4db8cdba9839016f8dae94e3e74691f68fa13",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/AdminBlog-W312i5fj.js",
+      "path": "source/assets/AdminBlog-W312i5fj.js",
+      "bytes": 11841,
+      "contentType": "text/javascript",
+      "sha256": "99e4ecc6e5a424430b58c72c8b73bc26489332835dd40c5ce5c6a66be241b34c",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/AdminCareer-D-cks_Qi.js",
+      "path": "source/assets/AdminCareer-D-cks_Qi.js",
+      "bytes": 7188,
+      "contentType": "text/javascript",
+      "sha256": "46df58a53c24894896b38ce9fb52ffc19b7c539b511fe3c4efa43f20146dee99",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/AdminDashboard-CjU-eBnK.js",
+      "path": "source/assets/AdminDashboard-CjU-eBnK.js",
+      "bytes": 5591,
+      "contentType": "text/javascript",
+      "sha256": "5d8dda4e88db43716f86ee831e6fc2bfa4072fa4355e30a11f2e0cbb77c21606",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/AdminLog-MX4kR7pJ.js",
+      "path": "source/assets/AdminLog-MX4kR7pJ.js",
+      "bytes": 1552,
+      "contentType": "text/javascript",
+      "sha256": "a519127c943b77d1ca1faaa6e8a3b0dbeba54e629f7c7888dc2b5e0401c2342d",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/AdminUser-BKIn486U.js",
+      "path": "source/assets/AdminUser-BKIn486U.js",
+      "bytes": 6497,
+      "contentType": "text/javascript",
+      "sha256": "fd56c475743f523610d9c8038a252591836e2cf1ccd6c822ea46b33ae1d96205",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/Agriculture-BYY2wqGQ.js",
+      "path": "source/assets/Agriculture-BYY2wqGQ.js",
+      "bytes": 6052,
+      "contentType": "text/javascript",
+      "sha256": "246e09c3899960f7a0ff7bc6cc71dfede75b8fc77628af1654be1914269d82b2",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/AppLayout-4GPfFDdM.js",
+      "path": "source/assets/AppLayout-4GPfFDdM.js",
+      "bytes": 19295,
+      "contentType": "text/javascript",
+      "sha256": "d0145f4b125accd97a582a7f2e32fee60b0da9e635aaaa3b3be8db8150fb9271",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/ApplicationLogo-BsKem4Yn.js",
+      "path": "source/assets/ApplicationLogo-BsKem4Yn.js",
+      "bytes": 3146,
+      "contentType": "text/javascript",
+      "sha256": "4e87c6095a165983990b5714e7255a22b6f159a0d843aec342b63e405b5c6266",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/Automobile-fhmjlZFM.js",
+      "path": "source/assets/Automobile-fhmjlZFM.js",
+      "bytes": 18024,
+      "contentType": "text/javascript",
+      "sha256": "79167c10fb6e57f981170cfb3e5652eea8102e3798817f782170de1d2f539e70",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/Banking-CsRv4Rrq.js",
+      "path": "source/assets/Banking-CsRv4Rrq.js",
+      "bytes": 6081,
+      "contentType": "text/javascript",
+      "sha256": "79e2f757b5b6d493642ff75a4079fb8d64703cf0b08f92d89c5aae002e52faf8",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/Blog-CSk3f5DM.js",
+      "path": "source/assets/Blog-CSk3f5DM.js",
+      "bytes": 6973,
+      "contentType": "text/javascript",
+      "sha256": "ccc024cf8ed2b0d890e9ff228150c53add58de29eaeb4e4a777afbebb925d45f",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/BlogDetail-CgFvoRkZ.js",
+      "path": "source/assets/BlogDetail-CgFvoRkZ.js",
+      "bytes": 4774,
+      "contentType": "text/javascript",
+      "sha256": "c586d751c4a301eb2c9eef55ca503ad2b8dff6bc12dc7cb91531a84b20f658be",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/BusinessFeatures-CbPHDqky.js",
+      "path": "source/assets/BusinessFeatures-CbPHDqky.js",
+      "bytes": 5982,
+      "contentType": "text/javascript",
+      "sha256": "f92103182dd2d4b45e19c789a71fcdd34763254a3026eaa77572458977fe505e",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/Career-CispRH1U.js",
+      "path": "source/assets/Career-CispRH1U.js",
+      "bytes": 8171,
+      "contentType": "text/javascript",
+      "sha256": "12d3b96b07078a6c0f40c2cd082e4edb86a19a118399cb4df8b5d40c855424ec",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/CareerDetail-DDu6YJG1.js",
+      "path": "source/assets/CareerDetail-DDu6YJG1.js",
+      "bytes": 10051,
+      "contentType": "text/javascript",
+      "sha256": "380098b2112fcd6f98653d9af892984871332ddf739ea38d2278e13fe8dacf63",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/ChairmanMessage-LaI6Dp38.js",
+      "path": "source/assets/ChairmanMessage-LaI6Dp38.js",
+      "bytes": 7903,
+      "contentType": "text/javascript",
+      "sha256": "fe97837658bb5ad4718f1b1ee1ec7a7527c54192830922124cde183d15d2cc13",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/Community-Z-SwKydy.js",
+      "path": "source/assets/Community-Z-SwKydy.js",
+      "bytes": 13910,
+      "contentType": "text/javascript",
+      "sha256": "0b102caf89f57737a2541d9df6f74f06d70ae88b7d9d3abbe08e187aa0d595fc",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/CompanyProfile-Cktg6X2b.js",
+      "path": "source/assets/CompanyProfile-Cktg6X2b.js",
+      "bytes": 1130,
+      "contentType": "text/javascript",
+      "sha256": "c3a3265df472abb1de3fa8f8a91c37c84e7bdea5a5a93869fb20d06b501d4d46",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/ConfirmPassword-BacY-X6a.js",
+      "path": "source/assets/ConfirmPassword-BacY-X6a.js",
+      "bytes": 1212,
+      "contentType": "text/javascript",
+      "sha256": "4979c44b62f6f956c484bd5e392f51de992a37fe9e44c149fb724528f6acfd02",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/Contact-DiDfKc_W.js",
+      "path": "source/assets/Contact-DiDfKc_W.js",
+      "bytes": 10312,
+      "contentType": "text/javascript",
+      "sha256": "dea618cfdefa30365daa34867416d092e0201d681a95a08359a271994a2549a9",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/CorporateProfile-Be7-Pep6.js",
+      "path": "source/assets/CorporateProfile-Be7-Pep6.js",
+      "bytes": 10030,
+      "contentType": "text/javascript",
+      "sha256": "ccf773704948d60c9c9ac74c34822cb8318188a475fc4ce719e785c144acd103",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/Dashboard-_A3YIskU.js",
+      "path": "source/assets/Dashboard-_A3YIskU.js",
+      "bytes": 581,
+      "contentType": "text/javascript",
+      "sha256": "e0317f97535e1e9c66b316716b69987a75fb4cc82b80428de1153f3d6c8d42ac",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/DeleteUserForm-DYIx4ozq.js",
+      "path": "source/assets/DeleteUserForm-DYIx4ozq.js",
+      "bytes": 33004,
+      "contentType": "text/javascript",
+      "sha256": "b9ce4a6621769b0f378e0b2fd9a00896a54a705492a882667ff8f7b1a78a6614",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/DeletionDialog-CTQaZtmg.css",
+      "path": "source/assets/DeletionDialog-CTQaZtmg.css",
+      "bytes": 22009,
+      "contentType": "text/css",
+      "sha256": "6a650f76a3717ed0a4d93365b4f73800889c3dd5fed04fb3ebeec5e9e1e7c034",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/DeletionDialog-CfSmkgJ3.js",
+      "path": "source/assets/DeletionDialog-CfSmkgJ3.js",
+      "bytes": 264784,
+      "contentType": "text/javascript",
+      "sha256": "1e3596827414efcc66c9ad179890d35ed0b02386ef6ddab1b8b835603587342e",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/Dongfeng-zbRw-ICG.js",
+      "path": "source/assets/Dongfeng-zbRw-ICG.js",
+      "bytes": 10997,
+      "contentType": "text/javascript",
+      "sha256": "e0a2bb09f224c357b15f9d4f60dc8bfb3faec8489a55bc89a158c21e402d1d1f",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/Edit-BYv3mdkV.js",
+      "path": "source/assets/Edit-BYv3mdkV.js",
+      "bytes": 6923,
+      "contentType": "text/javascript",
+      "sha256": "8accd4d3edd01114e8c37d2b59b1ea2e3454ab1e88774bd424777684868f852a",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/Engineering-CJNQt5xX.js",
+      "path": "source/assets/Engineering-CJNQt5xX.js",
+      "bytes": 6196,
+      "contentType": "text/javascript",
+      "sha256": "3574c0ac43ceb6f704a6c0bcee34f93eb211d7f689da0d1113af64bd7860cf73",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/Faq-CsqdKj7I.js",
+      "path": "source/assets/Faq-CsqdKj7I.js",
+      "bytes": 4859,
+      "contentType": "text/javascript",
+      "sha256": "d4f2f45a67b5970dc59c4b91f91fef7e8280dd6487771a2a3b39a28d4475492e",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/ForceService-DcMAAmAY.js",
+      "path": "source/assets/ForceService-DcMAAmAY.js",
+      "bytes": 9372,
+      "contentType": "text/javascript",
+      "sha256": "9ddd224e786bcc05b2d8bb3c8048076e14b05c67b5e2c3ee8aaea5c9ded40005",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/Forceservice1-C2oXFD5j.js",
+      "path": "source/assets/Forceservice1-C2oXFD5j.js",
+      "bytes": 65,
+      "contentType": "text/javascript",
+      "sha256": "1c0114140c1f23c02c5ebc6362c663e179d80d634fda378c3c3c131cf72587ce",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/Forceservice3-D07Z4KUt.js",
+      "path": "source/assets/Forceservice3-D07Z4KUt.js",
+      "bytes": 113,
+      "contentType": "text/javascript",
+      "sha256": "e50eb97e1fc78b117fc761fda42f00c789358ece8cae2fff612a8bc367502ef7",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/ForgotPassword-CJhB2LPk.js",
+      "path": "source/assets/ForgotPassword-CJhB2LPk.js",
+      "bytes": 1185,
+      "contentType": "text/javascript",
+      "sha256": "cacc8016c6eb8f4c2a7d573aade37a7f91ab5291c4da6fb9e09f088d71dc7b00",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/GuestLayout-CiWgwiCK.js",
+      "path": "source/assets/GuestLayout-CiWgwiCK.js",
+      "bytes": 530,
+      "contentType": "text/javascript",
+      "sha256": "13eeada4b4fc96f9d94384a8b721e076de310415c95465d600454e3f7cf83a00",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/HomePage-D8Q8K6Lt.js",
+      "path": "source/assets/HomePage-D8Q8K6Lt.js",
+      "bytes": 60721,
+      "contentType": "text/javascript",
+      "sha256": "fec8a837b8f9acc393941323bff32bb809380880688606d511d17a03ba5249e0",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/Hospitality-BpU38nVg.js",
+      "path": "source/assets/Hospitality-BpU38nVg.js",
+      "bytes": 12980,
+      "contentType": "text/javascript",
+      "sha256": "380dc463c760e476d55dc215ce00cc7a07683d13ebb4423bae430939cf7b3ed7",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/InputError-Dk8dpNF8.js",
+      "path": "source/assets/InputError-Dk8dpNF8.js",
+      "bytes": 198,
+      "contentType": "text/javascript",
+      "sha256": "fb8ab01dd51728bf2b57ce6247cb277604c720ad2914b75d0300f2659600050e",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/InputLabel-DvOc4F2_.js",
+      "path": "source/assets/InputLabel-DvOc4F2_.js",
+      "bytes": 225,
+      "contentType": "text/javascript",
+      "sha256": "f315ade50c6777183a18b5a901bacf1f7cb590443c251e336849513190703190",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/LiventsStudios-BKR2ZYx1.js",
+      "path": "source/assets/LiventsStudios-BKR2ZYx1.js",
+      "bytes": 7933,
+      "contentType": "text/javascript",
+      "sha256": "7c917944466d4ea868ea3177d05d375af27dd7cd4317faef2fcb7d000c47d977",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/Login-DGWJLyRc.js",
+      "path": "source/assets/Login-DGWJLyRc.js",
+      "bytes": 5381,
+      "contentType": "text/javascript",
+      "sha256": "2c5817e29134a9bc33edbb7807cb822d68fba83c94d537a577d7cd1bd7a3ee29",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/MainWrapper-BLRfKfqo.js",
+      "path": "source/assets/MainWrapper-BLRfKfqo.js",
+      "bytes": 24667,
+      "contentType": "text/javascript",
+      "sha256": "130d93409d66e33959b13805775c6356c667ffc1b48a7f444bb8044f8b8b414b",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/MyTable-DEsUL7bq.js",
+      "path": "source/assets/MyTable-DEsUL7bq.js",
+      "bytes": 61514,
+      "contentType": "text/javascript",
+      "sha256": "39929714439fdb3c5d62d7a81cd443d61b1deae22689cdba4764488c8680e4d8",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/NewsArticle-B10kj277.js",
+      "path": "source/assets/NewsArticle-B10kj277.js",
+      "bytes": 24937,
+      "contentType": "text/javascript",
+      "sha256": "31da6cb0f36887135c40c95d82c0ff0c37201704e600788dda72c9e8c756eca3",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/NotFoundPage-ostrP7ic.js",
+      "path": "source/assets/NotFoundPage-ostrP7ic.js",
+      "bytes": 451,
+      "contentType": "text/javascript",
+      "sha256": "9357800b6ad9e5b0017326511f1f04d80366ce35afe296c00e9f809989fb9b24",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/OrganizationHistory-b2If4X1Z.js",
+      "path": "source/assets/OrganizationHistory-b2If4X1Z.js",
+      "bytes": 14928,
+      "contentType": "text/javascript",
+      "sha256": "bafb7aa87d380b27f087f8251d67b9daf37676d176200746b8900da3e4708827",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/PrimaryButton-BSfZjE2X.js",
+      "path": "source/assets/PrimaryButton-BSfZjE2X.js",
+      "bytes": 524,
+      "contentType": "text/javascript",
+      "sha256": "ed978c8b66e5a1d5f4aab95c2e063a1e2cd26e074acd7428658bd09464355cca",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/RealEstate-DbQRb8qn.js",
+      "path": "source/assets/RealEstate-DbQRb8qn.js",
+      "bytes": 6237,
+      "contentType": "text/javascript",
+      "sha256": "9b3962da0b3df2ef7c4c8d89bf094e24142bf180cdf65f3c3d481c2300d2ddd8",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/Register-Cf25OeZo.js",
+      "path": "source/assets/Register-Cf25OeZo.js",
+      "bytes": 2375,
+      "contentType": "text/javascript",
+      "sha256": "3ad691e1e4467a154b64bd0176bc047a72323800867ca92735e196cfc9857dc6",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/ResetPassword-CugyqVt8.js",
+      "path": "source/assets/ResetPassword-CugyqVt8.js",
+      "bytes": 1861,
+      "contentType": "text/javascript",
+      "sha256": "d16b7eeca7677b5aa0681928bcdd3ce20731f76d0c0d3275e9de3a406d6a7e0c",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/SEO-Cji78gva.js",
+      "path": "source/assets/SEO-Cji78gva.js",
+      "bytes": 869,
+      "contentType": "text/javascript",
+      "sha256": "3ef3be990fd270440d4744f098f5cbeb5c35c956de888083e302ffbc6674eaf1",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/ScrollTrigger-CgaJaZYQ.js",
+      "path": "source/assets/ScrollTrigger-CgaJaZYQ.js",
+      "bytes": 42533,
+      "contentType": "text/javascript",
+      "sha256": "184c84db8431c5e5c077feb5dc2902a4ee1e7d86323fea898bad4eef8495dfcb",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/TextInput-Dtl7Z6Wy.js",
+      "path": "source/assets/TextInput-Dtl7Z6Wy.js",
+      "bytes": 463,
+      "contentType": "text/javascript",
+      "sha256": "24e98b21a2224d6421eb76a429744194a0104fce247594d192da4487469c9999",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/UpdatePasswordForm-zwKH23uz.js",
+      "path": "source/assets/UpdatePasswordForm-zwKH23uz.js",
+      "bytes": 2494,
+      "contentType": "text/javascript",
+      "sha256": "78a6231bf7b4c0c9fb0300c695b1583de6ca4a80c761b5f5849a8ffeaf1de86e",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/UpdateProfileInformationForm-B7BnX_Vm.js",
+      "path": "source/assets/UpdateProfileInformationForm-B7BnX_Vm.js",
+      "bytes": 2420,
+      "contentType": "text/javascript",
+      "sha256": "68daa75581963df82b0103d107e3cf110cc3bb3c595d5cc04ec79d28cc92beb0",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/VerifyEmail-La144mP1.js",
+      "path": "source/assets/VerifyEmail-La144mP1.js",
+      "bytes": 1259,
+      "contentType": "text/javascript",
+      "sha256": "3b37e81de4e657922d36c92c69e6d24263f05097fe106af1a6fe9e21baab5e73",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/Welcome-BHfZ4G6T.js",
+      "path": "source/assets/Welcome-BHfZ4G6T.js",
+      "bytes": 19532,
+      "contentType": "text/javascript",
+      "sha256": "5714678eefc48848d8109582d13af860e3761823206557b144f4cdef39d63169",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/about1-Dg0HiNej.js",
+      "path": "source/assets/about1-Dg0HiNej.js",
+      "bytes": 57,
+      "contentType": "text/javascript",
+      "sha256": "29e1bcca95a7aa744dc4c6a5ac9182fcab42eefeff8f63b612ce74f5440baeb6",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/agriculture-BA9QYfzF.js",
+      "path": "source/assets/agriculture-BA9QYfzF.js",
+      "bytes": 62,
+      "contentType": "text/javascript",
+      "sha256": "d810d2b10f95be47a7b7c550138efd2ebc348fe0cec8370258a0e4c72c61ff79",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/app-BCGII8eg.css",
+      "path": "source/assets/app-BCGII8eg.css",
+      "bytes": 126197,
+      "contentType": "text/css",
+      "sha256": "a4f5cdf934959d5bf819c914e48520d4c3103cdbe52605185061faf1102a75cb",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/app-DzyHFYQJ.js",
+      "path": "source/assets/app-DzyHFYQJ.js",
+      "bytes": 41831,
+      "contentType": "text/javascript",
+      "sha256": "8b9b00d967bb471f4062d19547aeb59c3358c29d13a7e8e7016f079a8d1cde84",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/automobile_banner-B0Z1OCnA.js",
+      "path": "source/assets/automobile_banner-B0Z1OCnA.js",
+      "bytes": 68,
+      "contentType": "text/javascript",
+      "sha256": "da9185978cd6a87f31245853a5fe0a00ba83c2eff3cde844b2d6ac0a0955a6b2",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/banking-BYa9F_Wb.js",
+      "path": "source/assets/banking-BYa9F_Wb.js",
+      "bytes": 59,
+      "contentType": "text/javascript",
+      "sha256": "bb16cc13f9e6d34816ca54423d7fb2d7b692609f6f6ebf6ce9c3d1d93f1cfd18",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/blog_image-ChfJNTyr.js",
+      "path": "source/assets/blog_image-ChfJNTyr.js",
+      "bytes": 62,
+      "contentType": "text/javascript",
+      "sha256": "260607b3567e76dab9b21c35d21a941acfc659384a3395d7f58152c45cc67b45",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/building-CEVJ9geQ.js",
+      "path": "source/assets/building-CEVJ9geQ.js",
+      "bytes": 105,
+      "contentType": "text/javascript",
+      "sha256": "ff60bb3b11327ee24619b6498a6c953e8dffd22cace5ae2ddca544064ce296a5",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/chairman-BWXHX5_J.js",
+      "path": "source/assets/chairman-BWXHX5_J.js",
+      "bytes": 60,
+      "contentType": "text/javascript",
+      "sha256": "f228877d4a7a51b7001d72aba9ae6c8f6c09368d7ee6c14e5de0f5fe58baba64",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/engineering-DDvv4qdx.js",
+      "path": "source/assets/engineering-DDvv4qdx.js",
+      "bytes": 62,
+      "contentType": "text/javascript",
+      "sha256": "8a1f16d36e168bf2a571f29818a871014f7cedb3e4d74a23e6d379a2c0f363e5",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/esm-CqLFssKD.js",
+      "path": "source/assets/esm-CqLFssKD.js",
+      "bytes": 29597,
+      "contentType": "text/javascript",
+      "sha256": "4b6c86e58a0187de206f671cd727252344fc3a5d40616b21a59327cb356f0ba0",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/farm-cZgjvRK0.js",
+      "path": "source/assets/farm-cZgjvRK0.js",
+      "bytes": 152,
+      "contentType": "text/javascript",
+      "sha256": "7aeb67dea2a7065e611c9288b38cae28a2d12eb1fa13e1608aae6d07ca038e68",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/gsap-BvF2vzMh.js",
+      "path": "source/assets/gsap-BvF2vzMh.js",
+      "bytes": 69529,
+      "contentType": "text/javascript",
+      "sha256": "5c8c213cd6b88adb354785c893c97157f69fbdae19fb38562b198fdcace4a950",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/h5-BkmS04wI.js",
+      "path": "source/assets/h5-BkmS04wI.js",
+      "bytes": 54,
+      "contentType": "text/javascript",
+      "sha256": "6b56fdf0a4e36735ffacd49a5d62916d64344797fe9ee4de34fa62efac8a5fd6",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/hospitality-Bi43jmIs.js",
+      "path": "source/assets/hospitality-Bi43jmIs.js",
+      "bytes": 63,
+      "contentType": "text/javascript",
+      "sha256": "ae56c50a74d8dbbcbbe5a86237ccd5dc24e35c1a717dd383a45b29b4026cc557",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/jsx-runtime-Sh_GvvDL.js",
+      "path": "source/assets/jsx-runtime-Sh_GvvDL.js",
+      "bytes": 328866,
+      "contentType": "text/javascript",
+      "sha256": "1917353f21f2d04ece81ed21a8b1816cdba3ce1dca4066a8574bc340cf9ffe08",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/livents_logo-C5k-zbgn.js",
+      "path": "source/assets/livents_logo-C5k-zbgn.js",
+      "bytes": 64,
+      "contentType": "text/javascript",
+      "sha256": "03c64b9b000d0c7b1d720bd36718fbb6e609139fb359169899ced55bf60455c9",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/md-6zwzs48B.js",
+      "path": "source/assets/md-6zwzs48B.js",
+      "bytes": 4202,
+      "contentType": "text/javascript",
+      "sha256": "e0bf09a7552a4de9cd3d19c4f76b670fee64c2b5c280c05d0d2a064bfa89b34d",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/transition-DYHB4cCs.js",
+      "path": "source/assets/transition-DYHB4cCs.js",
+      "bytes": 14410,
+      "contentType": "text/javascript",
+      "sha256": "f813ef36c01c55ea86fce26ca4258771290b2221113bec43bf42146c7cdf768d",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/build/assets/vision-CTLtb5H5.js",
+      "path": "source/assets/vision-CTLtb5H5.js",
+      "bytes": 58,
+      "contentType": "text/javascript",
+      "sha256": "d47138692df5725f407eb82ec5a655ddaec5dff0f7dbe1cc34b5cefa2c397741",
+      "kind": "bundle"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/",
+      "path": "source/pages/home.html",
+      "bytes": 43957,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "d612117b40c5a73a1b01f4cd4f41af30d1064d0d71312f90a524e397e6f0f85c",
+      "kind": "page",
+      "route": "/"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/about",
+      "path": "source/pages/about.html",
+      "bytes": 44752,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "754134273eff6bfe4d6bc690eafc84daad7be064a4d045ad011193d6307afa31",
+      "kind": "page",
+      "route": "/about"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/organization-history",
+      "path": "source/pages/history.html",
+      "bytes": 45161,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "411553827f0476546b6054785402dd72923a53ba6641313b57e4ba9a4606897e",
+      "kind": "page",
+      "route": "/organization-history"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/corporate-profile",
+      "path": "source/pages/corporate-profile.html",
+      "bytes": 44922,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "32f56f0ab055ab63eaad43c1fa5ceaf6276153dd8f947a6b4610580b9c0d1d23",
+      "kind": "page",
+      "route": "/corporate-profile"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/company-profile",
+      "path": "source/pages/company-profile.html",
+      "bytes": 45584,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "a9a9e6969a86369f915dc0d9a830bd892dae340272b019ebd5487c058fea5211",
+      "kind": "page",
+      "route": "/company-profile"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/message-from-chairman",
+      "path": "source/pages/chairman.html",
+      "bytes": 45268,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "49b0c14917e253df87dcce447c26c80cc3333e4384da48830c73d81509e027fe",
+      "kind": "page",
+      "route": "/message-from-chairman"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/automobile",
+      "path": "source/pages/automobile.html",
+      "bytes": 44777,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "2b6969d910fa48db6fecb45bd8feb733d4008cea8fb6f94070c25281228d2715",
+      "kind": "page",
+      "route": "/automobile"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/dongfengyunnan",
+      "path": "source/pages/dongfeng.html",
+      "bytes": 45345,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "cb016447c2ef2b6ff5b2054ce1a24e466812f95bf42ab7926efb4735a845baaf",
+      "kind": "page",
+      "route": "/dongfengyunnan"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/force-service",
+      "path": "source/pages/force-service.html",
+      "bytes": 45126,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "62b3ee3708da31234bd5a56932f1b58dbf89d09a9b01c4fe44023eea1520ef85",
+      "kind": "page",
+      "route": "/force-service"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/realestate",
+      "path": "source/pages/realestate.html",
+      "bytes": 45001,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "e10025f0a70aa02ec78c0711d96186e315bbacb074ad76f3a6a8425575894642",
+      "kind": "page",
+      "route": "/realestate"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/hospitality",
+      "path": "source/pages/hospitality.html",
+      "bytes": 45006,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "7036237b7661dc6e7c263847f31992e3bbd5d346c7167e0bc46d72fbbf2d54a7",
+      "kind": "page",
+      "route": "/hospitality"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/banking",
+      "path": "source/pages/banking.html",
+      "bytes": 44986,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "2b0070dcb7ba2cbeef1bfd645656f38039a914cb12fdcf116051405f21a0d149",
+      "kind": "page",
+      "route": "/banking"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/agriculture",
+      "path": "source/pages/agriculture.html",
+      "bytes": 45006,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "430ddf0dc7d08509fbf6fde5a7e6979f3d448477e52075512dabc8a593672c73",
+      "kind": "page",
+      "route": "/agriculture"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/engineering",
+      "path": "source/pages/engineering.html",
+      "bytes": 45006,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "6fe9794e565ed675bd4e74f8e2a623dbb8c43bc0636e85e38aedda5b7fad56af",
+      "kind": "page",
+      "route": "/engineering"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/livents-studios",
+      "path": "source/pages/livents.html",
+      "bytes": 45248,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "23050ca12de4578a9d5863cefafb6debe44cbdc2e7cb81180681c55cc771909f",
+      "kind": "page",
+      "route": "/livents-studios"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/community",
+      "path": "source/pages/csr.html",
+      "bytes": 45332,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "68145e61b38448c02ca1304af41925d5c1e9228d02525d6732fb47e7a86b15b6",
+      "kind": "page",
+      "route": "/community"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/blog",
+      "path": "source/pages/blog.html",
+      "bytes": 44971,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "3900e6818802f1cd9e8a6835031e2dbf1df14a327242087407577f3df95d40c6",
+      "kind": "page",
+      "route": "/blog"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/career",
+      "path": "source/pages/career.html",
+      "bytes": 45317,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "adf669d36fcd14f538a5f031b7fc99320e09a3ce9e6c34f618befa4ae4405ec3",
+      "kind": "page",
+      "route": "/career"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/contact",
+      "path": "source/pages/contact.html",
+      "bytes": 45434,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "07ad8f7d468a9d4f6e83cf93454719c73e81b9b0cffd8eda4585c9f16df9159a",
+      "kind": "page",
+      "route": "/contact"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/2logo.png",
+      "path": "images/partners/2logo.png",
+      "bytes": 137837,
+      "contentType": "image/png",
+      "sha256": "8b6a2412691ed333b5f91fcd9407d3c37afa79c8005723b9c9609ade8304b582",
+      "kind": "media",
+      "builtAs": "assets/2logo-BoBCQFs5.png",
+      "usedBy": [
+        "home"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/about_main.avif",
+      "path": "images/about/about_main.avif",
+      "bytes": 125293,
+      "contentType": "image/avif",
+      "sha256": "85bb7fccea22b132749d007c3bc9dd3ac627e3cc42233bd6048934d7332fe588",
+      "kind": "media",
+      "builtAs": "assets/about_main-BDdaQ-AJ.avif",
+      "usedBy": [
+        "about"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/about1.jpg",
+      "path": "images/shared/about1.jpg",
+      "bytes": 183403,
+      "contentType": "image/jpeg",
+      "sha256": "4ccbd47f87b86a074cee8f274ff3329268f72759e96467e596b99e7b41871614",
+      "kind": "media",
+      "builtAs": "assets/about1-z-Asjc3T.jpg",
+      "usedBy": [
+        "corporate-profile",
+        "history"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/advisory.png",
+      "path": "images/icons/advisory.png",
+      "bytes": 792,
+      "contentType": "image/png",
+      "sha256": "8687ca74f9d3c34a3f48581a52b0fe9e2c6e870579ead7837f6a30ec126d3551",
+      "kind": "media",
+      "builtAs": "assets/advisory-CuZNcYyT.png",
+      "usedBy": [
+        "home"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/agriculture.png",
+      "path": "images/shared/agriculture.png",
+      "bytes": 268028,
+      "contentType": "image/png",
+      "sha256": "15db371de0d3b789f1269086569da5be5e5a7e1956bda3e340f9835d628768eb",
+      "kind": "media",
+      "builtAs": "assets/agriculture-DmeP9GCM.png",
+      "usedBy": [
+        "agriculture",
+        "home"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/anaki_bar.jpg",
+      "path": "images/hospitality/anaki_bar.jpg",
+      "bytes": 251723,
+      "contentType": "image/jpeg",
+      "sha256": "cc24a15144bc8365fec63a8fedbd67daca6a4434e2a460526824efb05449d34e",
+      "kind": "media",
+      "builtAs": "assets/anaki_bar-BHdMHo5W.jpg",
+      "usedBy": [
+        "hospitality"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/automobile_banner.jpg",
+      "path": "images/shared/automobile_banner.jpg",
+      "bytes": 261701,
+      "contentType": "image/jpeg",
+      "sha256": "dbc5727e7d4a8619233202b95e4fd8eb5d299a6c8280deb4d7196c1128eeb3c7",
+      "kind": "media",
+      "builtAs": "assets/automobile_banner-i45CfJT-.jpg",
+      "usedBy": [
+        "about",
+        "automobile",
+        "home"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/automotive2.jpg",
+      "path": "images/home/automotive2.jpg",
+      "bytes": 60252,
+      "contentType": "image/jpeg",
+      "sha256": "5c360fc4d4d4d1ab28fddc76d2a157030ab024dfa32b1dc10cb659985acaf511",
+      "kind": "media",
+      "builtAs": "assets/automotive2-DPJGNNrD.jpg",
+      "usedBy": [
+        "home"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/automotive3.jpg",
+      "path": "images/shared/automotive3.jpg",
+      "bytes": 69480,
+      "contentType": "image/jpeg",
+      "sha256": "ca7c98c92f2425db6fe3400397d690fe9117073d8d0bdde570ffcc452c80f530",
+      "kind": "media",
+      "builtAs": "assets/deepalshowroom-CqGIxIzX.jpg",
+      "usedBy": [
+        "automobile",
+        "home"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/ayam.jpeg",
+      "path": "images/automobile/ayam.jpeg",
+      "bytes": 258923,
+      "contentType": "image/jpeg",
+      "sha256": "042a03670bd471a2c91f40faa4f06375e1a069f18e9e608f9dc9b5f00193f22c",
+      "kind": "media",
+      "builtAs": "assets/ayam-KDKIBP6E.jpeg",
+      "usedBy": [
+        "automobile"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/banking.avif",
+      "path": "images/shared/banking.avif",
+      "bytes": 173825,
+      "contentType": "image/avif",
+      "sha256": "2b3e672cd2ab72d02c37ff1fc0c12f0a02d2e9dc310907ea8f6c433ac4b74e28",
+      "kind": "media",
+      "builtAs": "assets/banking-CYK9moRg.avif",
+      "usedBy": [
+        "about",
+        "banking",
+        "home"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/blog_image.avif",
+      "path": "images/blog/blog_image.avif",
+      "bytes": 86979,
+      "contentType": "image/avif",
+      "sha256": "ca34befe3ad7857f6f3c4eae598fc55b896207b09604cca863be7f97c4e3fb9c",
+      "kind": "media",
+      "builtAs": "assets/blog_image-CmGMEVsZ.avif",
+      "usedBy": [
+        "blog"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/building.jpeg",
+      "path": "images/shared/building.jpeg",
+      "bytes": 114475,
+      "contentType": "image/jpeg",
+      "sha256": "e992effd3e3c982c200f47580c71c5efca3aa061f0508cab4f1fb2085703657a",
+      "kind": "media",
+      "builtAs": "assets/building-CmaioUX2.jpeg",
+      "usedBy": [
+        "home",
+        "realestate"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/chairman_new.jpeg",
+      "path": "images/about/chairman_new.jpeg",
+      "bytes": 32589,
+      "contentType": "image/jpeg",
+      "sha256": "3b24ebbfab4ffa3b025d857b38bdce07c5934dd880711bdb5f5c0db5e3c00b21",
+      "kind": "media",
+      "builtAs": "assets/chairman_new-DRYYENl3.jpeg",
+      "usedBy": [
+        "about"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/chairman.jpeg",
+      "path": "images/shared/chairman.jpeg",
+      "bytes": 94870,
+      "contentType": "image/jpeg",
+      "sha256": "42f8f2157627bbbde65304befbd43bc967f04dc9ac1374d96327219d16dae245",
+      "kind": "media",
+      "builtAs": "assets/chairman-CG0lCao8.jpeg",
+      "usedBy": [
+        "chairman",
+        "home"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/community.avif",
+      "path": "images/csr/community.avif",
+      "bytes": 303195,
+      "contentType": "image/avif",
+      "sha256": "d228435083209200fc5c0f51ac5cd838f3f6d4cb3b1e25454209752dd24bbb4e",
+      "kind": "media",
+      "builtAs": "assets/community-D96jmlLF.avif",
+      "usedBy": [
+        "csr"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/community.png",
+      "path": "images/icons/community.png",
+      "bytes": 1168,
+      "contentType": "image/png",
+      "sha256": "f890d5ddca15cfc7d94b167da59d475a8d1979c4b9a9980a78ea7147f3947332",
+      "kind": "media",
+      "builtAs": "assets/community-CqNj7ZsF.png",
+      "usedBy": [
+        "home"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/construction.png",
+      "path": "images/shared/construction.png",
+      "bytes": 908,
+      "contentType": "image/png",
+      "sha256": "242034b437ffbc64037bb203e8e94bb3c8460be945625ac26b50deb9c6320b89",
+      "kind": "media",
+      "builtAs": "assets/construction-n-aVbs1Y.png",
+      "usedBy": [
+        "corporate-profile",
+        "home"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/csr1.jpg",
+      "path": "images/csr/csr1.jpg",
+      "bytes": 107355,
+      "contentType": "image/jpeg",
+      "sha256": "bec913a38c30d4439d91ed43b86faebc22f60315cd05b275c1314f1e46740555",
+      "kind": "media",
+      "builtAs": "assets/csr1-BP3LOUOu.jpg",
+      "usedBy": [
+        "csr"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/csr2.jpg",
+      "path": "images/csr/csr2.jpg",
+      "bytes": 124822,
+      "contentType": "image/jpeg",
+      "sha256": "44016d366f7a303f81072139cac2a12f5d4ac8ae1b99d4760d48bb61c63e03c1",
+      "kind": "media",
+      "builtAs": "assets/csr2-CzDVawl_.jpg",
+      "usedBy": [
+        "csr"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/csr3.jpg",
+      "path": "images/csr/csr3.jpg",
+      "bytes": 84739,
+      "contentType": "image/jpeg",
+      "sha256": "aa434b7b72a224ed113c8c15ebe79ba5e80921313f2c227e17c9529b9e774354",
+      "kind": "media",
+      "builtAs": "assets/csr3-BH37b_0X.jpg",
+      "usedBy": [
+        "csr"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/csr4.jpg",
+      "path": "images/csr/csr4.jpg",
+      "bytes": 26721,
+      "contentType": "image/jpeg",
+      "sha256": "3d9d989d57b5cfc611eb6dbea4c7484e02a3bc872c784aaf530b6145bf571f09",
+      "kind": "media",
+      "builtAs": "assets/csr4-C4fNq9AC.jpg",
+      "usedBy": [
+        "csr"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/csr5.jpg",
+      "path": "images/csr/csr5.jpg",
+      "bytes": 33994,
+      "contentType": "image/jpeg",
+      "sha256": "63858445eb4793941d04bb6c346c8cc83db7d9fd577cc21b63df1f83ec0a122b",
+      "kind": "media",
+      "builtAs": "assets/csr5-CzzM3KuX.jpg",
+      "usedBy": [
+        "csr"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/csr6.png",
+      "path": "images/csr/csr6.png",
+      "bytes": 2809557,
+      "contentType": "image/png",
+      "sha256": "76e3c2d41d0e177a3ee86d84bc56a868e116d5fade3498ee5d62f99f85abbbb1",
+      "kind": "media",
+      "builtAs": "assets/csr6-C5aDmbgg.png",
+      "usedBy": [
+        "csr"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/dealership.jpeg",
+      "path": "images/automobile/dealership.jpeg",
+      "bytes": 134126,
+      "contentType": "image/jpeg",
+      "sha256": "b107cbdb5d0b5458893e682f12dc1f0b2ffa1519bdcd60d5b1b7b1060fc07c01",
+      "kind": "media",
+      "builtAs": "assets/dealership-CAhDDEcp.jpeg",
+      "usedBy": [
+        "automobile"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/deepalshowroom.jpg",
+      "path": "images/shared/deepalshowroom.jpg",
+      "bytes": 69480,
+      "contentType": "image/jpeg",
+      "sha256": "ca7c98c92f2425db6fe3400397d690fe9117073d8d0bdde570ffcc452c80f530",
+      "kind": "media",
+      "builtAs": "assets/deepalshowroom-CqGIxIzX.jpg",
+      "usedBy": [
+        "automobile",
+        "home"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/Donfeng%2012%20M%20Bus%20Flyer.pdf",
+      "path": "docs/Donfeng 12 M Bus Flyer.pdf",
+      "bytes": 438879,
+      "contentType": "application/pdf",
+      "sha256": "ac293c0aeafd6ba5d0ad6bd58eb13dbdd54f2deaf1aeaf3ac25fb5d416e93a3b",
+      "kind": "media",
+      "builtAs": "assets/Donfeng 12 M Bus Flyer-CeKOQQU2.pdf",
+      "usedBy": [
+        "dongfeng"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/Donfeng%209%20M%20Bus%20Flyer.pdf",
+      "path": "docs/Donfeng 9 M Bus Flyer.pdf",
+      "bytes": 373945,
+      "contentType": "application/pdf",
+      "sha256": "9c0234ab60cf7754dfc780f761e9f79170eb4fc5275a02d85e1a2aa7d4d56d9a",
+      "kind": "media",
+      "builtAs": "assets/Donfeng 9 M Bus Flyer-55Q0rEC5.pdf",
+      "usedBy": [
+        "dongfeng"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/dong2.jpeg",
+      "path": "images/automobile/dong2.jpeg",
+      "bytes": 381616,
+      "contentType": "image/jpeg",
+      "sha256": "813c60b3635b580cc0cd3e2cc0d1799be8bb8bb8b13416bb7d8239d5d0948d0d",
+      "kind": "media",
+      "builtAs": "assets/dong2-BjRWU3w4.jpeg",
+      "usedBy": [
+        "automobile"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/Dongfeng%20EV%20Bus.pdf",
+      "path": "docs/Dongfeng EV Bus.pdf",
+      "bytes": 619673,
+      "contentType": "application/pdf",
+      "sha256": "c855050404b32b4cda4b1ed6cfee915cad6afd64428274914563e77ebfe78bb1",
+      "kind": "media",
+      "builtAs": "assets/Dongfeng EV Bus-BH4orr4T.pdf",
+      "usedBy": [
+        "dongfeng"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/Dongfeng%20Yunnan%20Log.png",
+      "path": "images/partners/Dongfeng Yunnan Log.png",
+      "bytes": 326912,
+      "contentType": "image/png",
+      "sha256": "56551c1b7b09dfab2e44d8c1a215cc572a4da604afa24252928736c04196ba0a",
+      "kind": "media",
+      "builtAs": "assets/Dongfeng Yunnan Log-73kUlrVr.png",
+      "usedBy": []
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/DongfengYunnanLogo.png",
+      "path": "images/partners/DongfengYunnanLogo.png",
+      "bytes": 57858,
+      "contentType": "image/png",
+      "sha256": "8bd9417f3edf18174efe938bc061818e818cb95d065c2279592b402fb3c8bd21",
+      "kind": "media",
+      "builtAs": "assets/DongfengYunnanLogo-aTbi50a3.png",
+      "usedBy": [
+        "home"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/earth.webp",
+      "path": "images/icons/earth.webp",
+      "bytes": 3496,
+      "contentType": "image/webp",
+      "sha256": "eb93ea106a6677afcaced05b4a8b9fdc9b76e53441822d5a17be528a8f280a66",
+      "kind": "media",
+      "builtAs": "assets/earth-Dh470Px2.webp",
+      "usedBy": [
+        "home"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/engineering.avif",
+      "path": "images/engineering/engineering.avif",
+      "bytes": 92040,
+      "contentType": "image/avif",
+      "sha256": "61990d42a6c53258baee988419a1cc081a280d0e50160b428e3bb9ad17ea03fe",
+      "kind": "media",
+      "builtAs": "assets/engineering-CK7bIlKQ.avif",
+      "usedBy": [
+        "engineering"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/engineering.jpg",
+      "path": "images/shared/engineering.jpg",
+      "bytes": 82003,
+      "contentType": "image/jpeg",
+      "sha256": "98455fe2e82192fdad05df27431b8db7344ce8d98cc7b46c9eeab32f43e40d46",
+      "kind": "media",
+      "builtAs": "assets/engineering-YmzVnRvW.jpg",
+      "usedBy": [
+        "engineering",
+        "home"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/expansion.png",
+      "path": "images/icons/expansion.png",
+      "bytes": 915,
+      "contentType": "image/png",
+      "sha256": "4403d8a9b9ea5ad08ac1ea7c217e3d380f79d9710d128ee7bb659db80e95932f",
+      "kind": "media",
+      "builtAs": "assets/expansion-59gB9fzv.png",
+      "usedBy": [
+        "home"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/farm.png",
+      "path": "images/shared/farm.png",
+      "bytes": 1378,
+      "contentType": "image/png",
+      "sha256": "d507874be5dad4a9f9df2f3316c5fc24fc3e5392436d67fd5217639a7f4e6b58",
+      "kind": "media",
+      "builtAs": "assets/farm-CgxkW-Vv.png",
+      "usedBy": [
+        "corporate-profile",
+        "home"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/fb%20cover.png",
+      "path": "images/dongfeng/fb cover.png",
+      "bytes": 1955495,
+      "contentType": "image/png",
+      "sha256": "066c1d0a451c571aaf0b0f9e8307852a1712244a27f4aaa235c4066b1e5c4ef9",
+      "kind": "media",
+      "builtAs": "assets/fb cover-BnZ5WFLi.png",
+      "usedBy": [
+        "dongfeng"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/force_motors_logo.png",
+      "path": "images/partners/force_motors_logo.png",
+      "bytes": 23774,
+      "contentType": "image/png",
+      "sha256": "2cf85ba3e6a0ac118754634b451b76cd4296eff97d318852cf930e76a3b4fd7e",
+      "kind": "media",
+      "builtAs": "assets/force_motors_logo-BfjilpmE.png",
+      "usedBy": [
+        "home"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/Forceservice1.jpeg",
+      "path": "images/shared/Forceservice1.jpeg",
+      "bytes": 247284,
+      "contentType": "image/jpeg",
+      "sha256": "7f8b31c3e5a7f4ca431d15042d10c0148ee932c95f41768484a44691f56f78ab",
+      "kind": "media",
+      "builtAs": "assets/Forceservice1-r91GU4KM.jpeg",
+      "usedBy": [
+        "automobile",
+        "force-service",
+        "home"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/Forceservice2.jpeg",
+      "path": "images/shared/Forceservice2.jpeg",
+      "bytes": 96786,
+      "contentType": "image/jpeg",
+      "sha256": "ccfd54de18c8b8c83256dba10436eb3884d49a2afdfaf4098374191f4deb3e43",
+      "kind": "media",
+      "builtAs": "assets/Forceservice2-C0jM55vC.jpeg",
+      "usedBy": [
+        "automobile",
+        "force-service"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/Forceservice3.jpeg",
+      "path": "images/shared/Forceservice3.jpeg",
+      "bytes": 170977,
+      "contentType": "image/jpeg",
+      "sha256": "153159f5cb7350c1a15c71d270b9fa04fee6b623f2e119e254109b138922e645",
+      "kind": "media",
+      "builtAs": "assets/Forceservice3-B4rjHxiV.jpeg",
+      "usedBy": [
+        "automobile",
+        "force-service"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/Forceservice4.jpeg",
+      "path": "images/automobile/Forceservice4.jpeg",
+      "bytes": 75881,
+      "contentType": "image/jpeg",
+      "sha256": "a55eb5fb4221382f398dc958a3cb3cd5aef2059d7a62631a380fa20542d7a1cd",
+      "kind": "media",
+      "builtAs": "assets/Forceservice4-B2oGs90c.jpeg",
+      "usedBy": [
+        "automobile"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/Forceservice5.jpeg",
+      "path": "images/automobile/Forceservice5.jpeg",
+      "bytes": 107811,
+      "contentType": "image/jpeg",
+      "sha256": "0dd9b67510402dde1e7dcdd4e360d452e05752fbde12213cc8ab981d35d9b333",
+      "kind": "media",
+      "builtAs": "assets/Forceservice5-BQg6otKZ.jpeg",
+      "usedBy": [
+        "automobile"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/ford_logo.png",
+      "path": "images/partners/ford_logo.png",
+      "bytes": 96574,
+      "contentType": "image/png",
+      "sha256": "4eafec1a6f63546da258a3330a41e501fcba7acd3a3757c60b9baf212a70da6f",
+      "kind": "media",
+      "builtAs": "assets/ford_logo-BWSz7le_.png",
+      "usedBy": [
+        "home"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/fordshowroom.jpg",
+      "path": "images/automobile/fordshowroom.jpg",
+      "bytes": 87064,
+      "contentType": "image/jpeg",
+      "sha256": "557b6ae65532a193d02c361b2534f85993b0639c77d123b4ea5b2bc8f8c354bb",
+      "kind": "media",
+      "builtAs": "assets/fordshowroom-CcLcFdrE.jpg",
+      "usedBy": [
+        "automobile"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/forofor.png",
+      "path": "images/not-found/forofor.png",
+      "bytes": 102118,
+      "contentType": "image/png",
+      "sha256": "e1322aa8208f5307861dc5800ad99d26bc32f3d13e68829fe4a877eddec78cfb",
+      "kind": "media",
+      "builtAs": "assets/forofor-DFRQlYUG.png",
+      "usedBy": [
+        "not-found"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/h2.webp",
+      "path": "images/misc/h2.webp",
+      "bytes": 57842,
+      "contentType": "image/webp",
+      "sha256": "91c793ffa5382be12b70ec69f27339e1fa1633992395c7ec02d860a387b8163b",
+      "kind": "media",
+      "builtAs": "assets/h2-Cd6g35WD.webp",
+      "usedBy": []
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/h5.webp",
+      "path": "images/about/h5.webp",
+      "bytes": 48156,
+      "contentType": "image/webp",
+      "sha256": "63425fac2f835fb4e644ba9d69dc711261da20f5303934e97a0b480a81f81e37",
+      "kind": "media",
+      "builtAs": "assets/h5-DDaWteFM.webp",
+      "usedBy": [
+        "about"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/himal-Photoroom.png",
+      "path": "images/logos/himal-Photoroom.png",
+      "bytes": 54773,
+      "contentType": "image/png",
+      "sha256": "39b70df2077ca9a5e7f3b20b299160ccc6621ea5863ed6e36146dc5831015b9f",
+      "kind": "media",
+      "builtAs": "assets/himal-Photoroom-DfGS3BBd.png",
+      "usedBy": [
+        "layout"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/homes.png",
+      "path": "images/icons/homes.png",
+      "bytes": 485,
+      "contentType": "image/png",
+      "sha256": "7983c09b59f06394d5839a23b94ca27e4560ccdbfe2c3d111dcedeef92bb8099",
+      "kind": "media",
+      "builtAs": "assets/homes-BGg6z9Er.png",
+      "usedBy": [
+        "home"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/hospitality.avif",
+      "path": "images/misc/hospitality.avif",
+      "bytes": 34997,
+      "contentType": "image/avif",
+      "sha256": "1c42638acc4263cd25d8e669fd5a0cab659092105b17ef173579fea1bdbe9ae3",
+      "kind": "media",
+      "builtAs": "assets/hospitality-CNAMMRFg.avif",
+      "usedBy": []
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/hospitality.webp",
+      "path": "images/shared/hospitality.webp",
+      "bytes": 87264,
+      "contentType": "image/webp",
+      "sha256": "c233e6ae7f3d3708151586cef351bb0e03a80e74e424859ada74d1d3db3ab3dc",
+      "kind": "media",
+      "builtAs": "assets/hospitality-QFQu7Zsf.webp",
+      "usedBy": [
+        "home",
+        "hospitality"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/icon_support.webp",
+      "path": "images/icons/icon_support.webp",
+      "bytes": 1812,
+      "contentType": "image/webp",
+      "sha256": "1b393e51da17e71bae4a882bc077d730a334c3c1533e0cbd6541b37af5625a69",
+      "kind": "media",
+      "builtAs": "assets/icon_support-3T6gZkZI.webp",
+      "usedBy": [
+        "home"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/imperial_image.jpg",
+      "path": "images/hospitality/imperial_image.jpg",
+      "bytes": 366145,
+      "contentType": "image/jpeg",
+      "sha256": "194ebd038ac776ea19d3e4807f3144572f8c65cb73d11a34318ede681402ffae",
+      "kind": "media",
+      "builtAs": "assets/imperial_image-Dut6oyCN.jpg",
+      "usedBy": [
+        "hospitality"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/kal.png",
+      "path": "images/partners/kal.png",
+      "bytes": 19646,
+      "contentType": "image/png",
+      "sha256": "188806b854e1db69edaabbbc9d0fdae5c9ff0db2c7240921be3ce585ccf5e105",
+      "kind": "media",
+      "builtAs": "assets/kal-BRVL-zdy.png",
+      "usedBy": [
+        "home"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/knowledge.webp",
+      "path": "images/icons/knowledge.webp",
+      "bytes": 3628,
+      "contentType": "image/webp",
+      "sha256": "cf4184a3d784b5812d8be3e0e429d8a7e35227ce56de141de4c32e647f574e9c",
+      "kind": "media",
+      "builtAs": "assets/knowledge-GpK_uirT.webp",
+      "usedBy": [
+        "home"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/landscape.png",
+      "path": "images/icons/landscape.png",
+      "bytes": 1390,
+      "contentType": "image/png",
+      "sha256": "d47f858dc8e2b580f85337c285b4cc5505f49711d5708d3cd3ad1da6a033e660",
+      "kind": "media",
+      "builtAs": "assets/landscape-CIjXAFZF.png",
+      "usedBy": [
+        "home"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/livents_logo.jpeg",
+      "path": "images/partners/livents_logo.jpeg",
+      "bytes": 28934,
+      "contentType": "image/jpeg",
+      "sha256": "ed7a2b97f00f3636f2a6387394689f09f608e3cbcf7c9f263f56ea37076aad22",
+      "kind": "media",
+      "builtAs": "assets/livents_logo-CUYl5plj.jpeg",
+      "usedBy": [
+        "home",
+        "livents"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/livents_pratik_kuhad.mp4",
+      "path": "videos/livents_pratik_kuhad.mp4",
+      "bytes": 6733559,
+      "contentType": "video/mp4",
+      "sha256": "554444d5e44d46b60431d9955595280dd85b0e0da4ab2f571368e109113943ec",
+      "kind": "media",
+      "builtAs": "assets/livents_pratik_kuhad-BGoL8KcU.mp4",
+      "usedBy": [
+        "livents"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/livents_sonu_nigam.jpeg",
+      "path": "images/livents/livents_sonu_nigam.jpeg",
+      "bytes": 204597,
+      "contentType": "image/jpeg",
+      "sha256": "8322bcb18a10e31d604df829690f2d1f1054bc94c8bc8bd215260a6d0ad76e1b",
+      "kind": "media",
+      "builtAs": "assets/livents_sonu_nigam-CXDxaI7H.jpeg",
+      "usedBy": [
+        "livents"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/livents_van.jpeg",
+      "path": "images/livents/livents_van.jpeg",
+      "bytes": 137945,
+      "contentType": "image/jpeg",
+      "sha256": "10654defd6ad076dd7ad20550383e2c66bc740ac4ba85dea7e43ead18d754b7b",
+      "kind": "media",
+      "builtAs": "assets/livents_van-DuzhopZz.jpeg",
+      "usedBy": [
+        "livents"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/livents_video_one.mp4",
+      "path": "videos/livents_video_one.mp4",
+      "bytes": 3159515,
+      "contentType": "video/mp4",
+      "sha256": "2ac53ed219ff3caa003de589ae8f1425ba0fd70b0e0f8a189d3f520e7495c748",
+      "kind": "media",
+      "builtAs": "assets/livents_video_one-D9HXjmD7.mp4",
+      "usedBy": [
+        "livents"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/loan.png",
+      "path": "images/icons/loan.png",
+      "bytes": 788,
+      "contentType": "image/png",
+      "sha256": "5a81337fbd1fb79f06d8ea4bc024fcd143a3ba4d18925b33ccdf7683643fd532",
+      "kind": "media",
+      "builtAs": "assets/loan-gE5H0nYJ.png",
+      "usedBy": [
+        "home"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/logo.png",
+      "path": "images/logos/logo.png",
+      "bytes": 5654,
+      "contentType": null,
+      "sha256": "40f77218ecec68251c1fc1d252699c23a4d260c7411c800268ded0cad02ba492",
+      "kind": "media",
+      "builtAs": "assets/logo-B7yCajRW.png",
+      "usedBy": [
+        "admin"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/logo2.png",
+      "path": "images/logos/logo2.png",
+      "bytes": 35491,
+      "contentType": "image/png",
+      "sha256": "c7d11d282951986a41b41c161d5bfd25eb9a6391af846de1335d2adf1fca10bc",
+      "kind": "media",
+      "builtAs": "assets/logo2-BhElCGGZ.png",
+      "usedBy": [
+        "layout"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/logobgremoved.png",
+      "path": "images/logos/logobgremoved.png",
+      "bytes": 33143,
+      "contentType": "image/png",
+      "sha256": "fcdc8e66c069d86f743eedd78966f60dc92aaaa64ebe7143b78582a6f90fd228",
+      "kind": "media",
+      "builtAs": "assets/logobgremoved-Bhz1OV78.png",
+      "usedBy": [
+        "home"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/mappin.webp",
+      "path": "images/icons/mappin.webp",
+      "bytes": 4146,
+      "contentType": "image/webp",
+      "sha256": "197c7e16661d167b2bfc08d1bacc8324cdc767bed4cc3087a3e20d4b97c16f31",
+      "kind": "media",
+      "builtAs": "assets/mappin-BuYb6brI.webp",
+      "usedBy": [
+        "home"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/maxus_black.png",
+      "path": "images/partners/maxus_black.png",
+      "bytes": 10687,
+      "contentType": "image/png",
+      "sha256": "379993a86983569b7a4da355ea6f10443e3449445e3335c86c5cd93c5fc4c16b",
+      "kind": "media",
+      "builtAs": "assets/maxus_black-Du9eazHZ.png",
+      "usedBy": [
+        "home",
+        "layout"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/maxusshowroom.jpg",
+      "path": "images/automobile/maxusshowroom.jpg",
+      "bytes": 70570,
+      "contentType": "image/jpeg",
+      "sha256": "f9e78a625698abd90453f86bb651868ae7cdffceccf0cbbd0354db482adcb355",
+      "kind": "media",
+      "builtAs": "assets/maxusshowroom-BBkZlrfP.jpg",
+      "usedBy": [
+        "automobile"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/mechanical.png",
+      "path": "images/icons/mechanical.png",
+      "bytes": 1363,
+      "contentType": "image/png",
+      "sha256": "8ed6740b8a6eca110acf2adb35f94c891ce8f40f975f9aa007691d7f98b2e7e2",
+      "kind": "media",
+      "builtAs": "assets/mechanical-hWpRD4KR.png",
+      "usedBy": [
+        "home"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/mountain_glory_logo.png",
+      "path": "images/partners/mountain_glory_logo.png",
+      "bytes": 10201,
+      "contentType": "image/png",
+      "sha256": "87dc19cd1b98e763798089847fa778c2894792e69cbab54b9dec595743aa9903",
+      "kind": "media",
+      "builtAs": "assets/mountain_glory_logo-BGlgIhg7.png",
+      "usedBy": [
+        "home"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/network.png",
+      "path": "images/shared/network.png",
+      "bytes": 643,
+      "contentType": "image/png",
+      "sha256": "c8c45fc1c0f8496e4dc784c43736b30e7e12cd8083d1d46708eafa44cdf99d81",
+      "kind": "media",
+      "builtAs": "assets/network-B9Jxme8C.png",
+      "usedBy": [
+        "corporate-profile",
+        "home"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/new_agro.avif",
+      "path": "images/agriculture/new_agro.avif",
+      "bytes": 118880,
+      "contentType": "image/avif",
+      "sha256": "16632601b99b98fc08bbab06ecda4046e7822943138a93407d3f3e121c0a0b9c",
+      "kind": "media",
+      "builtAs": "assets/new_agro-S6HKiG48.avif",
+      "usedBy": [
+        "agriculture"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/news_five_image.jpg",
+      "path": "images/press/news_five_image.jpg",
+      "bytes": 99688,
+      "contentType": "image/jpeg",
+      "sha256": "c6638d37ec5e56665722adaedfb2fe92510f7b242ff6cfdb436f4644c4363924",
+      "kind": "media",
+      "builtAs": "assets/news_five_image-C72eIs-H.jpg",
+      "usedBy": [
+        "press"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/news_four_image.jpg",
+      "path": "images/press/news_four_image.jpg",
+      "bytes": 406203,
+      "contentType": "image/jpeg",
+      "sha256": "fe49a561d7004d56ae976f3f9e1d9a969c38d989bfb998470ecc0efbe46eee7c",
+      "kind": "media",
+      "builtAs": "assets/news_four_image-XbKnAJ2N.jpg",
+      "usedBy": [
+        "press"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/news_one_image.jpeg",
+      "path": "images/press/news_one_image.jpeg",
+      "bytes": 91690,
+      "contentType": "image/jpeg",
+      "sha256": "579f598ef2c2ee62243097434f09fa8e97a9d271ca230c727bd6e116319a3edc",
+      "kind": "media",
+      "builtAs": "assets/news_one_image-CJB46gQH.jpeg",
+      "usedBy": [
+        "press"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/news_three_image.jpeg",
+      "path": "images/press/news_three_image.jpeg",
+      "bytes": 131714,
+      "contentType": "image/jpeg",
+      "sha256": "a4d5f30d377301a3fd2b438164d39e2bdeddba7dbee36091d45786cbebd30875",
+      "kind": "media",
+      "builtAs": "assets/news_three_image-BLYY0ZbF.jpeg",
+      "usedBy": [
+        "press"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/news_two_image.jpeg",
+      "path": "images/press/news_two_image.jpeg",
+      "bytes": 182061,
+      "contentType": "image/jpeg",
+      "sha256": "5c5edfa1dc82ea4da0b9739c7aebf5394edaf6469bafaf940de7ce5f1cad9c77",
+      "kind": "media",
+      "builtAs": "assets/news_two_image-DAHeVUKo.jpeg",
+      "usedBy": [
+        "press"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/newsimagesix.jpg",
+      "path": "images/press/newsimagesix.jpg",
+      "bytes": 116218,
+      "contentType": "image/jpeg",
+      "sha256": "f74a1ec132b7fecc74d9157bc1bc57d0c7af49773b3ce28d3fc726052998df9a",
+      "kind": "media",
+      "builtAs": "assets/newsimagesix-DYaB23Ls.jpg",
+      "usedBy": [
+        "press"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/office.jpeg",
+      "path": "images/home/office.jpeg",
+      "bytes": 265517,
+      "contentType": "image/jpeg",
+      "sha256": "333e94628c5873bbb1b1135a049b9f6809edadfd228c219bde6c53e982fa7444",
+      "kind": "media",
+      "builtAs": "assets/office-BJ5PTGRf.jpeg",
+      "usedBy": [
+        "home"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/organization_history_update.jpeg",
+      "path": "images/history/organization_history_update.jpeg",
+      "bytes": 167899,
+      "contentType": "image/jpeg",
+      "sha256": "d2a9332f3164ff743cf315d17ff8fd1a8d7377f9e4405a7315ef10cda32071df",
+      "kind": "media",
+      "builtAs": "assets/organization_history_update-VmtChJL8.jpeg",
+      "usedBy": [
+        "history"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/realestate.webp",
+      "path": "images/shared/realestate.webp",
+      "bytes": 64118,
+      "contentType": "image/webp",
+      "sha256": "e311aa7b8eff0388cc6202a4db7b6aa1fef25f0c8b888f749859e33ae96960f4",
+      "kind": "media",
+      "builtAs": "assets/realestate-BI7vZFk3.webp",
+      "usedBy": [
+        "home",
+        "realestate"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/seed.png",
+      "path": "images/icons/seed.png",
+      "bytes": 1431,
+      "contentType": "image/png",
+      "sha256": "4d69c3d3c5c1671dde9febad7749b1e84f5b2f77652d6c20716d9cacbdabb28a",
+      "kind": "media",
+      "builtAs": "assets/seed-KK_nx3xL.png",
+      "usedBy": [
+        "home"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/showroom.jpeg",
+      "path": "images/home/showroom.jpeg",
+      "bytes": 267198,
+      "contentType": "image/jpeg",
+      "sha256": "fc712f97dba69f9a74f2bd0ccc2268086f57ebaf7543e56480db669833204b2d",
+      "kind": "media",
+      "builtAs": "assets/showroom-YSwzc-S2.jpeg",
+      "usedBy": [
+        "home"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/small_icon_five.webp",
+      "path": "images/icons/small_icon_five.webp",
+      "bytes": 1486,
+      "contentType": "image/webp",
+      "sha256": "0da7acd83a2156f7319894cf685d5c2ace71a2be3403478f1d29ee476c17b22f",
+      "kind": "media",
+      "builtAs": "assets/small_icon_five-gpWiYpf6.webp",
+      "usedBy": [
+        "career"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/small_icon_four.webp",
+      "path": "images/icons/small_icon_four.webp",
+      "bytes": 896,
+      "contentType": "image/webp",
+      "sha256": "ed775810c42e28a4e46b2bff064a9bdef79e51404a0bf0ae9e2dacb2f2e9c023",
+      "kind": "media",
+      "builtAs": "assets/small_icon_four-DKgvIkrn.webp",
+      "usedBy": [
+        "career"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/small_icon_one.webp",
+      "path": "images/icons/small_icon_one.webp",
+      "bytes": 1162,
+      "contentType": "image/webp",
+      "sha256": "321c811bb0a12b68a23f881f389cb589eee8e6fa818811931b632b2dedddcf6e",
+      "kind": "media",
+      "builtAs": "assets/small_icon_one-vFvp6q7D.webp",
+      "usedBy": [
+        "career"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/small_icon_six.webp",
+      "path": "images/icons/small_icon_six.webp",
+      "bytes": 1768,
+      "contentType": "image/webp",
+      "sha256": "b6ae880cd194e65d8473c6f4dbc30406fe34cb0378f8df59756e569558222c5a",
+      "kind": "media",
+      "builtAs": "assets/small_icon_six-B-MshlRu.webp",
+      "usedBy": [
+        "career"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/small_icon_three.webp",
+      "path": "images/icons/small_icon_three.webp",
+      "bytes": 1034,
+      "contentType": "image/webp",
+      "sha256": "0844a2e701f767f9938c414d39064064a8c483929f63ed3044984fb11fde4e18",
+      "kind": "media",
+      "builtAs": "assets/small_icon_three-CirqDffP.webp",
+      "usedBy": [
+        "career"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/small_icon_two.webp",
+      "path": "images/icons/small_icon_two.webp",
+      "bytes": 2514,
+      "contentType": "image/webp",
+      "sha256": "e7f58273680c4ecc4abedf0168db6bb5eb44ee8c0e81c150122251fa5ea9d847",
+      "kind": "media",
+      "builtAs": "assets/small_icon_two-DF0F1uwV.webp",
+      "usedBy": [
+        "career"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/vision.jpeg",
+      "path": "images/shared/vision.jpeg",
+      "bytes": 105360,
+      "contentType": "image/jpeg",
+      "sha256": "16f52ad82e11a3d3a7555e44a4a948eeec08431a294c59e6fe169f67fa851bcf",
+      "kind": "media",
+      "builtAs": "assets/vision-BVIykrrq.jpeg",
+      "usedBy": [
+        "about",
+        "career",
+        "corporate-profile"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/writingboard.webp",
+      "path": "images/icons/writingboard.webp",
+      "bytes": 1474,
+      "contentType": "image/webp",
+      "sha256": "e50cd03f638f3bfcd6137e744e2a1c139af24080f240b1ec58dd7ae9d4564b94",
+      "kind": "media",
+      "builtAs": "assets/writingboard-p0qS1xtc.webp",
+      "usedBy": [
+        "home"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/HO%20CORPORATE%20PROFILE.pdf",
+      "path": "docs/HO CORPORATE PROFILE.pdf",
+      "bytes": 12782431,
+      "contentType": "application/pdf",
+      "sha256": "66a09540b1a4e764bbd8d771b750a7e65bc94a5af6818fe168c360847c36dcd6",
+      "kind": "media",
+      "usedBy": [
+        "company-profile"
+      ]
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/agriculture.avif",
+      "path": "images/misc/agriculture.avif",
+      "bytes": 142845,
+      "contentType": "image/avif",
+      "sha256": "76e81befe1378b10fb1e877781dfc047430db02ec6bc967c467360167c0d54a6",
+      "kind": "media",
+      "usedBy": []
+    },
+    {
+      "url": "https://www.grouphimalaya.com/images/realestate.avif",
+      "path": "images/misc/realestate.avif",
+      "bytes": 143744,
+      "contentType": "image/avif",
+      "sha256": "7c1f74ae460e6ae98c26462b9e3059fcfd605ed4fbb1d87992feefc40a314e00",
+      "kind": "media",
+      "usedBy": []
+    },
+    {
+      "url": "https://www.grouphimalaya.com/blogs",
+      "path": "blog/blogs.json",
+      "bytes": 2326,
+      "contentType": "application/json",
+      "sha256": "22e102bdcbfa4dc58b34f94a01c895d2ceefce471794349bcca9193286a50929",
+      "kind": "data"
+    },
+    {
+      "url": "https://grouphimalaya.com/storage/app/public/blogs/N3gcfaEUSI5GbV7KcHGka68LgrJGHpuTiAA3ZNfa.jpg",
+      "path": "blog/images/N3gcfaEUSI5GbV7KcHGka68LgrJGHpuTiAA3ZNfa.jpg",
+      "bytes": 86513,
+      "contentType": "image/jpeg",
+      "sha256": "5faa55c93d7f4841d92d4e87af4f8ee8811b6bcf43e88cd0771a1c94fc18cccf",
+      "kind": "media",
+      "usedBy": [
+        "blog"
+      ],
+      "blogSlug": "himalaya-organization-expands-electric-vehicle-portfolio-in-nepal-123",
+      "blogStatus": "draft"
+    },
+    {
+      "url": "https://grouphimalaya.com/storage/app/public/blogs/Xzw2GkllRj0aaNAwIEC0qCysvYEMntM2TUCzPzRD.webp",
+      "path": "blog/images/Xzw2GkllRj0aaNAwIEC0qCysvYEMntM2TUCzPzRD.webp",
+      "bytes": 143288,
+      "contentType": "image/webp",
+      "sha256": "d43616aacb35eb6da33b4e7670dc206c079d4fcabf4191683ff2868947fa305d",
+      "kind": "media",
+      "usedBy": [
+        "blog"
+      ],
+      "blogSlug": "himalaya-organization-expands-auto-motive-vehicle-portfolio-in-nepal",
+      "blogStatus": "published"
+    },
+    {
+      "url": "https://grouphimalaya.com/storage/app/public/blogs/6mXDepKPsnx9BTk2yk7wiewVJjEwTBrBsABvuKv5.jpg",
+      "path": "blog/images/6mXDepKPsnx9BTk2yk7wiewVJjEwTBrBsABvuKv5.jpg",
+      "bytes": 86513,
+      "contentType": "image/jpeg",
+      "sha256": "5faa55c93d7f4841d92d4e87af4f8ee8811b6bcf43e88cd0771a1c94fc18cccf",
+      "kind": "media",
+      "usedBy": [
+        "blog"
+      ],
+      "blogSlug": "himalaya-organization-expands-electric-vehicle-portfolio-in-nepal",
+      "blogStatus": "published"
+    },
+    {
+      "url": "https://www.grouphimalaya.com/careers",
+      "path": "blog/careers.json",
+      "bytes": 2,
+      "contentType": "application/json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "kind": "data"
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+# home
+
+Extracted from `source/assets/HomePage-D8Q8K6Lt.js`, `source/assets/BusinessFeatures-CbPHDqky.js` by `scripts/extract-content.mjs`.
+Strings appear in source order, labeled with the property they were assigned to.
+
+- Segmenter
+- SplitText called before fonts loaded
+- Driving Nepal Forward
+- Since
+- **alt:** Company Logo
+- A legacy-driven multi-sector business group powering Nepal’s mobility, infrastructure, and growth since 1991.
+- Explore Automotive
+- Our Legacy
+- Nepal’s trusted automotive leader and multi-sector group delivering premium service, scale, and long-term impact.
+- **name:** Automotive
+- **name:** Real Estate & Housing
+- **name:** Dongfeng Yunnan
+- **name:** Hospitality
+- **name:** Engineering
+- **name:** Banking
+- **name:** Agriculture
+- **name:** Livents Studios
+- Established in 1991, Himalaya Organization is a legacy-driven, multi-sector business group anchored by automotive leadership. We build long-term trust by delivering premium service, responsible growth, and measurable impact across Nepal.
+- **alt:** Himalaya Organization
+- Business Divisions
+- **label:** Automotive
+- **label:** Real Estate
+- **label:** Finance
+- **label:** Agriculture
+- Multi-sector presence
+- Explore more
+- **alt:** icon
+- **alt:** business_image
+- **heading:** Bridging Quality Brands with Expert Distribution.
+- **body:** Our automobile division encompasses a wide array of services designed to support Nepal's drivers and businesses. From initial purchase to ongoing maintenance, we provide personalized solutions that keep you moving.
+- **title:** Seamless Networks
+- **desc:** Optimized dealership mapping and regional equipment tailored to every market.
+- **title:** Scalable Expansion
+- **desc:** Simplified, modular models built for high-speed delivery and effortless scaling.
+- **heading:** Sustainable Housing Spaces for Modern Nepal.
+- **body:** Our real estate arm develops sustainable residential and commercial projects that enhance urban living and investment potential across Nepal's key cities - with transparency and long-term value at the core.
+- **title:** Adaptive Living
+- **desc:** Planned and tested projects, tailored to local lifestyles and community needs.
+- **title:** Modular Design
+- **desc:** Flexible, resilient housing built in layers to last for generations.
+- **heading:** Crafting hospitality havens at Mountain Glory Forest Resort & Spa.
+- **body:** Himalaya Group doesn't just host guests - we build experiences that grow with Nepal's travelers and communities who cherish them. Just like curating serenity with care and precision, our work at Mountain Glory combines local heritage.
+- **title:** Serene Escapes
+- **desc:** Every stay is mapped, refined, and attuned to natural rhythms.
+- **title:** Timeless Retreat
+- **desc:** Mountain Glory designed in modular elegance - simple, authentic, enduring for all.
+- **heading:** Elevating Your Finances with Proven Strategies.
+- **body:** Our financial services are designed to empower individuals and businesses to make informed decisions and secure their futures. Whether planning for growth, managing investments, or navigating complex financial landscapes, our advisors deliver personalized solutions.
+- **title:** Flexible Loans
+- **desc:** Competitive rates and terms tailored to your personal or business goals.
+- **title:** Growth Advice
+- **desc:** Expert guidance on savings, deposits, and strategic investments.
+- **heading:** From Seeds to Supply Chains.
+- **body:** Investing in modern agrotech, we support Nepal's farmers and markets across the entire agricultural value chain. From certified seed supply to irrigation systems and export facilitation, we're with you at every step.
+- **title:** Farming Inputs
+- **desc:** High-yield seeds, premium fertilizers, and modern equipment for better harvests.
+- **title:** Agri-Systems
+- **desc:** Smart irrigation, greenhouses, and mechanization to maximize your yield.
+- **heading:** Complex Projects, Expert Solutions.
+- **body:** Leveraging our cross-sector infrastructure expertise, Himalaya Organization's engineering division tackles complex projects from inception to completion with highly skilled teams and modern equipment.
+- **title:** Civil Works
+- **desc:** Comprehensive construction and infrastructure solutions built to last.
+- **title:** Technical Services
+- **desc:** Expert mechanical and electrical engineering for high-demand facilities.
+- **heading:** Elevating Production Standards.
+- **body:** As Nepal's first dedicated vanity service provider, Livents Studios offers premium on-location support for the film and media industry, providing artists and crews with a sophisticated, fully-equipped space to perform at their best.
+- **title:** Premium Vanity Vans
+- **desc:** Modern interiors with makeup stations and rest areas designed for maximum comfort on set.
+- **title:** Production Support
+- **desc:** Reliable, professional solutions for film shoots, commercials, and large-scale events.
+- **title:** Timeless Foundations
+- **desc:** Engineering enduring infrastructure that honors Nepal’s heritage while braving its most challenging terrains.
+- **title:** National Synergy
+- **desc:** We bridge the gap between remote peaks and urban hubs, turning local potential into nationwide prosperity.
+- **title:** Himalayan Stewardship
+- **desc:** Constructing with a conscience. Our eco-aligned practices ensure the peaks we build under remain pristine for centuries.
+- **title:** Visionary Synergy
+- **desc:** We equip our partners with world-class expertise to transform ambitious blueprints into Himalayan landmarks.
+- What drives us forward
+- **alt:** icon
+- **year:** Early 1990s
+- **title:** The Entrepreneurial Spark
+- **body:** The Himalaya Organization's foundation is laid when founding chairman Mr. Dhruba Thapa initiates a two-wheeler rental business, marking the entrepreneurial beginnings of the group.
+- **tag:** Founded
+- **year:** Mid 1990s
+- **title:** Nepal's First Pre-Owned Dealer
+- **body:** Establishment of Gandaki Recondition Centre - Nepal's first registered pre-owned two-wheeler business venture - providing purchase, sale, and exchange services.
+- **tag:** Automotive
+- **year:** Late 1990s
+- **title:** Global Brand Dealerships
+- **body:** Expansion into automotive dealerships, representing global brands such as Suzuki, Daelim, Hulas Motors, and Daihatsu at a regional level.
+- **tag:** Dealerships
+- **year:** 2001
+- **title:** Himalaya Organization Founded
+- **body:** Formation of Himalaya Organization as a cohesive group, consolidating various businesses and setting the groundwork for multi-sector business growth.
+- **tag:** Milestone
+- **year:** Early 2000s
+- **title:** Finance & Real Estate Entry
+- **body:** Launch of Himalaya Invest & Development Company, entering the financial sector with investment, asset management, and project financing services, alongside multiple real estate project expansions.
+- **tag:** Finance
+- **year:** Late 2000s
+- **title:** Urban Real Estate Growth
+- **body:** Strategic entry into real estate, developing premium residential and commercial projects to meet the needs of Nepal's growing urban population through Himalaya Invest & Development Company.
+- **tag:** Real Estate
+- **year:** Early 2010s
+- **title:** Heavy Equipment Dealerships
+- **body:** Diversification into heavy equipment with dealerships for CASE Construction Equipment and Hyundai Heavy Equipment.
+- **tag:** Equipment
+- **year:** Late 2010s
+- **title:** Ford Motors Partnership
+- **body:** Strengthening automotive leadership through the acquisition of the regional dealership for Ford Motors during a period of significant industry growth in Nepal.
+- **tag:** Automotive
+- **year:** 2014
+- **title:** Nationwide Distribution & Agriculture
+- **body:** Expansion towards nationwide distribution and supply chain via Aayam Intercontinental Pvt. Ltd., obtaining the official distributorship of Force Motors (India) for Nepal, and entry into the agriculture sector with Himalaya Agro Farms.
+- **tag:** Distribution
+- **year:** 2020
+- **title:** Three-Wheelers & Hospitality
+- **body:** Entry into the three-wheeler market with the distributorship of Kerala Automobiles Limited (India) for Nepal, and establishment of one of Nepal's largest forest resorts - Mountain Glory Forest Resort.
+- **tag:** Hospitality
+- **year:** 2024
+- **title:** EV Sector Milestone
+- **body:** A significant milestone achieved by acquiring the official distributorship of SAIC Maxus, solidifying Himalaya Organization's position within Nepal's evolving automotive and EV landscape.
+- **tag:** EV & Future
+- Our Journey
+- of Growth
+- From humble beginnings in Nepal's rugged terrains, Himalaya Group has evolved into a cornerstone of national development over three decades. Starting with visionary auto ventures, we've expanded into real estate, hospitality, and beyond - delivering landmark initiatives that blend innovation with Himalayan resilience.
+- **value:** 200+
+- **label:** Employees
+- **note:** Across Nepal
+- **value:** 30+
+- **label:** Years of Experience
+- **note:** Established 1991
+- **value:** 22+
+- **label:** Dealer Network
+- **note:** Nationwide coverage
+- Brands and Partners
+- Trusted by leading partners
+- **alt:** brand logo
+- **title:** Vehicles and Fleet
+- **body:** Sales, rentals, and reconditioned units curated for Nepalese roads and commercial needs.
+- **title:** Dealership Network
+- **body:** 22+ nationwide dealer touchpoints with consistent after-sales support and availability.
+- **title:** Service and Parts
+- **body:** Certified servicing, genuine parts, diagnostics, and warranty-backed maintenance.
+- Automotive First
+- Flagship Division
+- Built on mobility, strengthened by service. Automotive leads our growth and legacy.
+- Explore Automotive
+- Leadership
+- **alt:** Dhruba Thapa - Chairman
+- Dhruba Thapa
+- Hard work, integrity, and an unwavering commitment to our people would build something lasting.
+- Chairman's Voice
+- From operating Nepal's first reconditioned vehicle house in Western Nepal to a
+- $100M conglomerate
+- - a journey built on resilience, integrity, and impact.
+- 30+
+- Years
+- 200+
+- Professionals
+- 22+
+- Branches
+- Read full message
+- Vision
+- Mobility and infrastructure for every Nepali
+- Build a resilient, connected Nepal by leading mobility, housing, and financial services with integrity and long-term value.
+- Mission
+- Deliver trusted service at national scale
+- Expand our dealership, service, and project footprint while maintaining premium standards and measurable impact across Nepal.
+- Careers
+- Build the next chapter with us
+- Join a legacy-driven group shaping Nepal's mobility, infrastructure, and services.
+- View careers
+- Contact
+- Let's build with clarity and trust
+- Phone: (+977 061 523848) • Email: info@grouphimalaya.com
+- Contact us
+- **alt:** himal
+- Launching Soon
+- New Himalaya
+- Corporate Office
+- & Maxus Showroom
+- Two landmark spaces that define the next chapter of Himalaya Organization - a world-class headquarters and Nepal's premier Maxus vehicle experience centre.
+- **alt:** Himalaya Corporate Office
+- Corporate Office
+- Himalaya Organization
+- A landmark four-storey corporate campus designed for the next generation of Himalaya's leadership - combining executive suites, collaborative workspaces, and client-facing floors.
+- **alt:** Maxus Showroom
+- Maxus Showroom
+- Maxus Vehicle
+- Nepal's most advanced Maxus dealership - a full-service experience centre featuring live vehicle displays, test-drive bays, and a dedicated after-sales and service wing.
+- **title:** Himalaya Organization - Official Website | Leading Business Conglomerate
+- **description:** Himalaya Organization is a leading business group in Nepal offering services in automobile, real estate, banking, agriculture, and engineering sectors.
+- Our Core
+- Services
+- **alt:** Business

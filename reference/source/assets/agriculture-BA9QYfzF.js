@@ -1,0 +1,1 @@
+var e=`/build/assets/agriculture-DmeP9GCM.png`;export{e as t};

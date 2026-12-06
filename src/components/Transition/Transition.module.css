@@ -1,0 +1,33 @@
+.panel {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  background: var(--color-ink-2);
+  visibility: hidden;
+  will-change: transform;
+}
+
+/* Brand-color hairlines on the leading and trailing edges */
+.panel::before,
+.panel::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--brand-blue), var(--brand-red), var(--brand-sky), var(--brand-amber));
+}
+
+.panel::before {
+  top: 0;
+}
+
+.panel::after {
+  bottom: 0;
+}
+
+.mark {
+  width: min(28vw, 9rem);
+  height: auto;
+}

@@ -1,0 +1,156 @@
+/* Where we are: the map of Nepal with the office beside it */
+.where {
+  padding-top: var(--space-6);
+}
+
+.office {
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-ink-2);
+}
+
+.office img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.office figcaption {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  letter-spacing: -0.02em;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: var(--space-7);
+  padding-block: var(--space-7) var(--space-8);
+}
+
+.info {
+  display: grid;
+}
+
+.info li {
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-4);
+}
+
+/* The line over each way to reach us, drawn across by Contact.tsx */
+.rule {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--color-line);
+  transform-origin: 0 50%;
+}
+
+/* Clips a line of text so it can rise from behind its own edge */
+.mask {
+  overflow: hidden;
+  padding-bottom: 0.1em;
+}
+
+.mask > * {
+  display: inline-flex;
+}
+
+.info a,
+.info .mask > span:not(:global(.eyebrow)) {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+  transition: color 0.3s;
+}
+
+.info a:hover {
+  color: var(--brand-amber);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-4);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-ink-2);
+}
+
+.form h2 {
+  font-size: var(--text-xl);
+}
+
+.form label {
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
+}
+
+/* The amber underline that runs in from the left while a field has focus */
+.form label i {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--brand-amber);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.form label:focus-within i {
+  transform: none;
+}
+
+.form label span {
+  color: var(--color-mist);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.form input,
+.form textarea {
+  width: 100%;
+  padding: 0.75rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  display: block;
+  resize: vertical;
+  transition: border-color 0.3s;
+}
+
+.form input:focus,
+.form textarea:focus {
+  outline: none;
+}
+
+.form button {
+  justify-self: start;
+}
+
+.hint {
+  color: var(--color-mist);
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+}

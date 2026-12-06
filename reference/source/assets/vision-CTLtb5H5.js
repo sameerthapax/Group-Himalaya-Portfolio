@@ -1,0 +1,1 @@
+var e=`/build/assets/vision-BVIykrrq.jpeg`;export{e as t};

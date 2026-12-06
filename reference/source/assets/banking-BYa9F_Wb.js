@@ -1,0 +1,1 @@
+var e=`/build/assets/banking-CYK9moRg.avif`;export{e as t};
