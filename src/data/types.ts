@@ -20,6 +20,8 @@ export interface SiteInfo {
   email: string
   address: string
   hours: string
+  city: string
+  officeImage: string
   social: SocialLink[]
 }
 

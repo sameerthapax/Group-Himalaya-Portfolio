@@ -13,6 +13,8 @@ export const about = {
     'Under the visionary leadership of our Founder, we expanded from humble auto dealings into a nationwide powerhouse, now operating as a dynamic conglomerate and authorized dealers for brands like Force Motors, Maxus, and Deepal.',
     'Our ventures span real estate, hospitality, financial services, sustainable agriculture, educational initiatives, and modern housing, driven by an unwavering commitment to community.',
   ],
+  // Three photographs laid over one another beside the origin story, back to front.
+  prints: ['/images/about/story.webp', '/images/about/showroom.webp', '/images/about/office.webp'],
   beganTitle: 'Where It All Began',
   beganLead: 'The first store. The first deal. The foundation of everything that followed.',
   began:

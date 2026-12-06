@@ -3,6 +3,13 @@
   --accent: var(--brand-blue);
 }
 
+.page {
+  /* Where a held showcase entry stops, in rem (read by Division.tsx) */
+  --deck-top: 6.5;
+  /* Cards standing up in perspective reach past the screen's edge on a phone */
+  overflow-x: clip;
+}
+
 .page[data-accent='red'],
 .next[data-accent='red'] {
   --accent: var(--brand-red);
@@ -32,6 +39,19 @@
   font-style: italic;
   font-weight: 400;
   line-height: 1;
+}
+
+/* Words, so the name wraps between them; letters are moved by Division.tsx */
+.name > span {
+  display: inline-block;
+  margin-right: 0.22em;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  white-space: nowrap;
+}
+
+.name > span > span {
+  display: inline-block;
 }
 
 .body {
@@ -125,8 +145,39 @@
   gap: var(--space-6);
 }
 
+.feature {
+  position: relative;
+}
+
 .feature:nth-of-type(even) .featureFrame {
   order: 2;
+}
+
+/* Darkens an entry as the next one covers it */
+.dim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  background: var(--color-ink);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The showcase as a deck of cards, switched on by Division.tsx where it fits */
+.showcase[data-deck='on'] {
+  gap: var(--space-5);
+}
+
+.showcase[data-deck='on'] .feature {
+  position: sticky;
+  top: calc(var(--deck-top) * 1rem + var(--order) * 1rem);
+  padding: var(--space-5);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-ink-2);
+  transform-origin: 50% 0;
+  will-change: transform;
 }
 
 .featureFrame {
@@ -204,6 +255,23 @@
 .downloads ul {
   margin-top: var(--space-4);
   border-top: 1px solid var(--color-line);
+}
+
+.downloads li {
+  position: relative;
+}
+
+.downloads ul {
+  border-top: 0;
+}
+
+/* The line over each brochure, drawn across by Division.tsx */
+.rule {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--color-line);
+  transform-origin: 0 50%;
 }
 
 .downloads a {
@@ -291,9 +359,27 @@
   filter: brightness(0.5) saturate(1);
 }
 
-.next > span {
+.next > :global(.container) {
   display: grid;
   gap: var(--space-3);
+}
+
+/* The next division's name, huge and outlined, running across behind the link */
+.ghost {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  z-index: -1;
+  margin-top: -0.5em;
+  color: transparent;
+  font-family: var(--font-display);
+  font-size: clamp(7rem, 22vw, 20rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  white-space: nowrap;
+  -webkit-text-stroke: 1px rgb(255 255 255 / 0.3);
+  will-change: transform;
 }
 
 .nextName {

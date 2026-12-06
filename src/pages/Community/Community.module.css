@@ -13,6 +13,57 @@
   line-height: 1.3;
 }
 
+/* A band of causes running across the page */
+.band {
+  overflow: hidden;
+  padding-block: var(--space-4);
+  border-block: 1px solid var(--color-line);
+}
+
+.run {
+  display: flex;
+  width: max-content;
+  font-family: var(--font-serif);
+  font-size: var(--text-2xl);
+  font-style: italic;
+  line-height: 1.1;
+  white-space: nowrap;
+  animation: run 38s linear infinite;
+}
+
+.run span {
+  display: flex;
+  align-items: center;
+}
+
+.run span::after {
+  content: '';
+  width: 0.28em;
+  height: 0.28em;
+  margin-inline: 0.7em;
+  border-radius: 50%;
+  background: var(--brand-red);
+}
+
+.run span:nth-child(4n + 2)::after {
+  background: var(--brand-sky);
+}
+
+.run span:nth-child(4n + 3)::after {
+  background: var(--brand-amber);
+}
+
+.run span:nth-child(4n + 4)::after {
+  background: var(--brand-blue);
+}
+
+/* The list is written twice, so half its width is one full turn */
+@keyframes run {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 .list {
   display: grid;
   gap: var(--space-7);
@@ -46,8 +97,26 @@
 }
 
 .copy {
+  position: relative;
   display: grid;
   gap: var(--space-3);
+  isolation: isolate;
+}
+
+/* The initiative's number, large and outlined, behind its text */
+.numeral {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  z-index: -1;
+  margin-top: -0.5em;
+  color: transparent;
+  font-family: var(--font-display);
+  font-size: clamp(8rem, 20vw, 17rem);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  -webkit-text-stroke: 1px rgb(255 255 255 / 0.1);
 }
 
 .tag {

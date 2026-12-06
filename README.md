@@ -42,7 +42,8 @@ src/
   styles/               tokens.css (variables), fonts.css, global.css (reset, base, shared primitives)
   data/                 typed content: site.ts, home.ts, divisions.ts, about.ts, community.ts, types.ts
   three/range/          the hero's 3D mountain range: terrain.ts (world, camera framing), scene.ts (three.js)
-  components/           shared UI: Intro, Transition, Header, Footer, Logo, Range, Peaks, PageHero, SplitText, StatRow, Arrow
+  components/           shared UI: Intro, Transition, Header, Footer, Logo, Range, Peaks, PageHero, SplitText, LitText,
+                        Blinds, Wipe, NepalMap, StatRow, Arrow
   sections/             scroll scenes: Hero, Statement, Lens (Ventures with reduced motion), Moments, Chairman, Giving, Partners, Journey
   pages/                Home, About, Division, Community, Contact, NotFound
 ```
@@ -97,6 +98,14 @@ renders NotFound.
   the ground around Annapurna into `components/Intro/nepal.ts` and `public/images/intro/`. Sources are
   cached in `reference/geo/`: outline from Natural Earth, elevation from the Terrarium tiles (Mapzen,
   AWS Open Data).
+- Inner pages are picture-led too, and each has its own motion, written in the page's `useGSAP`:
+  About deals its origin photographs in like prints, opens the first store from a framed window, and
+  raises four peaks for its pillars; Division writes its name in letters, stands its cards up, holds the
+  showcase as a deck of cards (only where every entry fits on screen), and runs the next division's name
+  behind its link; Community has a running band of causes and sideways wipes; Contact draws the map of
+  Nepal and drops a pin on Pokhara. Shared pieces: `LitText` (words light up with the scroll), `Blinds`
+  (shutter reveal), `Wipe` (sideways reveal), `NepalMap` (the intro's map on a page). These reveals move
+  cover layers with `transform`; prefer them to `data-clip`, which animates `clip-path`.
 - `@/` is an alias for `src/`.
 - A new page is a folder in `src/pages/` plus one entry in `src/routes.tsx`. A new business division is one
   entry in `src/data/divisions.ts`; `/business/:slug` renders it.

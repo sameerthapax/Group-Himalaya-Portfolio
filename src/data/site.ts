@@ -13,6 +13,8 @@ export const site: SiteInfo = {
   email: 'info@grouphimalaya.com',
   address: 'Nayabazar - 11, Pokhara, Nepal',
   hours: 'Sun - Fri: 10am - 6pm',
+  city: 'Pokhara',
+  officeImage: '/images/about/office.webp',
   social: [
     { label: 'Facebook', href: 'https://www.facebook.com/himalayaorg/' },
     { label: 'Instagram', href: 'https://www.instagram.com/himalayaorg/' },

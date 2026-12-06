@@ -7,6 +7,9 @@ export const community = {
   body: 'At Himalaya Organization, Corporate Social Responsibility (CSR) is not a programme. It is a principle. For over three decades, we have reinvested in the communities that have shaped our growth, channelling resources toward emergency healthcare, disaster relief, and local capacity building across Nepal.',
 }
 
+// Words that run across the page in a band above the initiatives.
+export const causes = ['Emergency healthcare', 'Disaster relief', 'Clean water', 'Ambulances', 'Local partnerships', 'Capacity building']
+
 export const initiatives: Initiative[] = [
   {
     tag: 'Disaster Relief 2026',
