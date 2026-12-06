@@ -15,10 +15,16 @@
 
 .title {
   margin-top: var(--space-4);
-  font-size: var(--text-display);
+  font-size: clamp(3.25rem, 1rem + 6.4vw, 8.5rem);
   font-weight: 700;
   line-height: 0.92;
   text-shadow: 0 0.04em 0.6em rgb(7 11 22 / 0.5);
+}
+
+/* The accent word takes its own line, so the range has the right of the screen to itself */
+.title :global(.split-mask:last-of-type) {
+  display: block;
+  width: fit-content;
 }
 
 .title :global(.serif) {
@@ -28,11 +34,9 @@
 }
 
 .row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
-  gap: var(--space-4) var(--space-6);
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
   margin-top: var(--space-5);
 }
 
@@ -88,6 +92,14 @@
 
   to {
     transform: translateY(100%);
+  }
+}
+
+/* On narrow screens the copy sits high and the range rises underneath it */
+@media (max-width: 900px) {
+  .copy {
+    align-self: start;
+    padding-bottom: 46svh;
   }
 }
 

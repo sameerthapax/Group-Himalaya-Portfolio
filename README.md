@@ -4,8 +4,8 @@ Website for Himalaya Organization, replacing https://www.grouphimalaya.com/.
 
 ## Stack
 
-Vite 7, React 19, TypeScript (strict), React Router 7, GSAP with `@gsap/react`, Lenis. three.js is not
-installed yet; add it with the first WebGL scene and put scenes in `src/three/`.
+Vite 7, React 19, TypeScript (strict), React Router 7, GSAP with `@gsap/react`, Lenis, three.js. WebGL
+scenes live in `src/three/`.
 
 ## Scripts
 
@@ -17,6 +17,7 @@ installed yet; add it with the first WebGL scene and put scenes in `src/three/`.
 | `npm run preview` | Serve the production build |
 | `npm run collect` | Re-download the current site into `reference/` (skips files already there) |
 | `node scripts/extract-content.mjs` | Rebuild the extracted text in `reference/content/` |
+| `node scripts/build-terrain.mjs` | Rebake the hero's mountain range into `public/images/terrain/` (needs `cwebp`) |
 
 Node 22.12 or newer.
 
@@ -26,7 +27,7 @@ Node 22.12 or newer.
 index.html
 public/                 assets the site serves: images/ media/ fonts/ docs/ (lowercase, created as needed)
 reference/              untouched copy of the current site's assets and text; see reference/README.md
-scripts/                collect-site.mjs, extract-content.mjs
+scripts/                collect-site.mjs, extract-content.mjs, build-terrain.mjs
 src/
   main.tsx              mounts the router
   routes.tsx            route table, one line per route, pages lazy-loaded
@@ -38,7 +39,8 @@ src/
   hooks/                useLenis, useMediaQuery, useScrollReveal
   styles/               tokens.css (variables), fonts.css, global.css (reset, base, shared primitives)
   data/                 typed content: site.ts, home.ts, divisions.ts, about.ts, community.ts, types.ts
-  components/           shared UI: Intro, Transition, Header, Footer, Logo, Peaks, PageHero, SplitText, StatRow, Arrow
+  three/range/          the hero's 3D mountain range: terrain.ts (world, camera framing), scene.ts (three.js)
+  components/           shared UI: Intro, Transition, Header, Footer, Logo, Range, Peaks, PageHero, SplitText, StatRow, Arrow
   sections/             scroll scenes: Hero, Statement, Lens (Ventures with reduced motion), Moments, Chairman, Giving, Partners, Journey
   pages/                Home, About, Division, Community, Contact, NotFound
 ```
@@ -71,7 +73,13 @@ renders NotFound.
   itself (no parallax, no clip reveals, no pinning), which keeps scrolling smooth.
 - `Lens` is the one held scene on Home: the business photographs change sideways, each handing one
   measured detail to the next. The detail boxes are in `ventures.details` in `data/home.ts`; a new
-  division needs one, measured on its photograph in a 16:10 frame.
+  division needs one, measured as fractions of its whole photograph.
+- The Home hero's backdrop is `Range`: a 3D Himalayan range whose main massif has the logo mark's skyline
+  and whose four summits are lit in the logo's colors. The terrain is baked by `scripts/build-terrain.mjs`
+  (logo-shaped peaks, ridged noise, simulated erosion) into a height image and a shading image; the scene
+  only draws while the hero is on screen. `three/range/terrain.ts` mirrors the script's world numbers and
+  places `data-peaks-stage`, where the intro lands its logo, exactly over the summits. Without WebGL the
+  hero falls back to `Peaks`, the flat logo artwork that inner pages use.
 - `@/` is an alias for `src/`.
 - A new page is a folder in `src/pages/` plus one entry in `src/routes.tsx`. A new business division is one
   entry in `src/data/divisions.ts`; `/business/:slug` renders it.

@@ -2,6 +2,7 @@
 // so scrolling and page changes never wait on the network.
 import { divisions } from '@/data/divisions'
 import { giving, moments } from '@/data/home'
+import { HEIGHT_IMAGE, SHADE_IMAGE } from '@/three/range/terrain'
 
 // Route chunks. routes.tsx loads pages through these, so a preloaded page is
 // already in the module cache when its route is visited.
@@ -14,12 +15,17 @@ export const pages = {
   notFound: () => import('@/pages/NotFound/NotFound'),
 }
 
+// The hero's 3D range: three.js and the scene in their own chunk.
+export const loadRange = () => import('@/three/range/scene')
+
 const images = [
   ...new Set([
     ...divisions.map((division) => division.image),
     ...moments.items.map((item) => item.image),
     ...giving.images,
     '/images/about/chairman.webp',
+    HEIGHT_IMAGE,
+    SHADE_IMAGE,
   ]),
 ]
 
@@ -38,6 +44,7 @@ export function preloadSite(onProgress: (fraction: number) => void): Promise<voi
   const tasks: Promise<unknown>[] = [
     document.fonts.ready,
     ...Object.values(pages).map((load) => load().catch(() => undefined)),
+    loadRange().catch(() => undefined),
     ...images.map(loadImage),
   ]
   let finished = 0

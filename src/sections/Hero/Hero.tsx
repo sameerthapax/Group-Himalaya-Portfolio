@@ -1,18 +1,21 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { gsap, useGSAP } from '@/lib/gsap'
 import { onCurtainUp } from '@/lib/curtain'
 import { scrollToTarget } from '@/lib/lenis'
 import { site } from '@/data/site'
 import Peaks from '@/components/Peaks/Peaks'
+import Range from '@/components/Range/Range'
 import SplitText from '@/components/SplitText/SplitText'
 import Arrow from '@/components/Arrow/Arrow'
 import styles from './Hero.module.css'
 
-// Opening scene: the title rises word by word in front of the logo's four peaks
-// (see Peaks), which drift at different speeds with the scroll and the pointer.
+// Opening scene: the title rises word by word beside a Himalayan range in 3D
+// whose summits carry the logo's shape and colors (see Range). Without WebGL the
+// flat logo peaks (see Peaks) stand in.
 export default function Hero() {
   const root = useRef<HTMLElement>(null)
+  const [flat, setFlat] = useState(false)
 
   useGSAP(
     () => {
@@ -40,7 +43,7 @@ export default function Hero() {
 
   return (
     <section ref={root} className={styles.hero}>
-      <Peaks />
+      {flat ? <Peaks /> : <Range onUnavailable={() => setFlat(true)} />}
       <div data-copy className={`container ${styles.copy}`}>
         <p data-fade className="eyebrow">
           Multi-sector group · Pokhara, Nepal · Since {site.founded}
