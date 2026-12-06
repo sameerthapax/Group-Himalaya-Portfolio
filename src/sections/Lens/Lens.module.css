@@ -33,6 +33,7 @@
    photograph whole inside it, as large as it will go. */
 .frame {
   position: relative;
+  display: block;
   width: 100%;
   height: 100%;
 }
@@ -95,9 +96,18 @@
   will-change: transform;
 }
 
-.track span {
+.track a {
   opacity: 0.16;
   transition: opacity 0.5s;
+}
+
+.track a:hover {
+  opacity: 0.5;
+}
+
+.track .current,
+.track .current:hover {
+  opacity: 1;
 }
 
 .track .current {

@@ -187,7 +187,8 @@ export default function Lens() {
         </p>
       </header>
 
-      <div data-frame className={styles.frame}>
+      {/* The whole photograph is the link to the business it shows */}
+      <Link data-frame to={`/business/${item.slug}`} className={styles.frame} aria-label={`View ${item.name}`}>
         <div data-window className={styles.window}>
           <div data-inner className={styles.inner}>
             {items.map((entry) => (
@@ -196,15 +197,15 @@ export default function Lens() {
           </div>
         </div>
         <span data-label className={styles.label} />
-      </div>
+      </Link>
 
       <div className={styles.foot}>
         <div className={styles.names}>
           <h2 data-track className={styles.track}>
             {items.map((entry, i) => (
-              <span key={entry.slug} data-name className={i === active ? styles.current : undefined}>
+              <Link key={entry.slug} data-name to={`/business/${entry.slug}`} className={i === active ? styles.current : undefined}>
                 {entry.name}
-              </span>
+              </Link>
             ))}
           </h2>
         </div>
