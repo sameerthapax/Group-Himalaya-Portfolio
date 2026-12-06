@@ -3,6 +3,7 @@ import {
   BufferAttribute,
   BufferGeometry,
   CanvasTexture,
+  DoubleSide,
   Color,
   LinearMipmapLinearFilter,
   Mesh,
@@ -20,11 +21,18 @@ import {
 import { ANNAPURNA, NEPAL_BORDER, NEPAL_BOX, NEPAL_DETAIL, NEPAL_STROKE } from '@/components/Intro/nepal'
 import { DETAIL_IMAGE, EYE, HEIGHT_IMAGE, MAP_UNITS, MASSIF_IMAGE, PEAKS, RELIEF_IMAGE, SHADE_IMAGE, SUN, WORLD, frame } from './terrain'
 import type { Frame } from './terrain'
+import { buildRoads } from './roads'
+import { MODELS, buildVehicle } from './vehicles'
+import type { Field } from './roads'
 
 // The warm sun the pointer steers: how far out in front of the screen it stands,
 // how far it swings side to side and up and down for a pointer at the edges,
 // how quickly it follows, and where it rests until the pointer moves.
 const LAMP = { depth: 70, swing: 90, follow: 2.4, home: { x: 0.2, y: -0.12 } }
+
+// The traffic: world units per meter of vehicle (far larger than life, so the
+// vehicles can be seen against the range), the gap between vehicles, and their speed.
+const TRAFFIC = { scale: 0.068, gap: 1.7, speed: 0.2 }
 
 // Field of view of the overhead camera, in degrees: narrow, so peaks do not lean.
 const OVERHEAD_FOV = 5
@@ -284,6 +292,79 @@ const PUFF_FRAGMENT = /* glsl */ `
   }
 `
 
+// Mountain roads (see roads.ts): a dark top with pale edges, on a stone wall.
+const ROAD_VERTEX = /* glsl */ `
+  attribute float aAlong;
+  attribute float aSide;
+  attribute float aWall;
+  varying float vAlong;
+  varying float vSide;
+  varying float vWall;
+  varying float vHeight;
+  void main() {
+    vAlong = aAlong;
+    vSide = aSide;
+    vWall = aWall;
+    vHeight = position.y;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`
+
+const ROAD_FRAGMENT = /* glsl */ `
+  precision mediump float;
+  uniform float uShow;
+  varying float vAlong;
+  varying float vSide;
+  varying float vWall;
+  varying float vHeight;
+  void main() {
+    float alpha = uShow * smoothstep(0.46, 0.7, vHeight) * smoothstep(0.0, 0.03, vAlong) * smoothstep(1.0, 0.97, vAlong);
+    vec3 top = mix(vec3(0.1, 0.12, 0.19), vec3(0.62, 0.68, 0.82), smoothstep(0.78, 0.9, abs(vSide)));
+    // The wall darkens toward its foot and fades out there.
+    float down = max(0.0, vWall - 1.0);
+    vec3 wall = mix(vec3(0.2, 0.22, 0.31), vec3(0.1, 0.12, 0.19), down);
+    vec3 color = mix(top, wall, step(0.5, vWall));
+    alpha *= 1.0 - down * down;
+    gl_FragColor = vec4(color * alpha, alpha);
+  }
+`
+
+// The vehicles (see vehicles.ts): painted boxes lit by the scene's sun, with their lamps on.
+const VEHICLE_VERTEX = /* glsl */ `
+  attribute vec3 aColor;
+  attribute float aGlow;
+  varying vec3 vColor;
+  varying float vGlow;
+  varying vec3 vNormal;
+  varying float vHeight;
+  void main() {
+    vColor = aColor;
+    vGlow = aGlow;
+    vNormal = normalize(mat3(modelMatrix) * normal);
+    vec4 world = modelMatrix * vec4(position, 1.0);
+    vHeight = world.y;
+    gl_Position = projectionMatrix * viewMatrix * world;
+  }
+`
+
+const VEHICLE_FRAGMENT = /* glsl */ `
+  precision mediump float;
+  uniform float uShow;
+  uniform vec3 uSun;
+  varying vec3 vColor;
+  varying float vGlow;
+  varying vec3 vNormal;
+  varying float vHeight;
+  void main() {
+    vec3 n = normalize(vNormal);
+    float light = 0.42 + 0.75 * max(0.0, dot(n, uSun)) + 0.16 * n.y;
+    vec3 color = mix(vColor * light * vec3(0.9, 0.95, 1.08), vColor * 1.5, vGlow);
+    // Lost in the cloud below the foot of the range.
+    float alpha = uShow * smoothstep(0.46, 0.7, vHeight);
+    gl_FragColor = vec4(color * alpha, alpha);
+  }
+`
+
 const STAR_VERTEX = /* glsl */ `
   attribute float aSize;
   uniform float uRatio;
@@ -316,7 +397,7 @@ function loadImage(src: string): Promise<HTMLImageElement> {
 }
 
 // The mesh: one vertex per pixel of the height image, 16 bits in red and green.
-function buildTerrain(image: HTMLImageElement): BufferGeometry {
+function buildTerrain(image: HTMLImageElement): { geometry: BufferGeometry; field: Field } {
   const { width, height } = image
   const canvas = document.createElement('canvas')
   canvas.width = width
@@ -327,6 +408,7 @@ function buildTerrain(image: HTMLImageElement): BufferGeometry {
   const pixels = context.getImageData(0, 0, width, height).data
 
   const positions = new Float32Array(width * height * 3)
+  const heights = new Float32Array(width * height)
   const uvs = new Float32Array(width * height * 2)
   for (let j = 0; j < height; j++) {
     for (let i = 0; i < width; i++) {
@@ -334,7 +416,7 @@ function buildTerrain(image: HTMLImageElement): BufferGeometry {
       const u = i / (width - 1)
       const v = j / (height - 1)
       positions[k * 3] = WORLD.x0 + u * (WORLD.x1 - WORLD.x0)
-      positions[k * 3 + 1] = ((pixels[k * 4] * 256 + pixels[k * 4 + 1]) / 65535) * WORLD.maxHeight
+      positions[k * 3 + 1] = heights[k] = ((pixels[k * 4] * 256 + pixels[k * 4 + 1]) / 65535) * WORLD.maxHeight
       positions[k * 3 + 2] = WORLD.z0 + v * (WORLD.z1 - WORLD.z0)
       uvs[k * 2] = u
       uvs[k * 2 + 1] = v
@@ -357,7 +439,7 @@ function buildTerrain(image: HTMLImageElement): BufferGeometry {
   geometry.setAttribute('position', new BufferAttribute(positions, 3))
   geometry.setAttribute('uv', new BufferAttribute(uvs, 2))
   geometry.setIndex(new BufferAttribute(indices, 1))
-  return geometry
+  return { geometry, field: { width, height, data: heights } }
 }
 
 function buildStars(): BufferGeometry {
@@ -544,9 +626,75 @@ export async function createRange(canvas: HTMLCanvasElement): Promise<RangeScene
       uLampReach: { value: 400 },
     },
   })
-  const terrain = new Mesh(buildTerrain(heightImage), terrainMaterial)
+  const ground = buildTerrain(heightImage)
+  const terrain = new Mesh(ground.geometry, terrainMaterial)
   terrain.frustumCulled = false
   scene.add(terrain)
+
+  // Roads on the foot of the range and the group's vehicles on them, drawn
+  // against the terrain so a ridge in front hides them.
+  const roads = buildRoads(ground.field)
+  const roadMaterial = new ShaderMaterial({
+    vertexShader: ROAD_VERTEX,
+    fragmentShader: ROAD_FRAGMENT,
+    transparent: true,
+    premultipliedAlpha: true,
+    side: DoubleSide,
+    uniforms: { uShow: { value: 1 } },
+  })
+  const tracks = new Mesh(roads.geometry, roadMaterial)
+  tracks.frustumCulled = false
+  tracks.renderOrder = 0.4
+  scene.add(tracks)
+  const vehicleMaterial = new ShaderMaterial({
+    vertexShader: VEHICLE_VERTEX,
+    fragmentShader: VEHICLE_FRAGMENT,
+    transparent: true,
+    premultipliedAlpha: true,
+    uniforms: { uShow: { value: 1 }, uSun: { value: new Vector3(...SUN).normalize() } },
+  })
+  const shapes = MODELS.map((model) => buildVehicle(model, TRAFFIC.scale))
+  // One-way roads: every vehicle on a road goes the same way at the same pace,
+  // spaced evenly, each a different model from the one ahead.
+  const fleet = roads.tracks.flatMap((track, road) => {
+    const length = (track.length / 3 - 1) * roads.step
+    const count = Math.max(2, Math.round(length / TRAFFIC.gap))
+    return Array.from({ length: count }, (_, i) => {
+      const mesh = new Mesh(shapes[(i + road * 2) % shapes.length], vehicleMaterial)
+      mesh.frustumCulled = false
+      mesh.renderOrder = 0.6
+      mesh.matrixAutoUpdate = false
+      scene.add(mesh)
+      return { mesh, track, length, start: i / count, way: road % 2 ? -1 : 1 }
+    })
+  })
+  const forward = new Vector3()
+  const upward = new Vector3()
+  const sideways = new Vector3()
+  const drive = (seconds: number) => {
+    for (const { mesh, track, length, start, way } of fleet) {
+      const last = track.length / 3 - 1
+      const turn = start + (way * TRAFFIC.speed * seconds) / length
+      const share = turn - Math.floor(turn)
+      const spot = share * last
+      const k = Math.min(last - 1, Math.floor(spot))
+      const t = spot - k
+      const a = Math.max(0, k - 9) * 3
+      const b = Math.min(last, k + 10) * 3
+      // Facing along the road, wheels on it, upright from side to side.
+      forward.set(track[b] - track[a], track[b + 1] - track[a + 1], track[b + 2] - track[a + 2]).multiplyScalar(way).normalize()
+      sideways.set(-forward.z, 0, forward.x).normalize()
+      upward.crossVectors(sideways, forward)
+      // Both ends of a road are down in the cloud, which is where a vehicle comes and goes.
+      mesh.matrix.makeBasis(forward, upward, sideways)
+      mesh.matrix.setPosition(
+        track[k * 3] * (1 - t) + track[k * 3 + 3] * t,
+        track[k * 3 + 1] * (1 - t) + track[k * 3 + 4] * t,
+        track[k * 3 + 2] * (1 - t) + track[k * 3 + 5] * t,
+      )
+      mesh.matrixWorldNeedsUpdate = true
+    }
+  }
 
   const stars = new Points(
     buildStars(),
@@ -711,6 +859,9 @@ export async function createRange(canvas: HTMLCanvasElement): Promise<RangeScene
       // The border goes first, while it is still a fine line.
       border.material.uniforms.uOpacity.value = smooth(0.62, 0.9, arrival)
       stars.material.uniforms.uShow.value = show
+      roadMaterial.uniforms.uShow.value = show
+      vehicleMaterial.uniforms.uShow.value = show
+      drive(seconds)
       puffMaterial.uniforms.uShow.value = show
       cloudMaterials.forEach((material) => (material.uniforms.uShow.value = show))
       cloudMaterials.forEach((material) => (material.uniforms.uTime.value = seconds))
@@ -719,6 +870,10 @@ export async function createRange(canvas: HTMLCanvasElement): Promise<RangeScene
     },
     dispose() {
       terrain.geometry.dispose()
+      roads.geometry.dispose()
+      shapes.forEach((shape) => shape.dispose())
+      roadMaterial.dispose()
+      vehicleMaterial.dispose()
       terrainMaterial.dispose()
       stars.geometry.dispose()
       stars.material.dispose()

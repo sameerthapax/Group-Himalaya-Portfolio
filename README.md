@@ -41,7 +41,8 @@ src/
   hooks/                useLenis, useMediaQuery, useScrollReveal
   styles/               tokens.css (variables), fonts.css, global.css (reset, base, shared primitives)
   data/                 typed content: site.ts, home.ts, divisions.ts, about.ts, community.ts, types.ts
-  three/range/          the hero's 3D mountain range: terrain.ts (world, camera framing), scene.ts (three.js)
+  three/range/          the hero's 3D mountain range: terrain.ts (world, camera framing), scene.ts (three.js),
+                        roads.ts (mountain roads found on the terrain), vehicles.ts (the group's vehicles, built from boxes)
   components/           shared UI: Intro, Transition, Header, Footer, Logo, Range, Peaks, PageHero, SplitText, LitText,
                         Blinds, Wipe, NepalMap, StatRow, Arrow
   sections/             scroll scenes: Hero, Statement, Lens (Ventures with reduced motion), Moments, Chairman, Giving, Partners, Journey
