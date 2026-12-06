@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { gsap } from '@/lib/gsap'
 import { lowerCurtain, raiseCurtain } from '@/lib/curtain'
-import { lockScroll, unlockScroll } from '@/lib/lenis'
+import { lockScroll, scrollToTarget, unlockScroll } from '@/lib/lenis'
 import LogoMark from '@/components/Logo/LogoMark'
 import styles from './Transition.module.css'
 
@@ -23,9 +23,14 @@ export default function Transition() {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
       const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null
       if (!link || link.target || link.hasAttribute('download') || link.origin !== window.location.origin) return
-      // Same page (hash links): leave it to the router and smooth scroll.
-      if (link.pathname === window.location.pathname) return
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      // Same page: a hash link is left to the router and smooth scroll; a plain
+      // link to the page you are on (Home while on Home) goes back to the top.
+      if (link.pathname === window.location.pathname) {
+        if (!link.hash) scrollToTarget(0, still)
+        return
+      }
+      if (still) return
 
       // preventDefault alone stops the router's Link from navigating, while the
       // link's own onClick (closing a menu, for example) still runs.
