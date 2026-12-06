@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react'
 import { useLayoutEffect } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import Header from '@/components/Header/Header'
@@ -34,6 +35,7 @@ export default function App() {
         <Outlet />
       </main>
       <Footer />
+      <Analytics />
     </>
   )
 }
