@@ -11,10 +11,20 @@ import {
   Scene,
   ShaderMaterial,
   Texture,
+  Vector2,
   Vector3,
   WebGLRenderer,
 } from 'three'
-import { EYE, HEIGHT_IMAGE, PEAKS, SHADE_IMAGE, SUN, WORLD, frame } from './terrain'
+import { EYE, HEIGHT_IMAGE, OVERHEAD, PEAKS, SHADE_IMAGE, SUN, WORLD, frame, overheadSpan } from './terrain'
+import type { Frame } from './terrain'
+
+// The warm sun the pointer steers: how far out in front of the screen it stands,
+// how far it swings side to side and up and down for a pointer at the edges,
+// how quickly it follows, and where it rests until the pointer moves.
+const LAMP = { depth: 70, swing: 90, follow: 2.4, home: { x: 0.2, y: -0.12 } }
+
+// Field of view of the overhead camera, in degrees: narrow, so peaks do not lean.
+const OVERHEAD_FOV = 5
 
 const TERRAIN_VERTEX = /* glsl */ `
   varying vec3 vPos;
@@ -35,8 +45,24 @@ const TERRAIN_FRAGMENT = /* glsl */ `
   uniform vec3 uPeaks[4];
   uniform vec3 uTints[4];
   uniform float uGlow;
+  uniform float uMap;
+  uniform vec3 uLamp;
+  uniform vec2 uLampAt;
+  uniform float uLampReach;
   varying vec3 vPos;
   varying vec2 vUv;
+
+  // MAP: the flat look of the intro's relief map, tone by altitude and light
+  // from the north west. Mirrors scripts/build-terrain.mjs exactly, because the
+  // map's picture of this terrain hands over to this shader mid-zoom.
+  vec3 mapTone(float meters) {
+    vec3 c = mix(vec3(14.0, 24.0, 52.0), vec3(20.0, 36.0, 76.0), clamp(meters / 600.0, 0.0, 1.0));
+    c = mix(c, vec3(38.0, 58.0, 108.0), clamp((meters - 600.0) / 1600.0, 0.0, 1.0));
+    c = mix(c, vec3(84.0, 104.0, 152.0), clamp((meters - 2200.0) / 2000.0, 0.0, 1.0));
+    c = mix(c, vec3(196.0, 210.0, 240.0), clamp((meters - 4200.0) / 1000.0, 0.0, 1.0));
+    c = mix(c, vec3(246.0, 249.0, 255.0), clamp((meters - 5200.0) / 1800.0, 0.0, 1.0));
+    return c / 255.0;
+  }
 
   // The shade image stacks three gray tiles: normal x, normal z, sun shadow.
   float tile(float index) {
@@ -69,13 +95,24 @@ const TERRAIN_FRAGMENT = /* glsl */ `
     vec3 albedo = mix(vec3(0.15, 0.18, 0.28), white, snow);
     float sun = max(dot(normal, uSun), 0.0) * (0.12 + 0.88 * lit);
     vec3 sky = mix(vec3(0.13, 0.2, 0.42), tint * 0.5, tinted * 0.6) * (0.45 + 0.55 * normal.y);
-    vec3 color = albedo * (sky + vec3(1.0, 0.95, 0.86) * sun * 1.05);
+    vec3 color = albedo * (sky + vec3(1.0, 0.95, 0.86) * sun * 0.7);
+
+    // A second, warm sun that the pointer steers. It stands far out in front of
+    // the screen, on the viewer's side, so it lights the faces turned toward
+    // them, brightest around the spot the pointer is over.
+    float facing = max(dot(normal, normalize(uLamp - vPos)), 0.0);
+    float pool = exp(-dot(gl_FragCoord.xy - uLampAt, gl_FragCoord.xy - uLampAt) / (uLampReach * uLampReach));
+    color += mix(albedo, vec3(0.9), 0.25) * vec3(1.0, 0.82, 0.56) * facing * (0.1 + 1.25 * pool);
 
     // Valley mist, then the haze of distance.
     color = mix(color, vec3(0.2, 0.28, 0.5), smoothstep(1.1, 0.25, height) * 0.5);
     color = mix(color, vec3(0.07, 0.11, 0.24), smoothstep(-1.5, -13.0, vPos.z) * 0.88);
 
-    float alpha = (1.0 - smoothstep(-10.5, -13.8, vPos.z)) * smoothstep(19.8, 16.5, abs(vPos.x));
+    float slope = (-nx - nz) / max(normal.y, 0.05);
+    vec3 plain = mapTone(1900.0 + height * 1600.0) * (0.35 + clamp(0.62 + slope * 0.4, 0.0, 1.0) * 1.05);
+    color = mix(color, min(plain, 1.0), uMap);
+
+    float alpha = (1.0 - smoothstep(-10.5, -13.8, vPos.z)) * smoothstep(19.8, 16.5, abs(vPos.x)) * smoothstep(5.9, 4.4, vPos.z);
     gl_FragColor = vec4(color * alpha, alpha);
   }
 `
@@ -94,6 +131,7 @@ const CLOUD_FRAGMENT = /* glsl */ `
   precision highp float;
   uniform float uTime;
   uniform float uLayer;
+  uniform float uShow;
   varying vec3 vPos;
 
   float hash(vec2 p) {
@@ -123,7 +161,7 @@ const CLOUD_FRAGMENT = /* glsl */ `
     float density = fbm(p + fbm(p * 0.6 - uTime * 0.006) * 0.9);
     float alpha = smoothstep(0.3 + uLayer * 0.08, 0.66 + uLayer * 0.07, density);
     vec3 color = mix(vec3(0.09, 0.14, 0.3), vec3(0.6, 0.7, 0.96), smoothstep(0.45, 0.95, density) * (0.55 + uLayer * 0.22));
-    alpha *= 0.9 * (1.0 - smoothstep(-8.0, -13.5, vPos.z)) * smoothstep(34.0, 24.0, abs(vPos.x));
+    alpha *= uShow * 0.9 * (1.0 - smoothstep(-8.0, -13.5, vPos.z)) * smoothstep(34.0, 24.0, abs(vPos.x));
     gl_FragColor = vec4(color * alpha, alpha);
   }
 `
@@ -148,6 +186,7 @@ const PUFF_VERTEX = /* glsl */ `
 // from above. Drawn from noise so they stay smooth at any size.
 const PUFF_FRAGMENT = /* glsl */ `
   precision highp float;
+  uniform float uShow;
   varying vec2 vUv;
   varying vec3 vPuff;
   varying float vDepth;
@@ -169,7 +208,7 @@ const PUFF_FRAGMENT = /* glsl */ `
     // A low dome, flatter underneath, with the noise eating into its rim.
     vec2 q = (vUv - vec2(0.5, 0.36)) * vec2(2.0, vUv.y > 0.36 ? 1.6 : 2.9);
     float body = smoothstep(1.0, 0.1, length(q) + (lumps - 0.5) * 0.7);
-    float alpha = body * vPuff.x * (1.0 - smoothstep(-7.0, -12.5, vDepth));
+    float alpha = uShow * body * vPuff.x * (1.0 - smoothstep(-7.0, -12.5, vDepth));
     vec3 color = mix(vec3(0.08, 0.12, 0.27), vec3(0.62, 0.72, 0.97), smoothstep(0.2, 1.0, vUv.y * 0.9 + lumps * 0.4) * vPuff.y);
     gl_FragColor = vec4(color * alpha, alpha);
   }
@@ -188,10 +227,11 @@ const STAR_VERTEX = /* glsl */ `
 
 const STAR_FRAGMENT = /* glsl */ `
   precision mediump float;
+  uniform float uShow;
   varying float vSize;
   void main() {
     float d = length(gl_PointCoord - 0.5);
-    float alpha = smoothstep(0.5, 0.05, d) * (0.3 + vSize * 0.2);
+    float alpha = uShow * smoothstep(0.5, 0.05, d) * (0.3 + vSize * 0.2);
     gl_FragColor = vec4(vec3(0.82, 0.88, 1.0) * alpha, 0.0);
   }
 `
@@ -328,10 +368,15 @@ export interface RangeScene {
   resize(width: number, height: number): void
   // 0 at the top of the page, 1 once the hero has scrolled away.
   setScroll(progress: number): void
-  // -0.5 to 0.5 across the screen.
-  setPointer(offset: number): void
+  // The pointer over the hero, -0.5 to 0.5 across and down it. The camera leans
+  // with x; the warm sun follows both, slowly.
+  setPointer(x: number, y: number): void
   // 0 hides the brand colors on the summits, 1 shows them in full.
   setGlow(amount: number): void
+  // 1 puts the camera high above the range looking straight down, where the
+  // terrain is drawn like the intro's map; 0 is its resting view. `zoom` below 1
+  // pulls the overhead view back, to follow the map while it is still closing in.
+  setArrival(amount: number, zoom: number): void
   render(seconds: number): void
   dispose(): void
 }
@@ -352,7 +397,7 @@ export async function createRange(canvas: HTMLCanvasElement): Promise<RangeScene
   shade.needsUpdate = true
 
   const scene = new Scene()
-  const camera = new PerspectiveCamera(30, 1, 0.5, 200)
+  const camera = new PerspectiveCamera(30, 1, 1, 1200)
 
   const terrainMaterial = new ShaderMaterial({
     vertexShader: TERRAIN_VERTEX,
@@ -365,6 +410,10 @@ export async function createRange(canvas: HTMLCanvasElement): Promise<RangeScene
       uPeaks: { value: PEAKS.map((peak) => new Vector3(peak.x, peak.y, peak.z)) },
       uTints: { value: PEAKS.map((peak) => new Color(peak.tint)) },
       uGlow: { value: 0 },
+      uMap: { value: 0 },
+      uLamp: { value: new Vector3(0, 10, LAMP.depth) },
+      uLampAt: { value: new Vector2() },
+      uLampReach: { value: 400 },
     },
   })
   const terrain = new Mesh(buildTerrain(heightImage), terrainMaterial)
@@ -380,7 +429,7 @@ export async function createRange(canvas: HTMLCanvasElement): Promise<RangeScene
       depthWrite: false,
       blending: AdditiveBlending,
       premultipliedAlpha: true,
-      uniforms: { uRatio: { value: 1 } },
+      uniforms: { uRatio: { value: 1 }, uShow: { value: 1 } },
     }),
   )
   stars.frustumCulled = false
@@ -397,7 +446,7 @@ export async function createRange(canvas: HTMLCanvasElement): Promise<RangeScene
       transparent: true,
       premultipliedAlpha: true,
       depthWrite: false,
-      uniforms: { uTime: { value: 0 }, uLayer: { value: layer } },
+      uniforms: { uTime: { value: 0 }, uLayer: { value: layer }, uShow: { value: 1 } },
     })
     const sheet = new Mesh(cloudGeometry, material)
     sheet.position.y = 0.36 + layer * 0.13
@@ -413,17 +462,24 @@ export async function createRange(canvas: HTMLCanvasElement): Promise<RangeScene
     transparent: true,
     premultipliedAlpha: true,
     depthWrite: false,
-    uniforms: { uTime: { value: 0 } },
+    uniforms: { uTime: { value: 0 }, uShow: { value: 1 } },
   })
   const puffs = new Mesh(buildPuffs(), puffMaterial)
   puffs.frustumCulled = false
   puffs.renderOrder = 6
   scene.add(puffs)
 
-  let distance = 20
+  let view: Frame = frame(1600, 1000)
+  let size = { width: 1600, height: 1000 }
+  let pullBack = 1
   let scroll = 0
   let pointer = 0
+  // Where the warm sun is headed and where it is, as shares of the hero's size.
+  const lampGoal = { ...LAMP.home }
+  const lamp = { ...LAMP.home }
+  let lastSeconds = 0
   let drift = 0
+  let arrival = 0
 
   return {
     resize(width, height) {
@@ -431,9 +487,8 @@ export async function createRange(canvas: HTMLCanvasElement): Promise<RangeScene
       renderer.setPixelRatio(ratio)
       renderer.setSize(width, height, false)
       stars.material.uniforms.uRatio.value = ratio
-      const view = frame(width, height)
-      distance = view.distance
-      camera.fov = view.fov
+      view = frame(width, height)
+      size = { width, height }
       camera.aspect = view.fullWidth / view.fullHeight
       camera.setViewOffset(view.fullWidth, view.fullHeight, view.offsetX, view.offsetY, width, height)
       camera.updateProjectionMatrix()
@@ -441,17 +496,66 @@ export async function createRange(canvas: HTMLCanvasElement): Promise<RangeScene
     setScroll(progress) {
       scroll = progress
     },
-    setPointer(offset) {
-      pointer = offset
+    setPointer(x, y) {
+      pointer = x
+      lampGoal.x = x
+      lampGoal.y = y
+    },
+    setArrival(amount, zoom) {
+      arrival = amount
+      pullBack = zoom
     },
     setGlow(amount) {
       terrainMaterial.uniforms.uGlow.value = amount
     },
     render(seconds) {
+      // The warm sun trails the pointer, covering most of the gap in about a second.
+      const ease = 1 - Math.exp(-Math.min(0.1, Math.max(0, seconds - lastSeconds)) * LAMP.follow)
+      lastSeconds = seconds
+      lamp.x += (lampGoal.x - lamp.x) * ease
+      lamp.y += (lampGoal.y - lamp.y) * ease
+      const ratio = renderer.getPixelRatio()
+      terrainMaterial.uniforms.uLamp.value.set(lamp.x * LAMP.swing, EYE + 5 - lamp.y * LAMP.swing, LAMP.depth)
+      terrainMaterial.uniforms.uLampAt.value.set((lamp.x + 0.5) * size.width * ratio, (0.5 - lamp.y) * size.height * ratio)
+      terrainMaterial.uniforms.uLampReach.value = Math.max(size.width, size.height) * ratio * 0.2
+
       // The camera eases toward the pointer, and climbs and closes in with the scroll.
       drift += (pointer - drift) * 0.05
-      camera.position.set(drift * 0.9, EYE + scroll * 1.1, distance - scroll * 5)
-      camera.rotation.set(0, 0, 0)
+      const half = (degrees: number) => Math.tan((degrees * Math.PI) / 360)
+      // At rest: level, aimed at eye height over the massif.
+      const restAim = { x: drift * 0.9, y: EYE + scroll * 1.1, z: 0 }
+      const restReach = (view.distance - scroll * 5) * half(view.fov)
+
+      // Overhead: a long lens from very high, so the ground reads as a flat map.
+      // The lens is shifted, so the camera stands off to the side of the point
+      // that is drawn in the middle of the screen.
+      const ground = overheadSpan(size.width, size.height) / size.width / pullBack
+      const topAim = { x: OVERHEAD.x + view.shiftX * size.width * ground, y: 1, z: OVERHEAD.z + view.shiftY * size.height * ground }
+      const topReach = (view.fullHeight * ground) / 2
+
+      // In between, the camera swings down on an arc about its aim while the lens
+      // widens. `reach` is half the height of what it sees at the aim.
+      const a = arrival
+      const fov = view.fov * Math.pow(OVERHEAD_FOV / view.fov, a)
+      const reach = restReach * Math.pow(topReach / restReach, a)
+      const length = reach / half(fov)
+      const tilt = (Math.PI / 2) * a
+      camera.fov = fov
+      camera.updateProjectionMatrix()
+      camera.position.set(
+        restAim.x + (topAim.x - restAim.x) * a,
+        restAim.y + (topAim.y - restAim.y) * a + length * Math.sin(tilt),
+        restAim.z + (topAim.z - restAim.z) * a + length * Math.cos(tilt),
+      )
+      camera.rotation.set(-tilt, 0, 0)
+
+      // The map look gives way to sunlight, cloud, and stars as the camera tilts.
+      const flat = Math.min(1, Math.max(0, (a - 0.45) / 0.5))
+      const show = 1 - Math.min(1, Math.max(0, (a - 0.35) / 0.5))
+      terrainMaterial.uniforms.uMap.value = flat * flat * (3 - 2 * flat)
+      stars.material.uniforms.uShow.value = show
+      puffMaterial.uniforms.uShow.value = show
+      cloudMaterials.forEach((material) => (material.uniforms.uShow.value = show))
       cloudMaterials.forEach((material) => (material.uniforms.uTime.value = seconds))
       puffMaterial.uniforms.uTime.value = seconds
       renderer.render(scene, camera)

@@ -21,8 +21,7 @@ export const PEAKS = [
 ] as const
 
 const FOV = 30
-// Height of the camera, which looks level so the plane z = 0 is drawn without
-// distortion and the logo's box lands on its mountains exactly.
+// Height of the camera at rest, where it looks level.
 export const EYE = 1.15
 
 export interface Frame {
@@ -32,17 +31,17 @@ export interface Frame {
   fullHeight: number
   offsetX: number
   offsetY: number
+  // How far the lens axis sits from the middle of the screen, as shares of its size.
+  shiftX: number
+  shiftY: number
   distance: number
-  // Where the logo's box falls on screen, in px from the top left.
-  stage: { left: number; top: number; width: number; height: number }
 }
 
-// Camera and logo placement for a hero of the given size. Pure, so the logo's
-// landing place is known before any WebGL exists.
+// Camera framing for a hero of the given size.
 export function frame(width: number, height: number): Frame {
   const wide = width >= 900
-  // Share of the width the logo's box spans, where its center sits, and how far
-  // down the screen eye level is.
+  // Share of the width the massif's base spans (the logo's box), where its center
+  // sits, and how far down the screen eye level is.
   const span = wide ? 0.72 : 1.3
   const shiftX = wide ? 0.14 : 0.08
   const horizon = wide ? 0.72 : 0.83
@@ -58,12 +57,21 @@ export function frame(width: number, height: number): Frame {
     fullHeight,
     offsetX: width * (Math.abs(shiftX) - shiftX),
     offsetY: height * (Math.abs(shiftY) - shiftY),
+    shiftX,
+    shiftY,
     distance: focal / scale,
-    stage: {
-      left: (0.5 + shiftX) * width - (MARK.width / 2) * scale,
-      top: horizon * height - (MARK.height - EYE) * scale,
-      width: MARK.width * scale,
-      height: MARK.height * scale,
-    },
   }
 }
+
+// The view from straight above that the intro's map hands over to: the world
+// point in the middle of the screen and how much of the world the screen's
+// width covers. It stays inside the terrain's faded edges on any screen shape.
+export const OVERHEAD = { x: 0, z: -3.4 } as const
+
+export function overheadSpan(width: number, height: number): number {
+  return Math.min(22, (13.8 * width) / height)
+}
+
+// Where the terrain lies on the intro's map of Nepal (see Intro.tsx): stage
+// units per world unit, with the terrain's middle on the Annapurna range.
+export const MAP_UNITS = 5

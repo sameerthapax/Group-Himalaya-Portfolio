@@ -5,6 +5,8 @@
 // Writes two files into public/images/terrain/:
 //   height.png  mesh heights, 16 bits packed into red (high) and green (low)
 //   shade.webp  three gray tiles stacked top to bottom: normal x, normal z, sun shadow
+// and public/images/intro/massif.webp: the same terrain from straight above, drawn
+// like the intro's relief map of Nepal, so the map can hand over to the 3D scene.
 //
 // Run: node scripts/build-terrain.mjs   (needs cwebp on the PATH)
 // The numbers under "World" are mirrored in src/three/range/terrain.ts.
@@ -349,7 +351,7 @@ function png(width, rows, channels, pixels) {
   header.writeUInt32BE(width, 0)
   header.writeUInt32BE(rows, 4)
   header[8] = 8
-  header[9] = channels === 1 ? 0 : 2
+  header[9] = channels === 1 ? 0 : channels === 3 ? 2 : 6
   const stride = width * channels
   const raw = Buffer.alloc((stride + 1) * rows)
   for (let j = 0; j < rows; j++) pixels.copy(raw, j * (stride + 1) + 1, j * stride, (j + 1) * stride)
@@ -384,4 +386,51 @@ writeFileSync(`${out}height.png`, png(MESH_W, MESH_H, 3, mesh))
 writeFileSync(`${out}shade.png`, png(W, H * 3, 1, tiles))
 execFileSync('cwebp', ['-quiet', '-q', '80', '-m', '6', `${out}shade.png`, '-o', `${out}shade.webp`])
 rmSync(`${out}shade.png`)
+
+// The map picture. Tones and light are mirrored in the scene's
+// terrain shader (see MAP in src/three/range/scene.ts) and the tones in
+// scripts/build-nepal.mjs, so all three agree.
+{
+  const STOPS = [
+    [0, [14, 24, 52]],
+    [600, [20, 36, 76]],
+    [2200, [38, 58, 108]],
+    [4200, [84, 104, 152]],
+    [5200, [196, 210, 240]],
+    [7000, [246, 249, 255]],
+  ]
+  const tone = (meters) => {
+    for (let i = 1; i < STOPS.length; i++) {
+      if (meters <= STOPS[i][0]) {
+        const t = Math.max(0, (meters - STOPS[i - 1][0]) / (STOPS[i][0] - STOPS[i - 1][0]))
+        return STOPS[i - 1][1].map((c, k) => c + (STOPS[i][1][k] - c) * t)
+      }
+    }
+    return STOPS.at(-1)[1]
+  }
+  const picture = Buffer.alloc(W * H * 4)
+  for (let j = 0; j < H; j++) {
+    const z = Z0 + ((j + 0.5) / H) * (Z1 - Z0)
+    for (let i = 0; i < W; i++) {
+      const x = X0 + ((i + 0.5) / W) * (X1 - X0)
+      const dx = (at(i + 1, j) - at(i - 1, j)) / (2 * cellX)
+      const dz = (at(i, j + 1) - at(i, j - 1)) / (2 * cellZ)
+      // Slopes facing north west are lit, as on the map of Nepal.
+      const light = Math.min(1, Math.max(0, 0.62 + (dx + dz) * 0.4))
+      const color = tone(1900 + at(i, j) * 1600)
+      // A wide feather into the map around it. Inside the overhead view the picture
+      // is solid, as the scene is.
+      const alpha = (1 - smoothstep(-10.5, -13.8, z)) * smoothstep(19.8, 11.5, Math.abs(x)) * smoothstep(5.9, 3.6, z)
+      const k = (j * W + i) * 4
+      for (let c = 0; c < 3; c++) picture[k + c] = Math.min(255, color[c] * (0.35 + light * 1.05))
+      picture[k + 3] = Math.round(alpha * 255)
+    }
+  }
+  const intro = new URL('../public/images/intro/', import.meta.url).pathname
+  mkdirSync(intro, { recursive: true })
+  writeFileSync(`${intro}massif.png`, png(W, H, 4, picture))
+  execFileSync('cwebp', ['-quiet', '-q', '84', '-m', '6', `${intro}massif.png`, '-o', `${intro}massif.webp`])
+  rmSync(`${intro}massif.png`)
+}
+
 console.log(`highest point ${top.toFixed(2)}; wrote height.png and shade.webp to ${out}`)

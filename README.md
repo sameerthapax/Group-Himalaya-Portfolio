@@ -17,6 +17,7 @@ scenes live in `src/three/`.
 | `npm run preview` | Serve the production build |
 | `npm run collect` | Re-download the current site into `reference/` (skips files already there) |
 | `node scripts/extract-content.mjs` | Rebuild the extracted text in `reference/content/` |
+| `node scripts/build-nepal.mjs` | Rebake the intro's map of Nepal: border paths and relief image (needs `cwebp`) |
 | `node scripts/build-terrain.mjs` | Rebake the hero's mountain range into `public/images/terrain/` (needs `cwebp`) |
 
 Node 22.12 or newer.
@@ -27,7 +28,7 @@ Node 22.12 or newer.
 index.html
 public/                 assets the site serves: images/ media/ fonts/ docs/ (lowercase, created as needed)
 reference/              untouched copy of the current site's assets and text; see reference/README.md
-scripts/                collect-site.mjs, extract-content.mjs, build-terrain.mjs
+scripts/                collect-site.mjs, extract-content.mjs, build-terrain.mjs, build-nepal.mjs
 src/
   main.tsx              mounts the router
   routes.tsx            route table, one line per route, pages lazy-loaded
@@ -35,6 +36,7 @@ src/
   lib/gsap.ts           the only place GSAP plugins are registered
   lib/lenis.ts          smooth-scroll singleton tied to the GSAP ticker, named scroll locks, scrollToTarget
   lib/curtain.ts        lets page entrances wait for the intro or transition curtain to lift
+  lib/flight.ts         how far the hero's camera still has to fly in, set by the intro
   lib/preload.ts        route chunks, fonts, and home images fetched while the intro plays
   hooks/                useLenis, useMediaQuery, useScrollReveal
   styles/               tokens.css (variables), fonts.css, global.css (reset, base, shared primitives)
@@ -77,9 +79,20 @@ renders NotFound.
 - The Home hero's backdrop is `Range`: a 3D Himalayan range whose main massif has the logo mark's skyline
   and whose four summits are lit in the logo's colors. The terrain is baked by `scripts/build-terrain.mjs`
   (logo-shaped peaks, ridged noise, simulated erosion) into a height image and a shading image; the scene
-  only draws while the hero is on screen. `three/range/terrain.ts` mirrors the script's world numbers and
-  places `data-peaks-stage`, where the intro lands its logo, exactly over the summits. Without WebGL the
-  hero falls back to `Peaks`, the flat logo artwork that inner pages use.
+  only draws while the hero is on screen. `three/range/terrain.ts` mirrors the script's world numbers.
+  Without WebGL the hero falls back to `Peaks`, the flat logo artwork that inner pages use.
+- The intro hands over through a map, as camera moves and not cuts. The logo thins into the stretch of
+  Nepal's border over Mustang and the line runs on around the country while the view pulls back to all
+  of Nepal in relief. The view then closes in on the Annapurna range, where the map carries a picture of
+  the hero's own 3D terrain from straight above (`public/images/intro/massif.webp`, baked by
+  `build-terrain.mjs`). When that picture fills the screen, `Range` is showing the identical view
+  underneath (same tones, same light, a long lens looking straight down), so the overlay goes unseen and
+  the 3D camera swings down to the home view. `lib/flight.ts` carries the progress from `Intro` to
+  `Range`. The look of that picture is written three times and must stay in step: `build-terrain.mjs`,
+  the `MAP` part of the terrain shader in `three/range/scene.ts`, and the tones in `build-nepal.mjs`.
+  The border, the eight corner shapes, and the relief image are baked by `scripts/build-nepal.mjs` into
+  `components/Intro/nepal.ts` and `public/images/intro/`. Sources are cached in `reference/geo/`: outline
+  from Natural Earth, elevation from the Terrarium tiles (Mapzen, AWS Open Data).
 - `@/` is an alias for `src/`.
 - A new page is a folder in `src/pages/` plus one entry in `src/routes.tsx`. A new business division is one
   entry in `src/data/divisions.ts`; `/business/:slug` renders it.

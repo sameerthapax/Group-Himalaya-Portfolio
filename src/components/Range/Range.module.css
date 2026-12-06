@@ -15,12 +15,6 @@
   opacity: 0;
 }
 
-/* The logo mark's box over its mountains; sized and placed from Range.tsx */
-.stage {
-  position: absolute;
-  pointer-events: none;
-}
-
 /* Keeps the copy readable on the left and settles the range into the page below */
 .shade {
   position: absolute;

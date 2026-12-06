@@ -38,8 +38,10 @@ export default function Header() {
     // On a first load the header drops in as the intro hands over to the page.
     // clearProps returns the transform to the stylesheet, which hides it on scroll.
     if (!isIntroPlaying() || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    // It waits out of sight, because the intro uncovers the page before handing over.
+    gsap.set(el, { yPercent: -100 })
     return onCurtainUp(() => {
-      gsap.from(el, { yPercent: -100, duration: 1.1, ease: 'power3.out', clearProps: 'transform' })
+      gsap.to(el, { yPercent: 0, duration: 1.1, ease: 'power3.out', clearProps: 'transform' })
     })
   })
 
