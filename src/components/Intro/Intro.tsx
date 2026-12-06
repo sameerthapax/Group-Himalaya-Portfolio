@@ -173,8 +173,8 @@ export default function Intro() {
       Object.assign(flight, { amount: 1, covered: true })
       gsap.set('[data-tagline] path', { autoAlpha: 0 })
 
-      // The whole sequence is written at half speed and played at double.
-      const tl = gsap.timeline({ paused: true }).timeScale(2)
+      // The whole sequence is written slow and played at three times the speed.
+      const tl = gsap.timeline({ paused: true }).timeScale(3)
       resume = () => tl.play()
 
       // 1. Photo run. Hard cuts, each with a push-in and a flash, like a shutter.
