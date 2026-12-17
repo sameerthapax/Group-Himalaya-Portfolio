@@ -1,6 +1,6 @@
 # Group-Himalaya-Portfolio
 
-Website for Himalaya Organization, replacing https://www.grouphimalaya.com/.
+Website for Himalaya Organization.
 
 ## Stack
 
