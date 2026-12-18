@@ -1,10 +1,10 @@
-// Builds the hero's mountain range: a height field whose main massif follows the
-// skyline of the logo mark, roughened with ridged noise and worn by simulated
-// rainfall so it reads as rock, not as a drawing.
+// Builds the hero's mountain range: a height field with one great pyramid of a
+// mountain at its middle (long ridges, a lower summit on each shoulder),
+// roughened a little with ridged noise and worn by simulated rainfall.
 //
 // Writes two files into public/images/terrain/:
 //   height.png  mesh heights, 16 bits packed into red (high) and green (low)
-//   shade.webp  three gray tiles stacked top to bottom: normal x, normal z, sun shadow
+//   shade.webp  three gray tiles stacked top to bottom: normal x, normal z, sun shadow (darkened in hollows)
 // and public/images/intro/massif.webp: the same terrain from straight above, drawn
 // like the intro's relief map of Nepal, so the map can hand over to the 3D scene.
 //
@@ -15,27 +15,28 @@ import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { deflateSync } from 'node:zlib'
 
 // World -----------------------------------------------------------------------
-const W = 1536
-const H = 768
+const W = 2048
+const H = 1024
 const X0 = -20
 const X1 = 20
 const Z0 = -14
 const Z1 = 6
 const MAX_HEIGHT = 4
-const MESH_W = 641
-const MESH_H = 321
-// Direction toward the sun: from the front left.
-const SUN = normalize([-0.56, 0.6, 0.57])
+const MESH_W = 961
+const MESH_H = 481
+// Direction toward the sun: low from the left, so every face turned right is in shade.
+const SUN = normalize([-0.8, 0.5, 0.33])
 
-// One logo unit in world units; the mark's 441 x 171 box becomes 8.82 x 3.42.
-const UNIT = 0.02
-// The mark's four summits: x from the logo, height from the logo, depth chosen
-// so the two lower peaks stand in front of the tall pair.
+// The massif: one great pyramid with long ridges, a lower summit on its right
+// shoulder, a smaller one on its left, and a snow dome in front on the right.
+// `reach` is how far a face runs out from the summit; a ridge runs further.
+// `ridges` are bearings (radians, 0 = toward +x, pi/2 = toward the viewer) with
+// a strength each. Mirrored in PEAKS in src/three/range/terrain.ts.
 const PEAKS = [
-  { x: (171 - 220.5) * UNIT, z: -0.3, h: 171 * UNIT },
-  { x: (270 - 220.5) * UNIT, z: 0.1, h: 171 * UNIT },
-  { x: (255 - 220.5) * UNIT, z: 1.55, h: (171 - 83) * UNIT },
-  { x: (353.5 - 220.5) * UNIT, z: 0.75, h: (171 - 84) * UNIT },
+  { x: 0.8, z: -0.2, h: 3.6, reach: 3.15, bend: 1.06, ridges: [[0.12, 1], [2.86, 1], [1.12, 0.85], [-1.75, 0.7]] },
+  { x: 4.3, z: 0.25, h: 2.15, reach: 2.1, bend: 1.05, ridges: [[0.25, 0.9], [3.0, 0.8], [1.35, 0.7]] },
+  { x: -2.9, z: -0.5, h: 1.75, reach: 1.9, bend: 1.05, ridges: [[2.9, 0.9], [0.1, 0.7], [1.7, 0.6]] },
+  { x: 5.6, z: 2.5, h: 1.0, reach: 2.7, bend: 0, ridges: [] },
 ]
 
 // Noise -----------------------------------------------------------------------
@@ -125,26 +126,54 @@ function baseHeight(x, z) {
   const wx = x + fbm(x * 0.55 + 4.2, z * 0.55, 3) * 0.34
   const wz = z + fbm(x * 0.55 - 7.7, z * 0.55 + 2.1, 3) * 0.34
 
-  // The massif: one 45 degree pyramid per summit, the higher surface winning.
+  // The massif: the higher surface of its summits wins. A face falls away
+  // steeply and a little hollow; along a ridge the ground runs out much further,
+  // which is what draws the arêtes.
   let massif = 0
+  // Distance to the nearest summit, which the rock is kept off so it stays a point.
+  let summit = 99
   for (const peak of PEAKS) {
     const dx = wx - peak.x
-    const dz = (wz - peak.z) * 0.86
-    // Spurs: the slope runs out further along some bearings than others.
-    const spur = 1 + 0.2 * noise(Math.atan2(dz, dx) * 1.6 + peak.x * 3, Math.hypot(dx, dz) * 0.5)
-    const cone = peak.h - Math.hypot(dx, dz) * spur
-    massif = Math.max(massif, cone)
+    const dz = (wz - peak.z) * 0.9
+    const d = Math.hypot(dx, dz)
+    if (peak.bend) summit = Math.min(summit, d)
+    const bearing = Math.atan2(dz, dx)
+    let ridge = 0
+    for (const [at, strength] of peak.ridges) ridge = Math.max(ridge, Math.pow(Math.max(0, Math.cos(bearing - at)), 9) * strength)
+    const reach = peak.reach * (1 + 1.1 * ridge) * (1 + 0.1 * noise(bearing * 1.4 + peak.x * 3, d * 0.45))
+    const t = Math.min(1, d / reach)
+    // bend 0 is a rounded dome of snow.
+    const shape = peak.bend ? Math.pow(1 - t, peak.bend) : 1 - t * t * (3 - 2 * t)
+    let surface = peak.h * shape
+    if (peak.bend && t < 1) {
+      // What a real face carries between its ridges, strongest at mid height
+      // and gone at the summit and the foot. All of it radiates from the summit
+      // (the pattern is read around the compass, so it has no seam): a few
+      // buttresses with bowls between them, then many narrow flutes and gullies.
+      const cb = Math.cos(bearing)
+      const sb = Math.sin(bearing)
+      const face = Math.pow(t * (1 - t) * 4, 0.8) * (peak.h / 3.6)
+      const buttress = ridged(cb * 1.25 + d * 0.16 + peak.x, sb * 1.25 - d * 0.12 + 4.7, 4) - 0.52
+      const flutes = ridged(cb * 5.2 + d * 0.22 + 8.1, sb * 5.2 + d * 0.17 + peak.z, 3) - 0.5
+      const ribs = ridged(cb * 13 - d * 0.3 + 2.2, sb * 13 + d * 0.3 + 6.4, 2) - 0.5
+      surface += face * (buttress * 0.62 + flutes * 0.2 * (1 - ridge * 0.6) + ribs * 0.06)
+      // A bergschrund's worth of step where the face meets the snow at its foot.
+      surface += 0.05 * smoothstep(0.86, 0.8, t) * smoothstep(0.6, 0.8, t)
+    }
+    massif = Math.max(massif, surface)
   }
 
   // The ranges around it: lower in front, higher behind, quiet under the massif.
-  const fromMassif = Math.hypot(x - 0.8, (z - 0.3) * 1.2)
+  const fromMassif = Math.hypot((x - 1.2) * 0.75, (z - 0.3) * 1.2)
   const far = smoothstep(1, -9, z)
   const front = smoothstep(1.5, 5, z)
-  const amp = (1.25 + far * 1.35) * (1 - front * 0.72) * (0.3 + 0.7 * smoothstep(2.6, 6.5, fromMassif))
+  // Kept low and far off, so the one mountain stands alone.
+  const amp = (0.7 + far * 1.1) * (1 - front * 0.72) * (0.12 + 0.88 * smoothstep(4.2, 9.5, fromMassif))
   const ranges = Math.pow(ridged(x * 0.3 + 3.3, z * 0.3 + 8.8, 6), 1.35) * amp * 1.5
 
-  const crags = (ridged(x * 1.15 + 9.1, z * 1.15 - 4.4, 6) - 0.45) * (0.3 + Math.max(massif, 0) * 0.1)
-  return Math.max(0, Math.max(massif, 0) + ranges + crags + 0.12)
+  // Broad planes, not rubble: the faces carry only a little rock.
+  const crags = (ridged(x * 1.15 + 9.1, z * 1.15 - 4.4, 5) - 0.45) * (0.16 + Math.max(massif, 0) * 0.05) * smoothstep(0.05, 0.9, summit)
+  return Math.max(0, Math.max(massif, 0) + ranges * smoothstep(0.2, 1.6, summit) + crags + 0.12)
 }
 
 console.time('height')
@@ -192,7 +221,7 @@ function erode(map, drops) {
     let speed = 1
     let water = 1
     let sediment = 0
-    for (let life = 0; life < 90; life++) {
+    for (let life = 0; life < 120; life++) {
       const cx = Math.floor(px)
       const cy = Math.floor(py)
       const u = px - cx
@@ -252,7 +281,7 @@ function erode(map, drops) {
 }
 
 console.time('erode')
-erode(height, 160000)
+erode(height, 260000)
 console.timeEnd('erode')
 
 // One light blur takes the single-cell pits out of the eroded surface.
@@ -279,6 +308,28 @@ for (let j = 0; j < H; j++) {
     const l = Math.hypot(dx, 1, dz)
     tiles[j * W + i] = Math.round((-dx / l) * 127.5 + 127.5)
     tiles[W * H + j * W + i] = Math.round((-dz / l) * 127.5 + 127.5)
+  }
+}
+
+// Hollows: how far each cell lies below the ground around it. Gullies and the
+// feet of walls take less light from the sky, which is what gives a face depth.
+const hollow = new Float32Array(W * H)
+{
+  const R = 9
+  const rows = new Float32Array(W * H)
+  for (let j = 0; j < H; j++) {
+    for (let i = 0; i < W; i++) {
+      let sum = 0
+      for (let d = -R; d <= R; d++) sum += at(i + d, j)
+      rows[j * W + i] = sum / (2 * R + 1)
+    }
+  }
+  for (let j = 0; j < H; j++) {
+    for (let i = 0; i < W; i++) {
+      let sum = 0
+      for (let d = -R; d <= R; d++) sum += rows[Math.min(H - 1, Math.max(0, j + d)) * W + i]
+      hollow[j * W + i] = Math.min(1, Math.max(0, (sum / (2 * R + 1) - at(i, j)) / 0.07))
+    }
   }
 }
 
@@ -321,7 +372,7 @@ console.time('shadow')
       const v = fz - iz
       const k = iz * SW + ix
       const value = shadow[k] * (1 - u) * (1 - v) + shadow[k + 1] * u * (1 - v) + shadow[k + SW] * (1 - u) * v + shadow[k + SW + 1] * u * v
-      tiles[2 * W * H + j * W + i] = Math.round(value * 255)
+      tiles[2 * W * H + j * W + i] = Math.round(value * (1 - 0.55 * hollow[j * W + i]) * 255)
     }
   }
 }

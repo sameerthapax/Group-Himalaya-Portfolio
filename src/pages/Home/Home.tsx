@@ -3,6 +3,8 @@ import Statement from '@/sections/Statement/Statement'
 import Lens from '@/sections/Lens/Lens'
 import Ventures from '@/sections/Ventures/Ventures'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
+import Flagship from '@/sections/Flagship/Flagship'
+import Launching from '@/sections/Launching/Launching'
 import Moments from '@/sections/Moments/Moments'
 import Chairman from '@/sections/Chairman/Chairman'
 import Giving from '@/sections/Giving/Giving'
@@ -20,7 +22,9 @@ export default function Home() {
       <Hero />
       <Statement />
       {still ? <Ventures /> : <Lens />}
+      <Flagship />
       <Moments />
+      <Launching />
       <Chairman />
       <Giving />
       <Partners />

@@ -101,7 +101,8 @@
 }
 
 .cta {
-  padding: 0.7rem 1.25rem;
+  min-height: 2.5rem;
+  padding: 0.5rem 1rem;
 }
 
 .burger {
@@ -110,7 +111,7 @@
   width: 2.75rem;
   height: 2.75rem;
   border: 1px solid var(--color-line);
-  border-radius: 50%;
+  border-radius: var(--radius-sm);
 }
 
 .burger span {
@@ -175,13 +176,8 @@
   font-family: var(--font-display);
   font-size: var(--text-xl);
   font-weight: 600;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   line-height: 1.1;
-}
-
-.megaLead em {
-  color: var(--brand-amber);
-  font-size: 1.15em;
 }
 
 .megaNote {
@@ -247,7 +243,7 @@
   z-index: 1;
   font-family: var(--font-display);
   font-size: var(--text-xs);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.06em;
 }
 
 .megaThumb {
@@ -342,7 +338,7 @@
   font-family: var(--font-display);
   font-size: clamp(2.25rem, 11vw, 4rem);
   font-weight: 600;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.025em;
   line-height: 1.05;
 }
 
@@ -386,4 +382,20 @@
   .menu {
     display: grid;
   }
+}
+
+/* ------------------------------------------------------------ on a light page
+   Home sets data-tone="light" on <html> (see sections/Hero). The bar is then
+   set in ink on paper. With a menu open it goes back to the dark, with the panels. */
+:global(html[data-tone='light']) .header:not([data-open]) {
+  color: var(--color-ink-text);
+}
+
+:global(html[data-tone='light']) .header:not([data-open])::before {
+  background: rgb(246 245 242 / 0.96);
+  border-bottom-color: rgb(15 21 36 / 0.1);
+}
+
+:global(html[data-tone='light']) .header:not([data-open]) .burger {
+  border-color: rgb(15 21 36 / 0.2);
 }

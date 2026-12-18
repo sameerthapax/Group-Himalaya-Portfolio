@@ -12,6 +12,8 @@
   place-items: center;
   /* True black while the preloader plays; the navy home backdrop opens out over it. */
   background: #000;
+  /* Clips the map when the panel is lifted off an inner page */
+  overflow: hidden;
   will-change: transform;
 }
 

@@ -1,6 +1,6 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { gsap, useGSAP } from '@/lib/gsap'
+import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap'
 import { onCurtainUp } from '@/lib/curtain'
 import { scrollToTarget } from '@/lib/lenis'
 import { site } from '@/data/site'
@@ -10,12 +10,30 @@ import SplitText from '@/components/SplitText/SplitText'
 import Arrow from '@/components/Arrow/Arrow'
 import styles from './Hero.module.css'
 
-// Opening scene: the title rises word by word beside a Himalayan range in 3D
-// whose summits carry the logo's shape and colors (see Range). Without WebGL the
-// flat logo peaks (see Peaks) stand in.
+// Where the scroll cue's altimeter starts and ends, in meters: the summit of
+// Annapurna I, and the valley floor the page comes down to.
+const SUMMIT = 8091
+const VALLEY = 822
+
+// Opening scene: the title rises word by word beside a Himalayan range in 3D,
+// one great mountain painted as an ink wash on the page's paper
+// (see Range). Without WebGL the flat logo peaks (see Peaks) stand in, on the dark.
+//
+// The scroll cue is an altimeter: the page starts at the summit, and scrolling
+// is the way down. Its reading falls and its marker runs down the scale as the
+// hero scrolls away.
 export default function Hero() {
   const root = useRef<HTMLElement>(null)
   const [flat, setFlat] = useState(false)
+
+  // The header reads this to dress for a light page (see Header.module.css).
+  useEffect(() => {
+    if (flat) return
+    document.documentElement.dataset.tone = 'light'
+    return () => {
+      delete document.documentElement.dataset.tone
+    }
+  }, [flat])
 
   useGSAP(
     () => {
@@ -34,6 +52,25 @@ export default function Hero() {
           ease: 'none',
           scrollTrigger: { trigger: root.current, start: 'top top', end: '70% top', scrub: true },
         })
+
+        const reading = root.current?.querySelector<HTMLElement>('[data-altitude]')
+        const marker = root.current?.querySelector<HTMLElement>('[data-marker]')
+        const scale = root.current?.querySelector<HTMLElement>('[data-scale]')
+        let shown = SUMMIT
+        ScrollTrigger.create({
+          trigger: root.current,
+          start: 'top top',
+          end: 'bottom top',
+          onUpdate: (self) => {
+            if (!reading || !marker || !scale) return
+            marker.style.transform = `translateY(${self.progress * (scale.offsetHeight - 2)}px)`
+            // To the nearest ten meters, so the figures tick over instead of blurring.
+            const meters = self.progress === 0 ? SUMMIT : Math.round((SUMMIT - self.progress * (SUMMIT - VALLEY)) / 10) * 10
+            if (meters === shown) return
+            shown = meters
+            reading.textContent = meters.toLocaleString('en-US')
+          },
+        })
         return off
       })
       return () => mm.revert()
@@ -42,7 +79,7 @@ export default function Hero() {
   )
 
   return (
-    <section ref={root} className={styles.hero}>
+    <section ref={root} className={flat ? styles.hero : `${styles.hero} ${styles.day}`}>
       {flat ? <Peaks /> : <Range onUnavailable={() => setFlat(true)} />}
       <div data-copy className={`container ${styles.copy}`}>
         <p data-fade className="eyebrow">
@@ -65,9 +102,16 @@ export default function Hero() {
           </div>
         </div>
       </div>
-      <button data-fade type="button" className={styles.cue} onClick={() => scrollToTarget('#statement')}>
-        <span>Scroll</span>
-        <i aria-hidden="true" />
+      <button data-fade type="button" className={styles.cue} aria-label="Scroll down" onClick={() => scrollToTarget('#statement')}>
+        <span data-scale className={styles.scale} aria-hidden="true">
+          <i data-marker />
+        </span>
+        <span className={styles.reading}>
+          <b>
+            <span data-altitude>{SUMMIT.toLocaleString('en-US')}</span> m
+          </b>
+          <small>Scroll to descend</small>
+        </span>
       </button>
     </section>
   )

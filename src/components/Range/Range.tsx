@@ -33,7 +33,8 @@ export default function Range({ onUnavailable }: RangeProps) {
       const glow = { amount: 0 }
 
       const shade = host.querySelector<HTMLElement>('[data-shade]')
-      let shaded = -1
+      const night = host.querySelector<HTMLElement>('[data-night]')
+      let dark = -1
       // The intro's view is given for the window; the hero can be taller than it,
       // so the same view is worked out for the canvas.
       const aim = () => {
@@ -49,9 +50,16 @@ export default function Range({ onUnavailable }: RangeProps) {
       }
       const paint = () => {
         aim()
-        // The shade that keeps the copy readable comes on as the camera comes down.
-        const shadow = 1 - gsap.utils.clamp(0, 1, (flight.amount - 0.25) / 0.6)
-        if (shade && shadow !== shaded) shade.style.opacity = String((shaded = shadow))
+        // The intro's map is drawn on the dark; the paper comes up under it as the
+        // camera reaches the range, at the pace the scene trades its map look for
+        // the drawing. The shade that clears the paper under the copy comes with it.
+        const dusk = gsap.utils.clamp(0, 1, (flight.amount - 0.06) / 0.3)
+        const dim = dusk * dusk * (3 - 2 * dusk)
+        if (dim !== dark) {
+          dark = dim
+          if (night) night.style.opacity = String(dim)
+          if (shade) shade.style.opacity = String(1 - dim)
+        }
         scene?.render(still ? 0 : gsap.ticker.time)
       }
       // Nothing is drawn while the intro still covers the page.
@@ -144,6 +152,7 @@ export default function Range({ onUnavailable }: RangeProps) {
 
   return (
     <div ref={root} className={styles.range} aria-hidden="true">
+      <div data-night className={styles.night} />
       <canvas ref={canvas} className={styles.canvas} />
       <div data-shade className={styles.shade} />
     </div>

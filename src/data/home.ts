@@ -99,3 +99,53 @@ export const giving = {
     '/images/community/csr5.webp',
   ],
 }
+
+// The automotive business, which the group grew out of, in three parts.
+export const flagship = {
+  eyebrow: 'Automotive first',
+  title: 'Flagship division.',
+  body: 'Built on mobility, strengthened by service. Automotive leads our growth and legacy.',
+  link: { label: 'Explore automotive', to: '/business/automobile' },
+  items: [
+    {
+      title: 'Vehicles and fleet',
+      body: 'Sales, rentals, and reconditioned units curated for Nepalese roads and commercial needs.',
+      image: '/images/divisions/automobile.webp',
+    },
+    {
+      title: 'Dealership network',
+      body: '22+ nationwide dealer touchpoints with consistent after-sales support and availability.',
+      image: '/images/divisions/brand-deepal.webp',
+    },
+    {
+      title: 'Service and parts',
+      body: 'Certified servicing, genuine parts, diagnostics, and warranty-backed maintenance.',
+      image: '/images/divisions/brand-force-service.webp',
+      // Keep the vehicle on the lift in a wide crop of a tall photograph.
+      focus: '50% 42%',
+    },
+  ] as { title: string; body: string; image: string; focus?: string }[],
+}
+
+// The two buildings under way. `lines` are the lines of the heading.
+export const launching = {
+  eyebrow: 'Launching soon',
+  lines: ['New Himalaya', 'Corporate Office', '& Maxus Showroom'],
+  body: "Two landmark spaces that define the next chapter of Himalaya Organization: a world-class headquarters and Nepal's premier Maxus vehicle experience centre.",
+  items: [
+    {
+      label: 'Corporate office',
+      title: 'Himalaya Organization',
+      body: "A landmark four-storey corporate campus designed for the next generation of Himalaya's leadership, combining executive suites, collaborative workspaces, and client-facing floors.",
+      image: '/images/home/corporate-office.webp',
+      alt: 'Rendering of the new Himalaya corporate office',
+    },
+    {
+      label: 'Maxus showroom',
+      title: 'Maxus Vehicle',
+      body: "Nepal's most advanced Maxus dealership: a full-service experience centre featuring live vehicle displays, test-drive bays, and a dedicated after-sales and service wing.",
+      image: '/images/home/maxus-showroom.webp',
+      alt: 'Rendering of the new Maxus showroom',
+    },
+  ],
+}

@@ -6,7 +6,8 @@ import { lockScroll, scrollToTarget, unlockScroll } from '@/lib/lenis'
 import LogoMark from '@/components/Logo/LogoMark'
 import styles from './Transition.module.css'
 
-// Page transition. A panel rises to cover the screen, the route changes behind
+// Page transition. A black panel rises to cover the screen while the logo mark
+// on it fills with color from left to right, the route changes behind
 // it, and the panel carries on upward to reveal the new page already laid out.
 // Works for every internal link without the link knowing: clicks are caught
 // here before the router sees them. Back/forward and reduced motion skip it.
@@ -40,20 +41,18 @@ export default function Transition() {
       lockScroll('transition')
       lowerCurtain()
       const to = link.pathname + link.search + link.hash
+      // The panel rises, and the mark on it fills with its colors from left to right.
+      const fill = panel.current?.querySelector('[data-fill]') ?? null
       gsap.set(panel.current, { autoAlpha: 1 })
-      gsap.fromTo(
-        panel.current,
-        { yPercent: 100 },
-        {
-          yPercent: 0,
-          duration: 0.6,
-          ease: 'power3.inOut',
+      gsap
+        .timeline({
           onComplete: () => {
             covered.current = true
             void navigate(to)
           },
-        },
-      )
+        })
+        .fromTo(panel.current, { yPercent: 100 }, { yPercent: 0, duration: 0.6, ease: 'power3.inOut' }, 0)
+        .fromTo(fill, { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.7, ease: 'power2.inOut' }, 0.2)
     }
     // Capture phase on the document, so this runs before the router's own link handler.
     document.addEventListener('click', onClick, true)
@@ -84,7 +83,13 @@ export default function Transition() {
 
   return (
     <div ref={panel} className={styles.panel} aria-hidden="true">
-      <LogoMark className={styles.mark} />
+      <span className={styles.mark}>
+        {/* A faint mark, and the full-color one that fills in over it */}
+        <LogoMark className={styles.ghost} />
+        <span data-fill className={styles.fill}>
+          <LogoMark />
+        </span>
+      </span>
     </div>
   )
 }

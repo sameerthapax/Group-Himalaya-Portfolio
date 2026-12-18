@@ -4,6 +4,7 @@ import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap'
 // Declarative scroll reveals for everything inside `scope`:
 //   data-reveal            fade and rise
 //   data-reveal-stagger    fade and rise its direct children one after another
+//   data-draw              draw a rule out from its left end
 //   data-clip              wipe an image frame open from the bottom
 //   data-parallax="0.2"    drift an element against the scroll (fraction of its height)
 export function useScrollReveal(scope: RefObject<HTMLElement | null>, deps: unknown[] = []): void {
@@ -28,6 +29,15 @@ export function useScrollReveal(scope: RefObject<HTMLElement | null>, deps: unkn
             ease: 'power3.out',
             stagger: 0.09,
             scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+          })
+        })
+        gsap.utils.toArray<HTMLElement>('[data-draw]').forEach((el) => {
+          gsap.from(el, {
+            scaleX: 0,
+            transformOrigin: '0 50%',
+            duration: 0.9,
+            ease: 'power2.out',
+            scrollTrigger: { trigger: el, start: 'top 88%', once: true },
           })
         })
         gsap.utils.toArray<HTMLElement>('[data-clip]').forEach((el) => {

@@ -12,17 +12,18 @@ export const DETAIL_IMAGE = '/images/intro/nepal-detail.webp'
 export const MASSIF_IMAGE = '/images/intro/massif.webp'
 
 // Direction toward the sun.
-export const SUN = [-0.56, 0.6, 0.57] as const
+export const SUN = [-0.8, 0.5, 0.33] as const
 
-// The logo mark's 441 x 171 box in world units, standing on the plane z = 0.
-export const MARK = { width: 8.82, height: 3.42 } as const
+// The width the camera frames: the foot of the massif, in world units.
+export const MARK = { width: 7.7, height: 3.6 } as const
 
-// The four summits, each lit in the color of the logo stroke it stands for.
+// The massif's summits (mirrored from the script), each with the logo color it
+// takes as a wash where the pointer rests.
 export const PEAKS = [
-  { x: -0.99, y: 3.42, z: -0.3, tint: '#3d6fe0' },
-  { x: 0.99, y: 3.42, z: 0.1, tint: '#f04e23' },
-  { x: 0.69, y: 1.76, z: 1.55, tint: '#2ea3dc' },
-  { x: 2.66, y: 1.74, z: 0.75, tint: '#f9a51a' },
+  { x: 0.8, y: 3.6, z: -0.2, tint: '#3d6fe0' },
+  { x: 4.3, y: 2.15, z: 0.25, tint: '#f04e23' },
+  { x: -2.9, y: 1.75, z: -0.5, tint: '#2ea3dc' },
+  { x: 5.6, y: 1.0, z: 2.5, tint: '#f9a51a' },
 ] as const
 
 const FOV = 30
