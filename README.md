@@ -89,6 +89,13 @@ renders NotFound.
 - `Flagship` (the automotive business in three cards, after `Lens`) and `Launching` (the new corporate
   office and Maxus showroom, on a dark band after `Moments`) carry over two parts of the old home page.
   Their copy is in `data/home.ts`; the two renderings are in `public/images/home/`.
+- Search engines: `src/lib/seo.ts` (`useSeo`) gives each page its own title, description, canonical address
+  and link-preview tags; `index.html` carries Home's values and the Organization structured data.
+  `public/robots.txt` points at `public/sitemap.xml`, which `scripts/build-sitemap.mjs` rewrites before every
+  build. After every build `scripts/prerender.mjs` writes one HTML file per page into `dist/` (the same app
+  shell with that page's own head tags, and its words in a `<noscript>` block) plus `404.html`, so link
+  previews and readers without scripts get the right page; `vercel.json` serves them with `cleanUrls` and
+  no longer rewrites every path to `index.html`. The domain is written in four places (listed at the top of `seo.ts`); change all four together.
 - Home is a light page. `Hero` sets `data-tone="light"` on `<html>` while the 3D range is in use, and the
   header reads it to set itself in ink on paper (`Header.module.css`). The footer stays dark. The hero's
   scroll cue is an altimeter: it starts at 8,091 m and its reading and marker fall as the hero scrolls away.

@@ -6,8 +6,10 @@ import PageHero from '@/components/PageHero/PageHero'
 import StatRow from '@/components/StatRow/StatRow'
 import Wipe from '@/components/Wipe/Wipe'
 import styles from './Community.module.css'
+import { useSeo } from '@/lib/seo'
 
 export default function Community() {
+  useSeo({ title: 'Community', description: community.lead, path: '/community' })
   const root = useRef<HTMLDivElement>(null)
   useScrollReveal(root)
 
