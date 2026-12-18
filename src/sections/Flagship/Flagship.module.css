@@ -1,0 +1,86 @@
+.flagship {
+  padding: var(--space-8) var(--page-gutter);
+  /* --scene-*: the business section before this one leaves the page dark (see sections/Lens) */
+  background: var(--scene-bg, var(--color-snow));
+  color: var(--scene-fg, var(--color-ink-text));
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.title {
+  margin: var(--space-3) 0 0;
+  font-size: clamp(2.25rem, 1rem + 4.4vw, 5rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+
+.lead {
+  max-width: 34rem;
+  margin: var(--space-4) 0 0;
+  color: color-mix(in srgb, currentcolor 68%, transparent);
+  font-size: var(--text-lg);
+  line-height: 1.5;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid color-mix(in srgb, currentcolor 16%, transparent);
+}
+
+.frame {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--color-snow-2);
+}
+
+.frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card:hover .frame img {
+  transform: scale(1.04);
+}
+
+.card h3 {
+  margin: var(--space-4) 0 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.card p {
+  margin: var(--space-2) 0 0;
+  color: color-mix(in srgb, currentcolor 68%, transparent);
+  line-height: 1.55;
+}
+
+@media (max-width: 800px) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  .frame {
+    aspect-ratio: 3 / 2;
+  }
+}

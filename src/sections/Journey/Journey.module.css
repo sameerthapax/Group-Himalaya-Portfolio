@@ -15,10 +15,6 @@
   font-size: var(--text-2xl);
 }
 
-.title em {
-  color: var(--brand-amber);
-}
-
 .list {
   position: relative;
   margin-top: var(--space-7);
@@ -81,7 +77,7 @@
   font-family: var(--font-display);
   font-size: var(--text-2xl);
   font-weight: 700;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.025em;
   line-height: 1;
   color: var(--color-snow);
 }
@@ -98,7 +94,7 @@
   font-family: var(--font-display);
   font-size: var(--text-lg);
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.012em;
 }
 
 .card p {

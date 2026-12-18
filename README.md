@@ -69,20 +69,35 @@ renders NotFound.
   `data-reveal`, `data-reveal-stagger`, `data-clip`, or `data-parallax`.
 - Shared primitives live in `global.css`: `.container`, `.eyebrow`, `.display`, `.serif`, `.btn`,
   `.btn--solid`. `global.css` is imported before the router in `main.tsx` so module styles can override them.
+- Type is one family, Hanken Grotesk, for headings, body, and labels (`--font-sans`; `--font-display` points
+  at it). Source Serif 4 (`--font-serif`) is for quoted speech only. Headings carry no italic or colored
+  accent words. Buttons are plain rectangles: outline by default, filled with `.btn--solid`. Text links are
+  an underlined label followed by an arrow. The logo colors are for small marks, not for text.
 - Do not use ScrollTrigger `containerAnimation` or rely on scroll position at mount. Pages are remounted on
   navigation and `ScrollReset` in `App.tsx` returns to the top before a page builds its triggers.
 - Copy lives in `src/data/` as typed objects, not inline in components.
 - Below its hero, Home is told in pictures: one image, a few words at most. Picture choices, crops, and
   lines are in `src/data/home.ts`. Photos there only fade and rise in; nothing is animated by the scroll
   itself (no parallax, no clip reveals, no pinning), which keeps scrolling smooth.
-- `Lens` is the one held scene on Home: the business photographs change sideways, each handing one
-  measured detail to the next. The detail boxes are in `ventures.details` in `data/home.ts`; a new
-  division needs one, measured as fractions of its whole photograph. The closed window makes one long
-  jump to a far part of the stage between two businesses. On phones (700px and under) the same held
-  scene is a plain slide show: whole photographs sliding past sideways.
-- The Home hero's backdrop is `Range`: a 3D Himalayan range whose main massif has the logo mark's skyline
-  and whose four summits are lit in the logo's colors. The terrain is baked by `scripts/build-terrain.mjs`
-  (logo-shaped peaks, ridged noise, simulated erosion) into a height image and a shading image; the scene
+- `Lens` is the one held scene on Home, and it is on black: each business photograph covers the whole
+  screen. The scroll moves them directly, with no snapping: the photograph on screen drifts upward while
+  the next one slides up over it, led by a short black tab with its number and name, so the edge between
+  the two is stepped. On a phone the panel is black and each photograph sits whole across the width in
+  one 4:3 frame above its name, under its number set large. `Lens` also turns the page around it black as it arrives and
+  back to paper as it leaves, through `--scene-bg` and `--scene-fg` on `<html>`, which `Statement` and
+  `Moments` are painted with. `ventures.details` in `data/home.ts` is no longer read.
+- `Flagship` (the automotive business in three cards, after `Lens`) and `Launching` (the new corporate
+  office and Maxus showroom, on a dark band after `Moments`) carry over two parts of the old home page.
+  Their copy is in `data/home.ts`; the two renderings are in `public/images/home/`.
+- Home is a light page. `Hero` sets `data-tone="light"` on `<html>` while the 3D range is in use, and the
+  header reads it to set itself in ink on paper (`Header.module.css`). The footer stays dark. The hero's
+  scroll cue is an altimeter: it starts at 8,091 m and its reading and marker fall as the hero scrolls away.
+- The Home hero's backdrop is `Range`: a 3D Himalayan range with one great pyramid of a mountain at its
+  middle, drawn as an ink wash on the page's paper (`PAPER` in `three/range/scene.ts` must match
+  `--color-snow`). The four summits take a thin wash of the logo's colors where the pointer rests, and the
+  vehicles are the only thing in full color. The intro's map is still drawn on the dark: `Range` fades a dark
+  layer out from under the canvas as the camera comes down. The terrain is baked by `scripts/build-terrain.mjs`
+  (one pyramid with long ridges and two lower shoulders, ridged noise, simulated erosion) into a height image and a shading image; the scene
   only draws while the hero is on screen. `three/range/terrain.ts` mirrors the script's world numbers.
   Without WebGL the hero falls back to `Peaks`, the flat logo artwork that inner pages use.
 - The intro hands over through a map, as camera moves and not cuts. In the overlay, the logo bends into
@@ -103,9 +118,8 @@ renders NotFound.
   AWS Open Data).
 - Inner pages are picture-led too, and each has its own motion, written in the page's `useGSAP`:
   About deals its origin photographs in like prints, opens the first store from a framed window, and
-  raises four peaks for its pillars; Division writes its name in letters, stands its cards up, holds the
-  showcase as a deck of cards (only where every entry fits on screen), and runs the next division's name
-  behind its link; Community has a running band of causes and sideways wipes; Contact draws the map of
+  raises four peaks for its pillars; Division is a light page set like a printed profile (its own top block, not `PageHero`), with only
+  the quiet moves from `useScrollReveal`: text rises, rules draw, photographs wipe open and drift; Community has a running band of causes and sideways wipes; Contact draws the map of
   Nepal and drops a pin on Pokhara. Shared pieces: `LitText` (words light up with the scroll), `Blinds`
   (shutter reveal), `Wipe` (sideways reveal), `NepalMap` (the intro's map on a page). These reveals move
   cover layers with `transform`; prefer them to `data-clip`, which animates `clip-path`.

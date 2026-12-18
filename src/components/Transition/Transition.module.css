@@ -4,7 +4,7 @@
   z-index: 90;
   display: grid;
   place-items: center;
-  background: var(--color-ink-2);
+  background: #000;
   visibility: hidden;
   will-change: transform;
 }
@@ -28,6 +28,23 @@
 }
 
 .mark {
+  position: relative;
   width: min(28vw, 9rem);
+}
+
+.mark svg {
+  display: block;
+  width: 100%;
   height: auto;
+}
+
+/* The mark before it fills: the same shape, faint */
+.ghost {
+  opacity: 0.16;
+  filter: grayscale(1) brightness(2);
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
 }

@@ -6,65 +6,40 @@ import { ventures } from '@/data/home'
 import styles from './Lens.module.css'
 
 // Scroll distance per photograph, as a fraction of the screen height.
-const STEP = 0.95
-// Corner radius of the window while it is closed around a detail, in px.
-const RADIUS = 10
-// On a screen this narrow the story is told more simply: the photographs
-// slide past sideways, one after the other, with no closing in on details.
-const SLIDES = '(max-width: 700px)'
-// Scroll distance per photograph there.
-const SLIDE_STEP = 0.7
-// Places the closed window jumps to when it leaves a detail, as fractions of
-// the frame. Each crossing takes the farthest of three from where it starts,
-// so the jump is always a long one and never the same twice running.
-const SPOTS: [number, number][] = [
-  [0.12, 0.2],
-  [0.88, 0.8],
-  [0.14, 0.82],
-  [0.86, 0.16],
-  [0.5, 0.9],
-  [0.08, 0.5],
-  [0.92, 0.48],
-  [0.5, 0.1],
-]
-
-type Box = [number, number, number, number]
-// A photograph is never cropped: it is fitted whole inside the frame, as large
-// as the frame allows. Returns where it sits (`whole`) and where its detail
-// sits (`detail`), both as fractions of a frame of the given shape.
-function fit(aspect: number, box: Box, frameAspect: number): { whole: Box; detail: Box } {
-  const w = Math.min(1, aspect / frameAspect)
-  const h = Math.min(1, frameAspect / aspect)
-  const whole: Box = [(1 - w) / 2, (1 - h) / 2, w, h]
-  return { whole, detail: [whole[0] + box[0] * w, whole[1] + box[1] * h, box[2] * w, box[3] * h] }
-}
-
+const STEP = 0.85
+// How far a photograph drifts inside its panel while it arrives and while it is
+// covered, as a percentage of its own height (it is cut 20% taller than the screen).
+const DRIFT = 8.33
+// The page's paper and ink, and the dark the page turns to around this section.
+const PAPER = '#f6f5f2'
+const INK = '#0f1524'
+const DARK = '#000000'
 const items = divisions.map((division) => ({
   slug: division.slug,
   name: division.name,
   tag: ventures.tags[division.slug],
   image: division.image,
-  ...ventures.details[division.slug],
 }))
 
-const ease = gsap.parseEase('power2.inOut')
-const mix = (a: Box, b: Box, t: number): Box => [0, 1, 2, 3].map((k) => a[k] + (b[k] - a[k]) * t) as Box
-// Progress of one phase inside a step, eased.
-const phase = (t: number, from: number, to: number) => ease(gsap.utils.clamp(0, 1, (t - from) / (to - from)))
-
-// The eight businesses as one held frame that reads sideways. Every photograph
-// is shown whole, never cropped. Between two
-// photographs the frame closes in on one detail of the first (a van, a key, a
-// set of plans), makes one long jump to a far part of the stage while it
-// turns into a detail of the next, then opens out from there on the new
-// photograph. The names run along the bottom
-// in the same direction.
+// The eight businesses as one held screen, on black. Each photograph covers
+// the whole screen and the scroll moves them directly, with no snapping: the
+// photograph on screen drifts slowly upward while the next one slides up over
+// it from the bottom, led by a short black tab that carries its number and
+// name, so the edge between the two is stepped. Each photograph also moves
+// slower than the panel it sits in, which gives the pair some depth. The names
+// turn over with the scroll.
 //
-// On phones (SLIDES) the same held frame is a plain sideways slide show.
+// On an upright screen (a phone) a wide photograph cannot cover the screen
+// without losing most of itself, so the layout changes instead (CSS only):
+// the panel is black and the photograph sits across the full width in one
+// 4:3 frame, the same for every business, just above its name, with its
+// number set large in the room above.
 //
-// The frame is a window: a full-size layer scaled down, with its contents
-// scaled back up, so the whole effect is transforms and opacity only.
-// Only used when motion is allowed; Home falls back to Ventures otherwise.
+// The page around the section is light, so it is turned to black as the section
+// arrives and back to paper as it leaves: this component drives --scene-bg and
+// --scene-fg on <html>, which the sections before and after it are painted with.
+//
+// Transforms only. Used when motion is allowed; Home falls back to Ventures otherwise.
 export default function Lens() {
   const root = useRef<HTMLElement>(null)
   const [active, setActive] = useState(0)
@@ -73,167 +48,111 @@ export default function Lens() {
     () => {
       const stage = root.current
       if (!stage) return
-      const frame = stage.querySelector<HTMLElement>('[data-frame]')
-      const win = stage.querySelector<HTMLElement>('[data-window]')
-      const inner = stage.querySelector<HTMLElement>('[data-inner]')
-      const label = stage.querySelector<HTMLElement>('[data-label]')
       const track = stage.querySelector<HTMLElement>('[data-track]')
       const bar = stage.querySelector<HTMLElement>('[data-progress]')
+      const panels = Array.from(stage.querySelectorAll<HTMLElement>('[data-panel]'))
       const photos = Array.from(stage.querySelectorAll<HTMLElement>('[data-photo]'))
       const names = Array.from(stage.querySelectorAll<HTMLElement>('[data-name]'))
-      if (!frame || !win || !inner || !label || !track || !bar) return
+      if (!track || !bar) return
 
       const last = items.length - 1
-      let width = 1
-      let height = 1
-      let offsets: number[] = []
-      // Where each photograph and its detail sit in the frame, for the frame's current shape.
-      let fits = items.map((item) => fit(item.aspect, item.box, 1.6))
-      let current = 0
-      let shownLabel = -1
-      let slides = false
-      // How far apart the photographs sit in the slide show: one screen width.
-      let pitch = 1
+      // Distance from one name to the next.
+      let line = 1
+      // Which business is in front, fractional while one slides over another.
+      let at = 0
+      let shown = 0
+      // An upright screen (a phone): each photograph sits whole in a frame, see the CSS.
+      let upright = false
 
-      const measure = () => {
-        slides = window.matchMedia(SLIDES).matches
-        pitch = stage.offsetWidth
-        width = frame.offsetWidth
-        height = frame.offsetHeight
-        offsets = names.map((name) => name.offsetLeft)
-        fits = items.map((item) => fit(item.aspect, item.box, width / height))
-        photos.forEach((photo, i) => {
-          const [x, y, w, h] = fits[i].whole
-          Object.assign(photo.style, { left: `${x * 100}%`, top: `${y * 100}%`, width: `${w * 100}%`, height: `${h * 100}%` })
+      const render = () => {
+        panels.forEach((panel, i) => {
+          // 1 while the panel waits below the screen, 0 once it covers it.
+          const below = gsap.utils.clamp(0, 1, i - at)
+          // 0 until the next panel starts over this one, 1 once this one is covered.
+          const covered = gsap.utils.clamp(0, 1, at - i)
+          const seen = below < 1 && (covered < 1 || i === last)
+          panel.style.visibility = seen ? 'visible' : 'hidden'
+          if (!seen) return
+          panel.style.transform = `translateY(${below * 100}%)`
+          // In its frame the photograph settles from a little large as it arrives;
+          // covering the screen it grows a little as it is covered.
+          const scale = upright ? 1 + below * 0.14 : 1 + covered * 0.05
+          photos[i].style.transform = `translateY(${(below - covered) * DRIFT}%) scale(${scale})`
         })
-      }
-
-      // Place photograph `index` so that its detail fills the window `lens`
-      // (both in frame fractions), without stretching it. The photograph's own
-      // corner is its transform origin, hence the offsets from `whole`.
-      // `settle` eases the photograph from there back to where it sits whole.
-      const place = (index: number, lens: Box, opacity: number, settle = 0) => {
-        const photo = photos[index]
-        const [ox, oy] = fits[index].whole
-        const [bx, by, bw, bh] = fits[index].detail
-        const scale = Math.max(lens[2] / bw, lens[3] / bh)
-        const x = (lens[0] + lens[2] / 2 - ox - scale * (bx + bw / 2 - ox)) * width
-        const y = (lens[1] + lens[3] / 2 - oy - scale * (by + bh / 2 - oy)) * height
-        const stay = 1 - settle
-        photo.style.transform = `translate(${x * stay}px, ${y * stay}px) scale(${1 + (scale - 1) * stay})`
-        photo.style.opacity = String(opacity)
-        photo.style.visibility = opacity > 0 ? 'visible' : 'hidden'
-      }
-
-      // Where the closed window lands after its one jump away from the detail
-      // `from`: a far part of the frame, at the size of the next detail `to`.
-      const landing = (index: number, from: Box, to: Box): Box => {
-        const a = [from[0] + from[2] / 2, from[1] + from[3] / 2]
-        const away = (spot: [number, number]) => Math.hypot(spot[0] - a[0], spot[1] - a[1])
-        const spot = [0, 1, 2].map((k) => SPOTS[(index * 3 + k) % SPOTS.length]).reduce((far, next) => (away(next) > away(far) ? next : far))
-        return [gsap.utils.clamp(0, 1 - to[2], spot[0] - to[2] / 2), gsap.utils.clamp(0, 1 - to[3], spot[1] - to[3] / 2), to[2], to[3]]
-      }
-
-      const mark = (progress: number, position: number) => {
-        bar.style.transform = `scaleX(${progress})`
-        const nearest = Math.round(position)
-        if (nearest !== current) {
-          current = nearest
+        track.style.transform = `translateY(${-at * line}px)`
+        bar.style.transform = `scaleX(${at / last})`
+        const nearest = Math.round(at)
+        if (nearest !== shown) {
+          shown = nearest
           setActive(nearest)
         }
       }
 
-      // Phones: every photograph whole, in a row, sliding past with the scroll.
-      // Each rests a moment in the middle before the next one comes in.
-      const slide = (progress: number, index: number, t: number) => {
-        const at = index + phase(t, 0.12, 0.88)
-        win.style.transform = inner.style.transform = 'none'
-        win.style.borderRadius = '0'
-        label.style.opacity = '0'
-        photos.forEach((photo, i) => {
-          const away = i - at
-          photo.style.transform = `translateX(${away * pitch}px)`
-          photo.style.opacity = '1'
-          photo.style.visibility = Math.abs(away) < 1 ? 'visible' : 'hidden'
-        })
-        track.style.transform = `translateX(${-(offsets[index] + (offsets[index + 1] - offsets[index]) * (at - index))}px)`
-        mark(progress, at)
+      const measure = () => {
+        line = names.length > 1 ? names[1].offsetTop - names[0].offsetTop : 1
+        upright = stage.offsetWidth < stage.offsetHeight
+        render()
       }
 
-      const render = (progress: number) => {
-        const position = progress * last
-        const index = Math.min(last - 1, Math.floor(position))
-        const t = position - index
-        if (slides) return slide(progress, index, t)
-        const from = fits[index].detail
-        const to = fits[index + 1].detail
-        // One jump: from the detail to a far part of the frame, where the next
-        // detail is already showing; the next photograph opens out from there.
-        const land = landing(index, from, to)
-
-        // Close in on the detail, carry it across, open out on the next photograph.
-        const closing = phase(t, 0.1, 0.32)
-        const carrying = phase(t, 0.32, 0.7)
-        const opening = phase(t, 0.7, 0.92)
-        let lens: Box
-        if (carrying <= 0) lens = mix(fits[index].whole, from, closing)
-        else if (opening <= 0) lens = mix(from, land, carrying)
-        else lens = mix(land, fits[index + 1].whole, opening)
-
-        const sx = lens[2]
-        const sy = lens[3]
-        const tx = lens[0] * width
-        const ty = lens[1] * height
-        const closed = Math.min(closing, 1 - opening)
-        win.style.transform = `translate(${tx}px, ${ty}px) scale(${sx}, ${sy})`
-        win.style.borderRadius = `${(RADIUS * closed) / sx}px / ${(RADIUS * closed) / sy}px`
-        inner.style.transform = `scale(${1 / sx}, ${1 / sy}) translate(${-tx}px, ${-ty}px)`
-
-        photos.forEach((photo, i) => {
-          if (i === index || i === index + 1) return
-          photo.style.visibility = 'hidden'
-        })
-        if (carrying <= 0) {
-          place(index, from, 1)
-          place(index + 1, from, 0)
-        } else if (opening <= 0) {
-          place(index, lens, 1)
-          place(index + 1, lens, carrying)
-        } else {
-          place(index, land, 0)
-          place(index + 1, land, 1, opening)
-        }
-
-        // The detail's name follows the window while it is closed.
-        const labelled = carrying < 0.5 ? index : index + 1
-        if (labelled !== shownLabel) {
-          shownLabel = labelled
-          label.textContent = items[labelled].label
-        }
-        label.style.transform = `translate(${tx}px, ${ty + sy * height + 12}px)`
-        label.style.opacity = String(closed)
-
-        // Names run along the bottom with the carry.
-        const along = phase(t, 0.3, 0.72)
-        track.style.transform = `translateX(${-(offsets[index] + (offsets[index + 1] - offsets[index]) * along)}px)`
-        mark(progress, position)
-      }
+      // The names are measured in the web font; measure again once it is in.
+      let live = true
+      void document.fonts.ready.then(() => live && ScrollTrigger.refresh())
 
       measure()
-      render(0)
-      // The section is held while the page's own scroll plays it, on every screen size.
-      ScrollTrigger.create({
+      const trigger = ScrollTrigger.create({
         trigger: stage,
         start: 'top top',
-        end: () => `+=${last * window.innerHeight * (window.matchMedia(SLIDES).matches ? SLIDE_STEP : STEP)}`,
+        end: () => `+=${last * window.innerHeight * STEP}`,
         pin: true,
         invalidateOnRefresh: true,
-        onRefresh: (self) => {
-          measure()
-          render(self.progress)
+        onRefresh: measure,
+        onUpdate: (self) => {
+          at = self.progress * last
+          render()
         },
-        onUpdate: (self) => render(self.progress),
       })
+
+      // The page turns to black as the section arrives and back to paper as it
+      // leaves. Both are read off the scroll; the darker of the two wins.
+      const page = document.documentElement
+      const shade = { arriving: 0, leaving: 0 }
+      const background = gsap.utils.interpolate(PAPER, DARK)
+      const text = gsap.utils.interpolate(INK, PAPER)
+      const paint = () => {
+        const dark = shade.arriving * (1 - shade.leaving)
+        page.style.setProperty('--scene-bg', background(dark))
+        page.style.setProperty('--scene-fg', text(dark))
+      }
+      ScrollTrigger.create({
+        trigger: stage,
+        start: 'top 80%',
+        end: 'top 12%',
+        onUpdate: (self) => {
+          shade.arriving = self.progress
+          paint()
+        },
+        onRefresh: (self) => {
+          shade.arriving = self.progress
+          paint()
+        },
+      })
+      ScrollTrigger.create({
+        start: () => trigger.end + window.innerHeight * 0.2,
+        end: () => trigger.end + window.innerHeight * 0.8,
+        onUpdate: (self) => {
+          shade.leaving = self.progress
+          paint()
+        },
+        onRefresh: (self) => {
+          shade.leaving = self.progress
+          paint()
+        },
+      })
+      return () => {
+        live = false
+        page.style.removeProperty('--scene-bg')
+        page.style.removeProperty('--scene-fg')
+      }
     },
     { scope: root },
   )
@@ -242,6 +161,27 @@ export default function Lens() {
 
   return (
     <section ref={root} id="divisions" className={styles.lens}>
+      <div className={styles.stage}>
+        {/* The whole photograph is the link to the business it shows */}
+        <Link to={`/business/${item.slug}`} className={styles.frame} aria-label={`View ${item.name}`}>
+          {items.map((entry, i) => (
+            <div key={entry.slug} data-panel className={styles.panel}>
+              {/* The tab that leads the photograph up the screen */}
+              <p className={styles.tab} aria-hidden="true">
+                <b>{String(i + 1).padStart(2, '0')}</b>
+                {entry.name}
+              </p>
+              <b className={styles.numeral} aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </b>
+              <div className={styles.photo}>
+                <img data-photo src={entry.image} alt="" decoding="async" />
+              </div>
+            </div>
+          ))}
+        </Link>
+      </div>
+      <div className={styles.scrim} aria-hidden="true" />
       <header className={styles.head}>
         <p className={styles.kicker}>{ventures.title}</p>
         <p className={styles.count}>
@@ -249,25 +189,11 @@ export default function Lens() {
         </p>
       </header>
 
-      <div className={styles.stage}>
-        {/* The whole photograph is the link to the business it shows */}
-        <Link data-frame to={`/business/${item.slug}`} className={styles.frame} aria-label={`View ${item.name}`}>
-          <div data-window className={styles.window}>
-            <div data-inner className={styles.inner}>
-              {items.map((entry) => (
-                <img key={entry.slug} data-photo src={entry.image} alt="" decoding="async" />
-              ))}
-            </div>
-          </div>
-          <span data-label className={styles.label} />
-        </Link>
-      </div>
-
       <div className={styles.foot}>
         <div className={styles.names}>
           <h2 data-track className={styles.track}>
             {items.map((entry, i) => (
-              <Link key={entry.slug} data-name to={`/business/${entry.slug}`} className={i === active ? styles.current : undefined}>
+              <Link key={entry.slug} data-name to={`/business/${entry.slug}`} tabIndex={i === active ? undefined : -1}>
                 {entry.name}
               </Link>
             ))}

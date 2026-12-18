@@ -111,6 +111,8 @@ function bendArm(arm: string, line: number[]): (progress: number) => string {
 //      camera flies down the map onto the Annapurna range, the mountains
 //      standing up in 3D as it tips over, and rests on the home view as the
 //      page's copy comes in.
+//      On any other page there is no range: the map is lifted off the page
+//      like a curtain instead.
 // Click or press any key to skip the photo run (never the loading), and again
 // to skip the hold on the map.
 export default function Intro() {
@@ -125,6 +127,8 @@ export default function Intro() {
 
   useGSAP(
     () => {
+      // Only Home has the 3D range for the map to hand over to.
+      const onHome = window.location.pathname === '/'
       let ready = false
       let waiting = false
       let resume = (): void => {}
@@ -372,12 +376,23 @@ export default function Intro() {
         pin.style.opacity = String(at ? gsap.utils.clamp(0, 1, (camera.amount - 0.72) / 0.2) : 0)
       }
       tl.addLabel('dive', 'country+=2.75')
-        .call(handOver, undefined, 'dive-=0.1')
-        .to('[data-panel]', { autoAlpha: 0, duration: 0.5, ease: 'power1.inOut' }, 'dive')
-        .to(camera, { amount: 0, duration: 6.2, ease: 'power2.inOut', onUpdate: fly }, 'dive+=0.15')
-        // The page's copy comes in as the camera levels out.
-        .call(release, undefined, 'dive+=4.9')
-        .call(finish, undefined, 'dive+=6.4')
+      if (onHome) {
+        tl.call(handOver, undefined, 'dive-=0.1')
+          .to('[data-panel]', { autoAlpha: 0, duration: 0.5, ease: 'power1.inOut' }, 'dive')
+          .to(camera, { amount: 0, duration: 6.2, ease: 'power2.inOut', onUpdate: fly }, 'dive+=0.15')
+          // The page's copy comes in as the camera levels out.
+          .call(release, undefined, 'dive+=4.9')
+          .call(finish, undefined, 'dive+=6.4')
+      } else {
+        // Any other page has no mountains to fly down to. The map is lifted off
+        // it like a curtain instead: the panel slides up and away while the map
+        // on it sinks back a little, and the page's own entrance starts under it.
+        tl.to('[data-pin]', { autoAlpha: 0, duration: 0.6 }, 'dive')
+          .to('[data-panel]', { yPercent: -100, duration: 3.3, ease: 'power3.inOut' }, 'dive+=0.3')
+          .to(stage ?? null, { yPercent: 35, duration: 3.3, ease: 'power3.inOut' }, 'dive+=0.3')
+          .call(release, undefined, 'dive+=1.5')
+          .call(finish, undefined, 'dive+=3.7')
+      }
 
       // Start once the photos themselves can paint, so no cut lands on an empty frame.
       let cancelled = false

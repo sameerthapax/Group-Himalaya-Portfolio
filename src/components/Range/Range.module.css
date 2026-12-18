@@ -1,8 +1,18 @@
+/* The range is a drawing on the page's paper. */
 .range {
   position: absolute;
   inset: 0;
   overflow: hidden;
+  background: var(--color-snow);
+}
+
+/* The dark the intro's map is drawn on. Range.tsx fades it out as the camera
+   comes down onto the range. */
+.night {
+  position: absolute;
+  inset: 0;
   background: var(--backdrop-plain);
+  opacity: 0;
 }
 
 .canvas {
@@ -15,19 +25,19 @@
   opacity: 0;
 }
 
-/* Keeps the copy readable on the left and settles the range into the page below */
+/* Leaves clean paper under the copy on the left and lets the mist run out into the page below */
 .shade {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgb(7 11 22 / 0.72) 0%, rgb(7 11 22 / 0.4) 30%, transparent 58%),
-    linear-gradient(0deg, var(--color-ink) 0%, transparent 9%);
+    linear-gradient(90deg, rgb(246 245 242 / 0.92) 0%, rgb(246 245 242 / 0.6) 28%, transparent 54%),
+    linear-gradient(0deg, var(--color-snow) 0%, transparent 14%);
 }
 
 @media (max-width: 900px) {
   .shade {
     background:
-      linear-gradient(180deg, rgb(7 11 22 / 0.8) 0%, rgb(7 11 22 / 0.35) 50%, transparent 70%),
-      linear-gradient(0deg, var(--color-ink) 0%, transparent 9%);
+      linear-gradient(180deg, rgb(246 245 242 / 0.94) 0%, rgb(246 245 242 / 0.55) 46%, transparent 68%),
+      linear-gradient(0deg, var(--color-snow) 0%, transparent 14%);
   }
 }

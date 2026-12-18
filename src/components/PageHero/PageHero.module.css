@@ -54,11 +54,6 @@
   font-size: var(--text-3xl);
 }
 
-.title :global(.serif) {
-  color: var(--accent);
-  font-size: 1.08em;
-}
-
 .lead {
   max-width: 52ch;
   font-size: var(--text-lg);

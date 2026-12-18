@@ -1,5 +1,4 @@
 import {
-  AdditiveBlending,
   BufferAttribute,
   BufferGeometry,
   CanvasTexture,
@@ -9,7 +8,6 @@ import {
   Mesh,
   PerspectiveCamera,
   PlaneGeometry,
-  Points,
   RedFormat,
   Scene,
   ShaderMaterial,
@@ -32,7 +30,10 @@ const LAMP = { depth: 70, swing: 90, follow: 2.4, home: { x: 0.2, y: -0.12 } }
 
 // The traffic: world units per meter of vehicle (far larger than life, so the
 // vehicles can be seen against the range), the gap between vehicles, and their speed.
-const TRAFFIC = { scale: 0.068, gap: 1.7, speed: 0.2 }
+const TRAFFIC = { scale: 0.052, gap: 1.7, speed: 0.2 }
+
+// The page's paper (--color-snow), which the drawing is made on and fades into.
+const PAPER = new Vector3(246 / 255, 245 / 255, 242 / 255)
 
 // Field of view of the overhead camera, in degrees: narrow, so peaks do not lean.
 const OVERHEAD_FOV = 5
@@ -47,8 +48,9 @@ const TERRAIN_VERTEX = /* glsl */ `
   }
 `
 
-// Snow and rock from slope and altitude, one low sun with baked shadows, and
-// each logo summit glowing in its own brand color.
+// The range as an ink-wash drawing on the page's paper: snow and rock from slope
+// and altitude, one low sun with baked shadows, mist at the foot. The four
+// summits take a thin wash of their brand colors where the pointer rests.
 const TERRAIN_FRAGMENT = /* glsl */ `
   precision highp float;
   uniform sampler2D uShade;
@@ -61,6 +63,7 @@ const TERRAIN_FRAGMENT = /* glsl */ `
   uniform vec3 uLamp;
   uniform vec2 uLampAt;
   uniform float uLampReach;
+  uniform vec3 uPaper;
   varying vec3 vPos;
   varying vec2 vUv;
 
@@ -74,6 +77,17 @@ const TERRAIN_FRAGMENT = /* glsl */ `
     c = mix(c, vec3(196.0, 210.0, 240.0), clamp((meters - 4200.0) / 1000.0, 0.0, 1.0));
     c = mix(c, vec3(246.0, 249.0, 255.0), clamp((meters - 5200.0) / 1800.0, 0.0, 1.0));
     return c / 255.0;
+  }
+
+  float grain(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    float a = fract(sin(dot(i, vec2(127.1, 311.7))) * 43758.5453);
+    float b = fract(sin(dot(i + vec2(1.0, 0.0), vec2(127.1, 311.7))) * 43758.5453);
+    float c = fract(sin(dot(i + vec2(0.0, 1.0), vec2(127.1, 311.7))) * 43758.5453);
+    float d = fract(sin(dot(i + vec2(1.0, 1.0), vec2(127.1, 311.7))) * 43758.5453);
+    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
   }
 
   // The shade image stacks three gray tiles: normal x, normal z, sun shadow.
@@ -102,23 +116,50 @@ const TERRAIN_FRAGMENT = /* glsl */ `
     tint /= max(tinted, 0.001);
     tinted = min(tinted, 1.0) * uGlow;
 
-    float snow = smoothstep(0.5, 0.74, normal.y + (height - 1.2) * 0.17);
-    vec3 white = mix(vec3(0.8, 0.87, 1.0), tint * 1.15 + 0.12, tinted * 0.8);
-    vec3 albedo = mix(vec3(0.15, 0.18, 0.28), white, snow);
+    // DAY: an ink wash on paper. Light is the paper left bare; shade is laid
+    // on in soft grays. Snow and rock are told apart, as on a real mountain.
     float sun = max(dot(normal, uSun), 0.0) * (0.12 + 0.88 * lit);
-    vec3 sky = mix(vec3(0.13, 0.2, 0.42), tint * 0.5, tinted * 0.6) * (0.45 + 0.55 * normal.y);
-    vec3 color = albedo * (sky + vec3(1.0, 0.95, 0.86) * sun * 0.7);
+    // Snow holds where the ground is gentle enough, more of it higher up, with
+    // a broken edge. Walls too steep for it show as rock, and gullies keep
+    // their snow (the baked light is darker in hollows, so they read as couloirs).
+    float patchy = grain(vPos.xz * 6.5 + 1.7) * 0.6 + grain(vPos.xz * 19.0) * 0.4;
+    float snow = smoothstep(0.52, 0.7, normal.y + (height - 1.4) * 0.07 + (patchy - 0.5) * 0.3);
+    float rock = 1.0 - snow;
+    // Rock is bedded: thin bands that follow the height, bent a little, and
+    // roughened so each band catches the light unevenly.
+    float bend = grain(vPos.xz * 2.3) * 2.6 + vPos.x * 0.35 + vPos.z * 0.2;
+    float beds = grain(vec2(vPos.x * 3.0 + vPos.z * 1.6, (height + bend * 0.12) * 34.0));
+    float rough = grain(vPos.xz * 31.0 + beds * 3.0);
+    sun = clamp(sun + rock * (rough - 0.5) * 0.3, 0.0, 1.0);
+    float light = smoothstep(0.1, 0.78, sun);
+    // Only the snow square to the sun is left as bare paper.
+    float bare = smoothstep(0.6, 0.95, sun) * snow;
+    // The wash pools and thins a little, as wet ink does, and the paper has tooth.
+    float pooling = grain(vPos.xz * 1.7 + 3.1) * 0.6 + grain(vPos.xz * 5.3) * 0.4;
+    float tooth = grain(vPos.xz * 52.0);
+    float snowTone = mix(0.66, 0.9, light) + bare * 0.12;
+    float rockTone = mix(0.4, 0.66, light) + (beds - 0.5) * 0.17 + (rough - 0.5) * 0.08;
+    float tone = mix(rockTone, snowTone, snow);
+    // Hollows and the feet of walls are a tone deeper.
+    tone -= (1.0 - lit) * 0.06;
+    tone += (pooling - 0.5) * 0.07 * (1.0 - light * 0.7) + (tooth - 0.5) * 0.025;
+    // The foot is painted thinner than the upper faces.
+    tone = mix(1.0, tone, 0.86 + 0.14 * smoothstep(0.4, 1.8, height));
+    vec3 color = uPaper * clamp(tone, 0.0, 1.03);
+    // A faint cool cast in the shade.
+    color = mix(color, color * vec3(0.96, 0.975, 1.0), (1.0 - light) * 0.5);
 
-    // A second, warm sun that the pointer steers. It stands far out in front of
-    // the screen, on the viewer's side, so it lights the faces turned toward
-    // them, brightest around the spot the pointer is over.
+    // The pointer carries a wash of watercolor: where it rests, each summit
+    // takes up its own logo color, thinly, and the faces turned to it brighten.
     float facing = max(dot(normal, normalize(uLamp - vPos)), 0.0);
     float pool = exp(-dot(gl_FragCoord.xy - uLampAt, gl_FragCoord.xy - uLampAt) / (uLampReach * uLampReach));
-    color += mix(albedo, vec3(0.9), 0.25) * vec3(1.0, 0.82, 0.56) * facing * (0.1 + 1.25 * pool);
+    color = mix(color, color * mix(vec3(1.0), tint * 1.25 + 0.2, 0.75), tinted * 0.14 * pool);
+    color += vec3(0.05, 0.04, 0.02) * facing * pool;
 
-    // Valley mist, then the haze of distance.
-    color = mix(color, vec3(0.2, 0.28, 0.5), smoothstep(1.1, 0.25, height) * 0.5);
-    color = mix(color, vec3(0.07, 0.11, 0.24), smoothstep(-1.5, -13.0, vPos.z) * 0.88);
+    // Mist in the valleys, then the range thins into the paper with distance.
+    color = mix(color, uPaper, smoothstep(0.95, 0.3, height) * 0.92);
+    color = mix(color, uPaper, smoothstep(-1.0, -12.5, vPos.z) * 0.9);
+    color = min(color, uPaper * 1.02);
 
     float slope = (-nx - nz) / max(normal.y, 0.05);
     vec3 plain = mapTone(1900.0 + height * 1600.0) * (0.35 + clamp(0.62 + slope * 0.4, 0.0, 1.0) * 1.05);
@@ -238,7 +279,8 @@ const CLOUD_FRAGMENT = /* glsl */ `
     vec2 p = vPos.xz * vec2(0.42, 0.3) + vec2(uTime * 0.012, uLayer * 0.07);
     float density = fbm(p + fbm(p * 0.6 - uTime * 0.006) * 0.9);
     float alpha = smoothstep(0.3 + uLayer * 0.08, 0.66 + uLayer * 0.07, density);
-    vec3 color = mix(vec3(0.09, 0.14, 0.3), vec3(0.6, 0.7, 0.96), smoothstep(0.45, 0.95, density) * (0.55 + uLayer * 0.22));
+    // Mist: the paper itself, with only a breath of gray in its thin places.
+    vec3 color = mix(vec3(0.9, 0.905, 0.915), vec3(0.975, 0.972, 0.962), smoothstep(0.38, 0.8, density) * (0.7 + uLayer * 0.15));
     alpha *= uShow * 0.9 * (1.0 - smoothstep(-8.0, -13.5, vPos.z)) * smoothstep(34.0, 24.0, abs(vPos.x));
     gl_FragColor = vec4(color * alpha, alpha);
   }
@@ -287,12 +329,12 @@ const PUFF_FRAGMENT = /* glsl */ `
     vec2 q = (vUv - vec2(0.5, 0.36)) * vec2(2.0, vUv.y > 0.36 ? 1.6 : 2.9);
     float body = smoothstep(1.0, 0.1, length(q) + (lumps - 0.5) * 0.7);
     float alpha = uShow * body * vPuff.x * (1.0 - smoothstep(-7.0, -12.5, vDepth));
-    vec3 color = mix(vec3(0.08, 0.12, 0.27), vec3(0.62, 0.72, 0.97), smoothstep(0.2, 1.0, vUv.y * 0.9 + lumps * 0.4) * vPuff.y);
+    vec3 color = mix(vec3(0.88, 0.885, 0.9), vec3(0.975, 0.972, 0.962), smoothstep(0.1, 0.85, vUv.y * 0.9 + lumps * 0.4));
     gl_FragColor = vec4(color * alpha, alpha);
   }
 `
 
-// Mountain roads (see roads.ts): a dark top with pale edges, on a stone wall.
+// Mountain roads (see roads.ts): a pale top ruled with a pencil line down each edge, on a low wall.
 const ROAD_VERTEX = /* glsl */ `
   attribute float aAlong;
   attribute float aSide;
@@ -319,10 +361,10 @@ const ROAD_FRAGMENT = /* glsl */ `
   varying float vHeight;
   void main() {
     float alpha = uShow * smoothstep(0.46, 0.7, vHeight) * smoothstep(0.0, 0.03, vAlong) * smoothstep(1.0, 0.97, vAlong);
-    vec3 top = mix(vec3(0.1, 0.12, 0.19), vec3(0.62, 0.68, 0.82), smoothstep(0.78, 0.9, abs(vSide)));
+    vec3 top = mix(vec3(0.74, 0.75, 0.77), vec3(0.36, 0.38, 0.42), smoothstep(0.7, 0.9, abs(vSide)));
     // The wall darkens toward its foot and fades out there.
     float down = max(0.0, vWall - 1.0);
-    vec3 wall = mix(vec3(0.2, 0.22, 0.31), vec3(0.1, 0.12, 0.19), down);
+    vec3 wall = mix(vec3(0.6, 0.61, 0.64), vec3(0.8, 0.81, 0.83), down);
     vec3 color = mix(top, wall, step(0.5, vWall));
     alpha *= 1.0 - down * down;
     gl_FragColor = vec4(color * alpha, alpha);
@@ -358,32 +400,11 @@ const VEHICLE_FRAGMENT = /* glsl */ `
   void main() {
     vec3 n = normalize(vNormal);
     float light = 0.42 + 0.75 * max(0.0, dot(n, uSun)) + 0.16 * n.y;
-    vec3 color = mix(vColor * light * vec3(0.9, 0.95, 1.08), vColor * 1.5, vGlow);
+    // The vehicles are the one thing on the drawing in full color.
+    vec3 color = mix(vColor * light * 1.12, min(vColor * 1.5, 1.0), vGlow);
     // Lost in the cloud below the foot of the range.
     float alpha = uShow * smoothstep(0.46, 0.7, vHeight);
     gl_FragColor = vec4(color * alpha, alpha);
-  }
-`
-
-const STAR_VERTEX = /* glsl */ `
-  attribute float aSize;
-  uniform float uRatio;
-  varying float vSize;
-  void main() {
-    vSize = aSize;
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-    gl_PointSize = aSize * uRatio;
-  }
-`
-
-const STAR_FRAGMENT = /* glsl */ `
-  precision mediump float;
-  uniform float uShow;
-  varying float vSize;
-  void main() {
-    float d = length(gl_PointCoord - 0.5);
-    float alpha = uShow * smoothstep(0.5, 0.05, d) * (0.3 + vSize * 0.2);
-    gl_FragColor = vec4(vec3(0.82, 0.88, 1.0) * alpha, 0.0);
   }
 `
 
@@ -442,24 +463,6 @@ function buildTerrain(image: HTMLImageElement): { geometry: BufferGeometry; fiel
   return { geometry, field: { width, height, data: heights } }
 }
 
-function buildStars(): BufferGeometry {
-  const count = 520
-  const positions = new Float32Array(count * 3)
-  const sizes = new Float32Array(count)
-  const random = sequence(7)
-  for (let i = 0; i < count; i++) {
-    positions[i * 3] = (random() - 0.5) * 120
-    positions[i * 3 + 1] = 1.5 + random() * 34
-    positions[i * 3 + 2] = -40
-    sizes[i] = 1 + random() * random() * 2.6
-  }
-  const geometry = new BufferGeometry()
-  geometry.setAttribute('position', new BufferAttribute(positions, 3))
-  geometry.setAttribute('aSize', new BufferAttribute(sizes, 1))
-  return geometry
-}
-
-// A fixed random sequence, so the sky and clouds are the same on every visit.
 function sequence(seed: number): () => number {
   let state = seed
   return () => {
@@ -562,6 +565,7 @@ export async function createRange(canvas: HTMLCanvasElement): Promise<RangeScene
   shade.flipY = false
   // Mipmaps, because from the top of the dive the whole terrain is a few pixels wide.
   shade.minFilter = LinearMipmapLinearFilter
+  shade.anisotropy = renderer.capabilities.getMaxAnisotropy()
   shade.needsUpdate = true
 
   const scene = new Scene()
@@ -624,6 +628,7 @@ export async function createRange(canvas: HTMLCanvasElement): Promise<RangeScene
       uLamp: { value: new Vector3(0, 10, LAMP.depth) },
       uLampAt: { value: new Vector2() },
       uLampReach: { value: 400 },
+      uPaper: { value: PAPER },
     },
   })
   const ground = buildTerrain(heightImage)
@@ -695,22 +700,6 @@ export async function createRange(canvas: HTMLCanvasElement): Promise<RangeScene
       mesh.matrixWorldNeedsUpdate = true
     }
   }
-
-  const stars = new Points(
-    buildStars(),
-    new ShaderMaterial({
-      vertexShader: STAR_VERTEX,
-      fragmentShader: STAR_FRAGMENT,
-      transparent: true,
-      depthWrite: false,
-      blending: AdditiveBlending,
-      premultipliedAlpha: true,
-      uniforms: { uRatio: { value: 1 }, uShow: { value: 1 } },
-    }),
-  )
-  stars.frustumCulled = false
-  stars.renderOrder = 1
-  scene.add(stars)
 
   const cloudGeometry = new PlaneGeometry(80, 80)
   cloudGeometry.rotateX(-Math.PI / 2)
@@ -801,7 +790,6 @@ export async function createRange(canvas: HTMLCanvasElement): Promise<RangeScene
       const ratio = Math.min(window.devicePixelRatio, 1.5)
       renderer.setPixelRatio(ratio)
       renderer.setSize(width, height, false)
-      stars.material.uniforms.uRatio.value = ratio
       view = frame(width, height)
       size = { width, height }
       camera.aspect = view.fullWidth / view.fullHeight
@@ -844,7 +832,7 @@ export async function createRange(canvas: HTMLCanvasElement): Promise<RangeScene
       drift += (pointer - drift) * 0.05
       pose()
 
-      // The map and its flat look give way to sunlight, cloud, and stars on the
+      // The map and its flat look give way to the drawing, its mist, and the roads on the
       // last stretch, once the range fills the view.
       const show = 1 - smooth(0.08, 0.34, arrival)
       terrainMaterial.uniforms.uMap.value = smooth(0.1, 0.38, arrival)
@@ -858,7 +846,6 @@ export async function createRange(canvas: HTMLCanvasElement): Promise<RangeScene
       standIn.material.uniforms.uOpacity.value = smooth(0.58, 0.72, arrival)
       // The border goes first, while it is still a fine line.
       border.material.uniforms.uOpacity.value = smooth(0.62, 0.9, arrival)
-      stars.material.uniforms.uShow.value = show
       roadMaterial.uniforms.uShow.value = show
       vehicleMaterial.uniforms.uShow.value = show
       drive(seconds)
@@ -875,8 +862,6 @@ export async function createRange(canvas: HTMLCanvasElement): Promise<RangeScene
       roadMaterial.dispose()
       vehicleMaterial.dispose()
       terrainMaterial.dispose()
-      stars.geometry.dispose()
-      stars.material.dispose()
       cloudGeometry.dispose()
       cloudMaterials.forEach((material) => material.dispose())
       puffs.geometry.dispose()

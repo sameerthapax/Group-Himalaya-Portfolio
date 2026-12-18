@@ -40,7 +40,7 @@
   color: var(--color-snow);
   font-family: var(--font-display);
   font-size: clamp(0.7rem, 1.3vw, 1rem);
-  letter-spacing: 0.18em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
   transform: translate(-0.4em, -50%);
