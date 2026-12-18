@@ -10,8 +10,10 @@ import Blinds from '@/components/Blinds/Blinds'
 import SplitText from '@/components/SplitText/SplitText'
 import Journey from '@/sections/Journey/Journey'
 import styles from './About.module.css'
+import { useSeo } from '@/lib/seo'
 
 export default function About() {
+  useSeo({ title: 'About', description: about.legacy, path: '/about' })
   const root = useRef<HTMLDivElement>(null)
   useScrollReveal(root)
 

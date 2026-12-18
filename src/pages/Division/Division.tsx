@@ -7,6 +7,7 @@ import { divisions, findDivision } from '@/data/divisions'
 import Arrow from '@/components/Arrow/Arrow'
 import SplitText from '@/components/SplitText/SplitText'
 import NotFound from '@/pages/NotFound/NotFound'
+import { useSeo } from '@/lib/seo'
 import styles from './Division.module.css'
 
 // One template for every /business/:slug route, driven by src/data/divisions.ts.
@@ -22,6 +23,12 @@ export default function Division() {
   const root = useRef<HTMLDivElement>(null)
   const division = findDivision(slug)
   useScrollReveal(root, [slug])
+  useSeo({
+    title: division?.name ?? 'Page not found',
+    description: division?.summary,
+    path: `/business/${slug ?? ''}`,
+    hidden: !division,
+  })
 
   // The header bar is set in ink on paper while this page is up (see Header.module.css).
   useEffect(() => {

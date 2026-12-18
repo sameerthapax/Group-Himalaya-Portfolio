@@ -7,8 +7,10 @@ import PageHero from '@/components/PageHero/PageHero'
 import Arrow from '@/components/Arrow/Arrow'
 import NepalMap from '@/components/NepalMap/NepalMap'
 import styles from './Contact.module.css'
+import { useSeo } from '@/lib/seo'
 
 export default function Contact() {
+  useSeo({ title: 'Contact', description: `Reach ${site.name} in ${site.city}, Nepal. Phone ${site.phone}, email ${site.email}. ${site.hours}.`, path: '/contact' })
   const root = useRef<HTMLDivElement>(null)
   useScrollReveal(root)
 
